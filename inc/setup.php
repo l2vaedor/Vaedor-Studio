@@ -47,6 +47,11 @@ function vaedor_setup() {
 	);
 
 	add_editor_style( 'assets/css/editor.min.css' );
+
+	// Child theme styles apply in the editor too (path resolves to the child first).
+	if ( is_child_theme() ) {
+		add_editor_style( 'style.css' );
+	}
 }
 add_action( 'after_setup_theme', 'vaedor_setup' );
 

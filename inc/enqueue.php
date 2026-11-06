@@ -17,6 +17,12 @@ function vaedor_enqueue_assets() {
 	$css = '/assets/css/main.min.css';
 	wp_enqueue_style( 'vaedor-base', get_theme_file_uri( $css ), array(), vaedor_asset_version( $css ) );
 
+	// A child theme needs no PHP: its style.css is loaded automatically after the base.
+	if ( is_child_theme() ) {
+		$child_css = get_stylesheet_directory() . '/style.css';
+		wp_enqueue_style( 'vaedor-child', get_stylesheet_uri(), array( 'vaedor-base' ), is_file( $child_css ) ? (string) filemtime( $child_css ) : null );
+	}
+
 	if ( has_nav_menu( 'primary' ) ) {
 		$js = '/assets/js/navigation.js';
 		wp_enqueue_script( 'vaedor-navigation', get_theme_file_uri( $js ), array(), vaedor_asset_version( $js ), array( 'strategy' => 'defer', 'in_footer' => true ) );

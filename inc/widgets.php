@@ -26,5 +26,17 @@ function vaedor_register_sidebars() {
 			'after_title'   => '</h2>',
 		)
 	);
+
+	register_sidebar(
+		array(
+			'name'          => esc_html__( 'Footer', 'vaedor-theme' ),
+			'id'            => 'footer-1',
+			'description'   => esc_html__( 'Extra footer columns, e.g. opening hours or social links.', 'vaedor-theme' ),
+			'before_widget' => '<div id="%1$s" class="footer__widget widget %2$s">',
+			'after_widget'  => '</div>',
+			'before_title'  => '<h2 class="footer__title">',
+			'after_title'   => '</h2>',
+		)
+	);
 }
 add_action( 'widgets_init', 'vaedor_register_sidebars' );

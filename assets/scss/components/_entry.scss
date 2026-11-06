@@ -1,17 +1,23 @@
+// Readable column; .alignwide grows to the shell, .alignfull spans the viewport
+// (or the content column when a sidebar is shown).
 .entry {
-	padding-block: var(--space-2xl);
+	padding: var(--space-2xl) var(--page-padding);
+
+	&--front { padding-block: 0; }
 
 	&__header,
 	&__media { max-width: var(--content-width); margin-inline: auto; margin-block-end: var(--space-lg); }
 	&__meta { margin-block-end: var(--space-xs); color: var(--secondary-text-color); font-size: var(--font-size-sm); }
 	&__image { width: 100%; border-radius: var(--radius-md); }
 
-	// Readable column; wide/full blocks break out up to the shell width.
-	&__content > :not(.alignwide, .alignfull) { max-width: var(--content-width); margin-inline: auto; }
-	&__content > :is(.alignwide, .alignfull) { width: 100%; max-width: 100%; }
+	&__content > * { max-width: var(--content-width); margin-inline: auto; }
+	&__content > .alignwide { max-width: var(--shell-width); }
+	&__content > .alignfull { max-width: none; margin-inline: calc(-1 * var(--page-padding)); }
 	&__content > * + * { margin-block-start: var(--space-md); }
 	&__content > :is(h2, h3, h4) { margin-block-start: var(--space-xl); }
 }
+
+.main--sidebar .entry { --page-padding: 0px; }
 
 .pagination,
 .pagination .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs); }
@@ -42,6 +48,5 @@
 .comment-respond { margin-block-start: var(--space-lg); }
 .comment-body > * + *,
 .comment-form > * + * { margin-block-start: var(--space-sm); }
-.comment-form-cookies-consent label { display: inline; }
 .comment-author .avatar { display: inline-block; vertical-align: middle; border-radius: 50%; }
 .comment-metadata { color: var(--secondary-text-color); font-size: var(--font-size-sm); }

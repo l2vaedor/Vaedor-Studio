@@ -12,7 +12,7 @@ Requirements: WordPress 6.6+, PHP 8.0+.
 | Palette, fonts, font sizes, spacing scale, content/wide widths, shell width, radii, button look | `theme.json` |
 | Logo | Customizer → Site Identity (core) |
 | Brand colors (accent, text, headings, background) | Customizer → Colors (overrides the `theme.json` palette) |
-| Header button, footer description, phone, email, copyright | Customizer → Header / Footer |
+| Header button, footer description, address, phone, email, copyright | Customizer → Header / Footer |
 | Page content and section layout | Gutenberg, with core blocks (Group, Columns, Cover, Buttons…) |
 
 Customizer values are theme mods. An empty value falls back to `theme.json`.
@@ -54,7 +54,7 @@ Budget: `main.min.css` stays **under 15 KB**. Check with `wc -c assets/css/main.
 - `.section` with `__head`, `__eyebrow`, `__title`, `__description`: a plain page section.
   It has no modifiers. Spacing, background and alignment come from core block settings.
 - `.card` with `__media`, `__body`, `__meta`, `__title`, `__link`, `__content`, `__actions`.
-  Modifiers sit on `.card` itself: `.card--flat`, `.card--hover`. `.card-grid` is a separate block for listings.
+  Modifiers sit on `.card` itself, e.g. `.card--flat`. `.card-grid` is a separate block for listings.
 - `.header__*`, `.footer__*`, `.menu--primary|footer`, `.button--outline|text`, `.entry__*`.
 
 Variants are modifiers on the block itself, never wrapper or context classes.
@@ -67,6 +67,9 @@ visible `:focus-visible` outlines, and `prefers-reduced-motion`, which disables 
 ## Child themes and plugins
 
 A child theme is **only** `theme.json` + `style.css` + a few template/pattern files.
+Base loads the child's `style.css` automatically, on the frontend and in the editor, so the child needs no `functions.php`.
+The footer has a **Footer** widget area for extra columns such as opening hours or social links.
+On the front page the title is hidden and `.alignfull` blocks span the full viewport.
 If a child theme needs PHP logic (CPTs, forms, integrations, options), that logic belongs in a plugin.
 
 A demo on this base should take 1–2 days. If it takes longer, the base is still too heavy.

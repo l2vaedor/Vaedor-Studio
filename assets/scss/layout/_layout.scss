@@ -41,6 +41,7 @@
 		text-decoration: none;
 	}
 
+	&__tagline { color: var(--secondary-text-color); font-size: var(--font-size-sm); }
 	&__actions { display: flex; align-items: center; gap: var(--space-sm); }
 
 	&__menu-toggle {
@@ -86,8 +87,6 @@
 	}
 }
 
-// The sidebar layout already provides the outer padding.
-.main--sidebar .shell { width: 100%; padding-inline: 0; }
 
 .content { min-width: 0; }
 
@@ -121,6 +120,8 @@
 	&__site-title { font-size: var(--font-size-lg); font-weight: 700; text-decoration: none; }
 	&__description { max-width: 40ch; margin-block-start: var(--space-sm); }
 	&__contact { display: grid; gap: var(--space-xs); font-style: normal; }
+	&__widgets { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
+	&__title { margin-block-end: var(--space-xs); color: inherit; font-size: 1em; }
 
 	&__bottom {
 		padding-block-start: var(--space-lg);

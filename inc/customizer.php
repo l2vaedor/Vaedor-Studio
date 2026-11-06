@@ -36,6 +36,7 @@ function vaedor_customizer_fields() {
 		'header_cta_text'    => array( 'label' => __( 'Header button text', 'vaedor-theme' ), 'type' => 'text', 'section' => 'vaedor_header' ),
 		'header_cta_url'     => array( 'label' => __( 'Header button URL', 'vaedor-theme' ), 'type' => 'url', 'section' => 'vaedor_header' ),
 		'footer_description' => array( 'label' => __( 'Footer description', 'vaedor-theme' ), 'type' => 'textarea', 'section' => 'vaedor_footer' ),
+		'footer_address'     => array( 'label' => __( 'Address', 'vaedor-theme' ), 'type' => 'text', 'section' => 'vaedor_footer' ),
 		'footer_phone'       => array( 'label' => __( 'Phone', 'vaedor-theme' ), 'type' => 'tel', 'section' => 'vaedor_footer' ),
 		'footer_email'       => array( 'label' => __( 'Email', 'vaedor-theme' ), 'type' => 'email', 'section' => 'vaedor_footer' ),
 		'footer_copyright'   => array( 'label' => __( 'Copyright ({year} and {site} are replaced)', 'vaedor-theme' ), 'type' => 'text', 'section' => 'vaedor_footer' ),
