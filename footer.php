@@ -15,7 +15,7 @@ if ( '' === $vaedor_copyright ) {
 	$vaedor_copyright = __( '© {year} {site}. All rights reserved.', 'vaedor-theme' );
 }
 ?>
-	<footer class="footer">
+	<footer id="site-footer" class="footer">
 		<div class="shell">
 			<div class="footer__main">
 				<div class="footer__brand">
