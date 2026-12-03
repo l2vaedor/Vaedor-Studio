@@ -95,7 +95,9 @@
 	padding-block: var(--space-2xl);
 
 	&__widget + &__widget { margin-block-start: var(--space-lg); }
-	&__title { margin-block-end: var(--space-sm); font-size: var(--font-size-lg); }
+	// Classic widgets get .sidebar__title; block widgets bring their own h2/h3 (Heading block).
+	&__title,
+	:where(h2, h3) { margin-block-end: var(--space-sm); font-size: var(--font-size-lg); }
 }
 
 // Footer
@@ -121,7 +123,8 @@
 	&__description { max-width: 40ch; margin-block-start: var(--space-sm); }
 	&__contact { display: grid; gap: var(--space-xs); font-style: normal; }
 	&__widgets { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
-	&__title { margin-block-end: var(--space-xs); color: inherit; font-size: 1em; }
+	&__title,
+	&__widgets :where(h2, h3) { margin-block-end: var(--space-xs); color: inherit; font-size: 1em; }
 
 	&__bottom {
 		padding-block-start: var(--space-lg);

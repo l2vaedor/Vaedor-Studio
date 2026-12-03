@@ -1,0 +1,318 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Vaedor Base 2.2.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: vaedor-theme\n"
+
+#: 404.php:15
+msgid "Error 404"
+msgstr ""
+
+#: 404.php:17
+msgid "Page not found"
+msgstr ""
+
+#: 404.php:19
+msgid "The page may have moved or no longer exists."
+msgstr ""
+
+#: 404.php:27
+msgid "Return home"
+msgstr ""
+
+#: blocks/product-grid/block.json
+msgctxt "block title"
+msgid "Product grid"
+msgstr ""
+
+#: blocks/product-grid/block.json
+msgctxt "block description"
+msgid "A grid for products or cards. Columns are set for desktop (1–6), tablet (1–4) and mobile (1–2)."
+msgstr ""
+
+#: blocks/product-grid/block.json
+msgctxt "block keyword"
+msgid "grid"
+msgstr ""
+
+#: blocks/product-grid/block.json
+msgctxt "block keyword"
+msgid "columns"
+msgstr ""
+
+#: blocks/product-grid/block.json
+msgctxt "block keyword"
+msgid "products"
+msgstr ""
+
+#: blocks/product-grid/block.json
+msgctxt "block keyword"
+msgid "cards"
+msgstr ""
+
+#: blocks/product-grid/editor.js:17
+#: inc/product-grid.php:114
+msgid "Desktop (1–6)"
+msgstr ""
+
+#: blocks/product-grid/editor.js:18
+#: inc/product-grid.php:115
+msgid "Tablet (1–4)"
+msgstr ""
+
+#: blocks/product-grid/editor.js:19
+#: inc/product-grid.php:116
+msgid "Mobile (1–2)"
+msgstr ""
+
+#: blocks/product-grid/editor.js:44
+msgid "Columns"
+msgstr ""
+
+#. translators: %s: number of comments.
+#: comments.php:19
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:44
+msgid "Comments are closed."
+msgstr ""
+
+#. translators: {year} and {site} are replaced with the current year and site name.
+#: footer.php:15
+msgid "© {year} {site}. All rights reserved."
+msgstr ""
+
+#: footer.php:50
+#: inc/menus.php:21
+msgid "Footer menu"
+msgstr ""
+
+#: header.php:21
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:37
+#: inc/menus.php:20
+msgid "Primary menu"
+msgstr ""
+
+#. translators: %s: parent menu item, e.g. "Services". Label of the button that opens its submenu.
+#: header.php:39
+msgid "%s submenu"
+msgstr ""
+
+#: header.php:66
+msgid "Menu"
+msgstr ""
+
+#: home.php:14
+msgid "Latest posts"
+msgstr ""
+
+#: inc/block-styles.php:23
+msgid "Card"
+msgstr ""
+
+#: inc/block-styles.php:26
+msgid "Eyebrow"
+msgstr ""
+
+#: inc/block-styles.php:27
+msgid "Lead"
+msgstr ""
+
+#: inc/customizer.php:22
+msgid "Accent"
+msgstr ""
+
+#: inc/customizer.php:23
+msgid "Text"
+msgstr ""
+
+#: inc/customizer.php:24
+msgid "Headings"
+msgstr ""
+
+#: inc/customizer.php:25
+msgid "Background"
+msgstr ""
+
+#: inc/customizer.php:36
+msgid "Header button text"
+msgstr ""
+
+#: inc/customizer.php:37
+msgid "Header button URL"
+msgstr ""
+
+#: inc/customizer.php:38
+msgid "Footer description"
+msgstr ""
+
+#: inc/customizer.php:39
+msgid "Address"
+msgstr ""
+
+#: inc/customizer.php:40
+msgid "Phone"
+msgstr ""
+
+#: inc/customizer.php:41
+msgid "Email"
+msgstr ""
+
+#: inc/customizer.php:42
+msgid "Copyright ({year} and {site} are replaced)"
+msgstr ""
+
+#: inc/customizer.php:59
+msgid "Header"
+msgstr ""
+
+#: inc/customizer.php:60
+#: inc/widgets.php:32
+msgid "Footer"
+msgstr ""
+
+#: inc/product-grid.php:108
+msgid "List columns"
+msgstr ""
+
+#: inc/setup.php:80
+msgid "Vaedor Base"
+msgstr ""
+
+#: inc/template-functions.php:20
+#: single.php:21
+msgid "Previous"
+msgstr ""
+
+#: inc/template-functions.php:21
+#: single.php:22
+msgid "Next"
+msgstr ""
+
+#: inc/widgets.php:20
+msgid "Primary sidebar"
+msgstr ""
+
+#: inc/widgets.php:22
+msgid "Widgets shown beside supported content templates."
+msgstr ""
+
+#: inc/widgets.php:34
+msgid "Extra footer columns, e.g. opening hours or social links."
+msgstr ""
+
+#: patterns/cards.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / Services and projects"
+msgstr ""
+
+#: patterns/cards.php
+msgctxt "Pattern description"
+msgid "Eyebrow, heading with link, three service cards and two project cards. Matches VAEDOR BASE / 02."
+msgstr ""
+
+#: patterns/contact.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / Contact"
+msgstr ""
+
+#: patterns/contact.php
+msgctxt "Pattern description"
+msgid "Heading, text and contact details. Form needs a form plugin. Matches VAEDOR BASE / 02."
+msgstr ""
+
+#: patterns/content.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / Process"
+msgstr ""
+
+#: patterns/content.php
+msgctxt "Pattern description"
+msgid "Heading with side text and a four-step process. Matches VAEDOR BASE / 02."
+msgstr ""
+
+#: patterns/cta.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / CTA"
+msgstr ""
+
+#: patterns/cta.php
+msgctxt "Pattern description"
+msgid "Dark band with eyebrow, title and one button. Matches VAEDOR BASE / 02."
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / FAQ"
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "Pattern description"
+msgid "Heading on the left, expandable questions on the right. Matches VAEDOR BASE / 02."
+msgstr ""
+
+#: patterns/hero.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / Hero"
+msgstr ""
+
+#: patterns/hero.php
+msgctxt "Pattern description"
+msgid "Eyebrow, title, text, two buttons and a device mockup. Matches VAEDOR BASE / 02."
+msgstr ""
+
+#: patterns/media.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / Media"
+msgstr ""
+
+#: patterns/media.php
+msgctxt "Pattern description"
+msgid "Image with heading, text and a key figure. Matches VAEDOR BASE / 02."
+msgstr ""
+
+#. translators: %s: search query.
+#: search.php:19
+msgid "Search results for: %s"
+msgstr ""
+
+#: searchform.php:12
+msgid "Search for:"
+msgstr ""
+
+#: searchform.php:15
+msgid "Search…"
+msgstr ""
+
+#: searchform.php:21
+msgid "Search"
+msgstr ""
+
+#: sidebar.php:12
+msgid "Sidebar"
+msgstr ""
+
+#: template-parts/components/post-card.php:30
+msgid "Read more"
+msgstr ""
+
+#: template-parts/content/content-none.php:9
+msgid "Nothing found"
+msgstr ""
+
+#: template-parts/content/content-none.php:10
+msgid "Try another search or return to the home page."
+msgstr ""
+
+#: template-parts/content/content-page.php:26
+#: template-parts/content/content-single.php:29
+msgid "Page"
+msgstr ""

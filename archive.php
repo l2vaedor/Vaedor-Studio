@@ -17,7 +17,7 @@ get_header();
 				</div>
 
 				<?php if ( have_posts() ) : ?>
-					<div class="section__body"><div class="card-grid">
+					<div class="section__body"><div class="card-grid product-grid" style="<?php echo esc_attr( vaedor_post_grid_style() ); ?>">
 						<?php
 						while ( have_posts() ) :
 							the_post();

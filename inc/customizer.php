@@ -96,13 +96,35 @@ function vaedor_customizer_palette( $theme_json ) {
 	$palette = $data['settings']['color']['palette'] ?? array();
 	// Processed data is keyed by origin; raw theme.json data is a plain list.
 	$palette = $palette['theme'] ?? $palette;
+
+	// With a child theme active this filter only sees the child's theme.json; the
+	// base theme.json is merged in later. A child without its own palette uses the base one.
+	if ( ! $palette && is_child_theme() ) {
+		$base    = wp_json_file_decode( get_template_directory() . '/theme.json', array( 'associative' => true ) );
+		$palette = $base['settings']['color']['palette'] ?? array();
+	}
 	$changed = false;
 
+	$colors = array();
 	foreach ( $palette as $index => $color ) {
 		$custom = sanitize_hex_color( (string) get_theme_mod( 'vaedor_color_' . $color['slug'], '' ) );
 		if ( $custom ) {
 			$palette[ $index ]['color'] = $custom;
 			$changed                    = true;
+		}
+		$colors[ $color['slug'] ] = $index;
+	}
+
+	// A new accent also needs a matching hover color and a readable text color on it.
+	$accent = sanitize_hex_color( (string) get_theme_mod( 'vaedor_color_accent-color', '' ) );
+	if ( $accent ) {
+		if ( isset( $colors['secondary-accent-color'] ) ) {
+			$palette[ $colors['secondary-accent-color'] ]['color'] = vaedor_mix_hex( $accent, '#000000', 0.2 );
+		}
+		if ( isset( $colors['on-accent-color'] ) ) {
+			$dark = isset( $colors['heading-color'] ) ? sanitize_hex_color( $palette[ $colors['heading-color'] ]['color'] ) : '';
+			$dark = $dark ? $dark : '#000000';
+			$palette[ $colors['on-accent-color'] ]['color'] = vaedor_contrast_ratio( $accent, '#FFFFFF' ) >= vaedor_contrast_ratio( $accent, $dark ) ? '#FFFFFF' : $dark;
 		}
 	}
 
@@ -118,4 +140,59 @@ function vaedor_customizer_palette( $theme_json ) {
 	);
 }
 add_filter( 'wp_theme_json_data_theme', 'vaedor_customizer_palette' );
+
+/**
+ * Hex color as RGB channels (0–255).
+ *
+ * @param string $hex #RGB or #RRGGBB.
+ * @return int[]
+ */
+function vaedor_hex_rgb( $hex ) {
+	$hex = ltrim( $hex, '#' );
+	if ( 3 === strlen( $hex ) ) {
+		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	}
+	return array_map( 'hexdec', str_split( substr( str_pad( $hex, 6, '0' ), 0, 6 ), 2 ) );
+}
+
+/**
+ * Mix two hex colors.
+ *
+ * @param string $color  Base color.
+ * @param string $with   Color mixed in.
+ * @param float  $amount Share of $with, 0–1.
+ * @return string #RRGGBB
+ */
+function vaedor_mix_hex( $color, $with, $amount ) {
+	$a = vaedor_hex_rgb( $color );
+	$b = vaedor_hex_rgb( $with );
+	$c = array();
+	foreach ( $a as $i => $channel ) {
+		$c[] = (int) round( $channel * ( 1 - $amount ) + $b[ $i ] * $amount );
+	}
+	return vsprintf( '#%02X%02X%02X', $c );
+}
+
+/**
+ * WCAG contrast ratio between two hex colors (1–21).
+ *
+ * @param string $one First color.
+ * @param string $two Second color.
+ * @return float
+ */
+function vaedor_contrast_ratio( $one, $two ) {
+	$luminance = static function ( $hex ) {
+		$channels = array_map(
+			static function ( $channel ) {
+				$channel /= 255;
+				return $channel <= 0.03928 ? $channel / 12.92 : ( ( $channel + 0.055 ) / 1.055 ) ** 2.4;
+			},
+			vaedor_hex_rgb( $hex )
+		);
+		return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+	};
+	$l1 = $luminance( $one );
+	$l2 = $luminance( $two );
+	return ( max( $l1, $l2 ) + 0.05 ) / ( min( $l1, $l2 ) + 0.05 );
+}
 add_action( 'customize_save_after', 'wp_clean_theme_json_cache' );

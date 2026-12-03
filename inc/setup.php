@@ -15,7 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return void
  */
 function vaedor_setup() {
-	load_theme_textdomain( 'vaedor-theme', get_theme_file_path( '/languages' ) );
+	// Always the base theme's folder: get_theme_file_path() would prefer a child theme's languages/.
+	load_theme_textdomain( 'vaedor-theme', get_template_directory() . '/languages' );
 
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'title-tag' );
@@ -23,7 +24,11 @@ function vaedor_setup() {
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'editor-styles' );
-	add_theme_support( 'wp-block-styles' );
+	// Core's opinionated block styles (quote, separator, table…). Turn off with
+	// add_filter( 'vaedor_wp_block_styles', '__return_false' ) in a child theme or plugin.
+	if ( apply_filters( 'vaedor_wp_block_styles', true ) ) {
+		add_theme_support( 'wp-block-styles' );
+	}
 	add_theme_support(
 		'html5',
 		array(
@@ -56,17 +61,44 @@ function vaedor_setup() {
 add_action( 'after_setup_theme', 'vaedor_setup' );
 
 /**
- * Set a readable content width for legacy embeds.
+ * Content width for embeds and image sizes, taken from theme.json
+ * (settings.layout.contentSize, a child theme's value wins). Runs on init, after
+ * blocks are registered, so theme.json is not resolved too early.
  *
  * @return void
  */
 function vaedor_content_width() {
-	$GLOBALS['content_width'] = apply_filters( 'vaedor_content_width', 760 );
+	$size  = wp_get_global_settings( array( 'layout', 'contentSize' ) );
+	$width = ( is_string( $size ) && str_ends_with( $size, 'px' ) ) ? (int) $size : 640;
+
+	$GLOBALS['content_width'] = (int) apply_filters( 'vaedor_content_width', $width > 0 ? $width : 640 );
 }
-add_action( 'after_setup_theme', 'vaedor_content_width', 0 );
+add_action( 'init', 'vaedor_content_width', 20 );
 
 /** Register the category used by theme patterns. */
 function vaedor_register_pattern_category() {
 	register_block_pattern_category( 'vaedor-base', array( 'label' => __( 'Vaedor Base', 'vaedor-theme' ) ) );
 }
 add_action( 'init', 'vaedor_register_pattern_category' );
+
+/**
+ * Optional: remove WordPress emoji scripts and styles (browsers render emoji natively).
+ * Off by default; turn on with add_filter( 'vaedor_disable_emoji', '__return_true' ).
+ *
+ * @return void
+ */
+function vaedor_maybe_disable_emoji() {
+	if ( ! apply_filters( 'vaedor_disable_emoji', false ) ) {
+		return;
+	}
+
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+	remove_action( 'admin_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+	remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+	remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+	add_filter( 'emoji_svg_url', '__return_false' );
+}
+add_action( 'init', 'vaedor_maybe_disable_emoji' );

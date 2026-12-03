@@ -17,6 +17,8 @@ $vaedor_includes = array(
 	'/inc/menus.php',
 	'/inc/widgets.php',
 	'/inc/enqueue.php',
+	'/inc/product-grid.php',
+	'/inc/block-styles.php',
 	'/inc/template-functions.php',
 	'/inc/customizer.php',
 );

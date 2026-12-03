@@ -1,12 +1,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
 
+// Body font, size and line height are in theme.json → styles.typography.
 body {
 	background: var(--background-color);
 	color: var(--text-color);
-	font-family: var(--wp--preset--font-family--base);
-	font-size: var(--wp--preset--font-size--base);
-	line-height: var(--wp--custom--line-height--body);
 	overflow-wrap: break-word;
 }
 
@@ -16,20 +14,12 @@ body {
 :where(button, select, summary) { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--accent-color); outline-offset: 3px; }
 
+// Heading font, weight, line height and sizes (h1–h6) are in theme.json → styles.elements.
+// Color stays here so a block with its own text color can override it (below).
 :where(h1, h2, h3, h4, h5, h6) {
 	color: var(--heading-color);
-	font-family: var(--font-family-heading);
-	font-weight: 700;
-	line-height: var(--wp--custom--line-height--heading);
-	letter-spacing: -0.02em;
 	text-wrap: balance;
 }
-h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
-h2 { font-size: clamp(1.875rem, 3vw, 2.5rem); }
-h3 { font-size: clamp(1.5rem, 2.2vw, 1.875rem); }
-h4 { font-size: clamp(1.3rem, 1.8vw, 1.5rem); }
-h5 { font-size: 1.125rem; }
-h6 { font-size: 1rem; }
 // A block with its own text color (e.g. a dark Group) recolors its headings too.
 :where(.has-text-color) :where(h1, h2, h3, h4, h5, h6) { color: inherit; }
 

@@ -1,0 +1,67 @@
+# Changelog
+
+Child themes built on this base: check the "Child themes" notes before updating.
+
+## 2.2.0 — 2026-12-03
+
+### Fixed
+- `.section--hero` had no vertical padding: `--space-3xl` was used but never defined.
+- `.section__head`, `__eyebrow`, `__title`, `__description` were defined twice with different
+  values; now only in `layout/_section.scss`.
+- `search.php` used a different grid than the posts page and archives.
+- Content width: `$content_width` (760) did not match `theme.json` `contentSize` (640); it is now
+  read from `theme.json`.
+- Beside a sidebar, comments and post navigation had double side padding (visible on mobile).
+- Block widgets (Recent Posts, Archives…) in the sidebar showed h2-sized titles; sidebar and footer
+  widget headings now use the widget title size.
+- `.btn--text` is `.btn.btn--text`, so a child theme's `.btn` padding/background no longer leaks into it.
+- Customizer colors did nothing on a child theme without its own palette (the filter only saw the
+  child's theme.json). The base palette is now used there.
+- The editor had no styles for the pattern section kit (hero padding, project cards, steps, FAQ…);
+  `editor.min.css` now includes `sections/_sections.scss`.
+- Pattern buttons had no `href` (not focusable, not a link); they now have `href="#"`.
+- Hero and media pattern images reserve their space (aspect ratio 3/2, cover) to avoid layout shift.
+
+- "Nothing found" sat inside the post grid (`home.php`) and was indented by `.entry` padding;
+  it is now `.entry--none` outside the grid.
+- Text inputs were taller than the buttons next to them (body line height); inputs use 1.25.
+- More space under the comment form title.
+
+### Removed
+- Pattern "Vaedor Base / Header" and `.section--header`: it duplicated the theme header
+  (`header.php`); inserted into a page it gave two headers. Not used in any site content.
+
+### Added (block editor and switches)
+- Block styles: Group → "Card", Paragraph → "Eyebrow" and "Lead" (`inc/block-styles.php`).
+- Search form on the 404 page and under the search results title.
+- Filters `vaedor_wp_block_styles` (default true) and `vaedor_disable_emoji` (default false).
+
+### Customizer
+- A new accent color now also sets the hover color (accent 20% darker) and the text color on
+  accent (white or the heading color, whichever has more contrast).
+
+### Changed
+- Heading sizes (h1–h6), heading font/weight/line height/letter spacing and body
+  font/size/line height moved from SCSS to `theme.json` → `styles`. They now apply in the editor too.
+- Pattern cards (`.card--project`, `.card__tag`, `.card__overlay`) use palette colors instead of
+  hard-coded white and navy.
+- Product grid: gap uses the `lg` spacing token (1.5rem, was 1.25rem); breakpoints in rem, the tablet
+  one matches the menu (64rem).
+- Post card images get a `sizes` attribute from the Customizer column settings.
+- Source strings are English (block title, Customizer labels); Bulgarian moved to `languages/bg_BG.po`.
+- `editor.asset.php` version follows `editor.js` (cache busting without manual bumps).
+- CSS budget is 20 KB (`npm run check`).
+
+### Added
+- Submenu buttons in the primary menu (`aria-expanded`, Escape, outside click). Without JS the old
+  hover/focus behaviour stays.
+- `languages/` with `bg_BG.po`, generated `bg_BG.l10n.php` and block editor JSON; `bin/i18n.mjs`.
+- `phpcs.xml.dist`, `bin/check-css.mjs`, `Update URI: false` (no update from wordpress.org).
+- README: fonts via `theme.json` `fontFace`, translations, code style.
+
+### Child themes
+- Headings: base heading sizes now come from `theme.json` with zero specificity. A child's own
+  `h1 { … }` in `style.css` still wins; a child can also set `styles.elements.h1…h6` in its `theme.json`.
+- Archive/search heads stack title and description (no longer side by side). Use
+  `.section__head--split` for a title with a link on the right.
+- On a Group with its own text color, `.section__eyebrow/__title/__description` inherit that color.

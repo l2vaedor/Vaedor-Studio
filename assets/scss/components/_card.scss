@@ -47,3 +47,12 @@
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
 	gap: var(--space-lg);
 }
+
+// Group block → Styles → "Card" (is-style-card): the card surface for any content.
+.wp-block-group.is-style-card {
+	padding: var(--space-lg);
+	border: var(--line);
+	border-radius: var(--radius-md);
+	background: var(--secondary-background-color);
+	box-shadow: 0 4px 16px color-mix(in srgb, var(--heading-color) 8%, transparent);
+}

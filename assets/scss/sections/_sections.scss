@@ -1,0 +1,182 @@
+// Vaedor section kit (VAEDOR BASE / 02).
+// Colors, spacing and radii come from theme.json through base/_root.scss tokens.
+// Patterns use these BEM classes. Do not nest element names.
+// The section head (__head, __eyebrow, __title, __description) is in layout/_section.scss.
+
+.section {
+	&--hero {
+		padding-block: var(--space-3xl);
+		padding-inline: var(--space-xl);
+	}
+
+	&--cards,
+	&--content,
+	&--media,
+	&--faq,
+	&--contact,
+	&--cta {
+		padding-block: var(--space-2xl);
+		padding-inline: var(--space-xl);
+	}
+
+	&__grid {
+		gap: var(--space-2xl);
+		align-items: center;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-sm);
+		margin-block-start: var(--space-lg);
+	}
+
+	&__link {
+		margin: 0;
+		font-weight: 600;
+
+		a {
+			color: var(--accent-color);
+			text-decoration: none;
+		}
+	}
+
+	&__mockup {
+		margin: 0;
+	}
+
+	&__photo {
+		margin: 0;
+		border-radius: var(--radius-md);
+		overflow: hidden;
+	}
+
+	&__steps {
+		margin-block-start: var(--space-xl);
+		gap: var(--space-xl);
+	}
+
+	&__step {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
+		padding-block-start: var(--space-md);
+		border-block-start: var(--line);
+	}
+
+	&__step-number {
+		margin: 0;
+		font-size: 1.5rem;
+		font-weight: 700;
+		color: var(--accent-color);
+	}
+
+	&__step-title {
+		margin: 0;
+		font-size: var(--font-size-lg);
+		color: var(--heading-color);
+	}
+
+	&__step-text {
+		margin: 0;
+		font-size: var(--font-size-sm);
+		color: var(--secondary-text-color);
+	}
+
+	&__stat {
+		margin-block-start: var(--space-xl);
+	}
+
+	&__stat-value {
+		margin: 0;
+		font-size: 3rem;
+		font-weight: 700;
+		line-height: 1;
+		color: var(--accent-color);
+	}
+
+	&__stat-label {
+		margin: var(--space-xs) 0 0;
+		font-size: var(--font-size-sm);
+		color: var(--secondary-text-color);
+	}
+
+	&__faq-item {
+		padding-block: var(--space-md);
+		border-block-end: var(--line);
+
+		summary {
+			cursor: pointer;
+			font-weight: 600;
+			color: var(--heading-color);
+		}
+
+		p {
+			margin: var(--space-sm) 0 0;
+			color: var(--secondary-text-color);
+		}
+	}
+
+	&__cta-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: var(--space-lg);
+	}
+
+	&__contact-list {
+		gap: var(--space-md);
+		margin-block-start: var(--space-lg);
+	}
+
+	&__contact-item {
+		margin: 0;
+		padding: var(--space-xs) var(--space-md);
+		border: var(--line);
+		border-radius: var(--radius-md);
+		font-size: var(--font-size-sm);
+	}
+}
+
+// Service cards: icon-less light cards in a grid.
+.card {
+	&--service {
+		box-shadow: none;
+	}
+
+	&--project {
+		position: relative;
+		min-height: 18rem;
+		border: 0;
+		box-shadow: none;
+		color: var(--text-color-contrast);
+	}
+
+	&__tag {
+		position: absolute;
+		inset-block-start: var(--space-sm);
+		inset-inline-end: var(--space-sm);
+		z-index: 1;
+		margin: 0;
+		padding: 0.25rem 0.75rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--secondary-background-color) 90%, transparent);
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		color: var(--heading-color);
+	}
+
+	&__overlay {
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline: 0;
+		padding: var(--space-lg);
+		background: linear-gradient(to top, color-mix(in srgb, var(--background-color-contrast) 85%, transparent), transparent);
+
+		.card__title,
+		.card__content {
+			color: var(--text-color-contrast);
+		}
+	}
+}

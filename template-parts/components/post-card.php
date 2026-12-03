@@ -8,7 +8,7 @@
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'card card--post' ); ?>>
 	<?php if ( has_post_thumbnail() ) : ?>
 		<a class="card__media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-			<?php the_post_thumbnail( 'medium_large', array( 'class' => 'card__image', 'sizes' => '(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw' ) ); ?>
+			<?php the_post_thumbnail( 'medium_large', array( 'class' => 'card__image', 'sizes' => vaedor_post_grid_sizes() ) ); ?>
 		</a>
 	<?php endif; ?>
 
@@ -26,8 +26,8 @@
 		</div>
 
 		<div class="card__actions">
-			<a class="button button--text" href="<?php the_permalink(); ?>">
-				<span class="button__label"><?php esc_html_e( 'Read more', 'vaedor-theme' ); ?></span>
+			<a class="btn btn--text" href="<?php the_permalink(); ?>">
+				<span class="btn__label"><?php esc_html_e( 'Read more', 'vaedor-theme' ); ?><span class="screen-reader-text">: <?php the_title(); ?></span></span>
 			</a>
 		</div>
 	</div>

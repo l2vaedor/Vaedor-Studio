@@ -1,0 +1,320 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Vaedor Base\n"
+"Language: bg_BG\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: vaedor-theme\n"
+
+#: 404.php:15
+msgid "Error 404"
+msgstr "Грешка 404"
+
+#: 404.php:17
+msgid "Page not found"
+msgstr "Страницата не е намерена"
+
+#: 404.php:19
+msgid "The page may have moved or no longer exists."
+msgstr "Страницата може да е преместена или вече не съществува."
+
+#: 404.php:27
+msgid "Return home"
+msgstr "Към началото"
+
+#: blocks/product-grid/block.json
+msgctxt "block title"
+msgid "Product grid"
+msgstr "Продуктов грид"
+
+#: blocks/product-grid/block.json
+msgctxt "block description"
+msgid "A grid for products or cards. Columns are set for desktop (1–6), tablet (1–4) and mobile (1–2)."
+msgstr "Грид за продукти или карти. Колоните се настройват за десктоп (1–6), таблет (1–4) и мобилно (1–2)."
+
+#: blocks/product-grid/block.json
+msgctxt "block keyword"
+msgid "grid"
+msgstr "грид"
+
+#: blocks/product-grid/block.json
+msgctxt "block keyword"
+msgid "columns"
+msgstr "колони"
+
+#: blocks/product-grid/block.json
+msgctxt "block keyword"
+msgid "products"
+msgstr "продукти"
+
+#: blocks/product-grid/block.json
+msgctxt "block keyword"
+msgid "cards"
+msgstr "карти"
+
+#: blocks/product-grid/editor.js:17
+#: inc/product-grid.php:114
+msgid "Desktop (1–6)"
+msgstr "Десктоп (1–6)"
+
+#: blocks/product-grid/editor.js:18
+#: inc/product-grid.php:115
+msgid "Tablet (1–4)"
+msgstr "Таблет (1–4)"
+
+#: blocks/product-grid/editor.js:19
+#: inc/product-grid.php:116
+msgid "Mobile (1–2)"
+msgstr "Мобилно (1–2)"
+
+#: blocks/product-grid/editor.js:44
+msgid "Columns"
+msgstr "Колони"
+
+#. translators: %s: number of comments.
+#: comments.php:19
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "%s коментар"
+msgstr[1] "%s коментара"
+
+#: comments.php:44
+msgid "Comments are closed."
+msgstr "Коментарите са затворени."
+
+#. translators: {year} and {site} are replaced with the current year and site name.
+#: footer.php:15
+msgid "© {year} {site}. All rights reserved."
+msgstr "© {year} {site}. Всички права запазени."
+
+#: footer.php:50
+#: inc/menus.php:21
+msgid "Footer menu"
+msgstr "Меню във футъра"
+
+#: header.php:21
+msgid "Skip to content"
+msgstr "Към съдържанието"
+
+#: header.php:37
+#: inc/menus.php:20
+msgid "Primary menu"
+msgstr "Основно меню"
+
+#. translators: %s: parent menu item, e.g. "Services". Label of the button that opens its submenu.
+#: header.php:39
+msgid "%s submenu"
+msgstr "Подменю „%s“"
+
+#: header.php:66
+msgid "Menu"
+msgstr "Меню"
+
+#: home.php:14
+msgid "Latest posts"
+msgstr "Последни публикации"
+
+#: inc/block-styles.php:23
+msgid "Card"
+msgstr "Карта"
+
+#: inc/block-styles.php:26
+msgid "Eyebrow"
+msgstr "Надзаглавие"
+
+#: inc/block-styles.php:27
+msgid "Lead"
+msgstr "Въвеждащ текст"
+
+#: inc/customizer.php:22
+msgid "Accent"
+msgstr "Акцент"
+
+#: inc/customizer.php:23
+msgid "Text"
+msgstr "Текст"
+
+#: inc/customizer.php:24
+msgid "Headings"
+msgstr "Заглавия"
+
+#: inc/customizer.php:25
+msgid "Background"
+msgstr "Фон"
+
+#: inc/customizer.php:36
+msgid "Header button text"
+msgstr "Текст на бутона в хедъра"
+
+#: inc/customizer.php:37
+msgid "Header button URL"
+msgstr "Линк на бутона в хедъра"
+
+#: inc/customizer.php:38
+msgid "Footer description"
+msgstr "Описание във футъра"
+
+#: inc/customizer.php:39
+msgid "Address"
+msgstr "Адрес"
+
+#: inc/customizer.php:40
+msgid "Phone"
+msgstr "Телефон"
+
+#: inc/customizer.php:41
+msgid "Email"
+msgstr "Имейл"
+
+#: inc/customizer.php:42
+msgid "Copyright ({year} and {site} are replaced)"
+msgstr "Авторски права ({year} и {site} се заменят)"
+
+#: inc/customizer.php:59
+msgid "Header"
+msgstr "Хедър"
+
+#: inc/customizer.php:60
+#: inc/widgets.php:32
+msgid "Footer"
+msgstr "Футър"
+
+#: inc/product-grid.php:108
+msgid "List columns"
+msgstr "Колони на списъците"
+
+#: inc/setup.php:80
+msgid "Vaedor Base"
+msgstr "Vaedor Base"
+
+#: inc/template-functions.php:20
+#: single.php:21
+msgid "Previous"
+msgstr "Предишна"
+
+#: inc/template-functions.php:21
+#: single.php:22
+msgid "Next"
+msgstr "Следваща"
+
+#: inc/widgets.php:20
+msgid "Primary sidebar"
+msgstr "Основна странична лента"
+
+#: inc/widgets.php:22
+msgid "Widgets shown beside supported content templates."
+msgstr "Уиджети до съдържанието в поддържаните шаблони."
+
+#: inc/widgets.php:34
+msgid "Extra footer columns, e.g. opening hours or social links."
+msgstr "Допълнителни колони във футъра, напр. работно време или социални мрежи."
+
+#: patterns/cards.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / Services and projects"
+msgstr "Vaedor Base / Услуги и проекти"
+
+#: patterns/cards.php
+msgctxt "Pattern description"
+msgid "Eyebrow, heading with link, three service cards and two project cards. Matches VAEDOR BASE / 02."
+msgstr "Надзаглавие, заглавие с линк, три карти за услуги и две карти за проекти. По VAEDOR BASE / 02."
+
+#: patterns/contact.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / Contact"
+msgstr "Vaedor Base / Контакт"
+
+#: patterns/contact.php
+msgctxt "Pattern description"
+msgid "Heading, text and contact details. Form needs a form plugin. Matches VAEDOR BASE / 02."
+msgstr "Заглавие, текст и данни за контакт. Формата изисква плъгин за форми. По VAEDOR BASE / 02."
+
+#: patterns/content.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / Process"
+msgstr "Vaedor Base / Процес"
+
+#: patterns/content.php
+msgctxt "Pattern description"
+msgid "Heading with side text and a four-step process. Matches VAEDOR BASE / 02."
+msgstr "Заглавие с текст встрани и процес в четири стъпки. По VAEDOR BASE / 02."
+
+#: patterns/cta.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / CTA"
+msgstr "Vaedor Base / Призив за действие"
+
+#: patterns/cta.php
+msgctxt "Pattern description"
+msgid "Dark band with eyebrow, title and one button. Matches VAEDOR BASE / 02."
+msgstr "Тъмна лента с надзаглавие, заглавие и един бутон. По VAEDOR BASE / 02."
+
+#: patterns/faq.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / FAQ"
+msgstr "Vaedor Base / Често задавани въпроси"
+
+#: patterns/faq.php
+msgctxt "Pattern description"
+msgid "Heading on the left, expandable questions on the right. Matches VAEDOR BASE / 02."
+msgstr "Заглавие вляво, разгъващи се въпроси вдясно. По VAEDOR BASE / 02."
+
+#: patterns/hero.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / Hero"
+msgstr "Vaedor Base / Hero"
+
+#: patterns/hero.php
+msgctxt "Pattern description"
+msgid "Eyebrow, title, text, two buttons and a device mockup. Matches VAEDOR BASE / 02."
+msgstr "Надзаглавие, заглавие, текст, два бутона и макет на устройство. По VAEDOR BASE / 02."
+
+#: patterns/media.php
+msgctxt "Pattern title"
+msgid "Vaedor Base / Media"
+msgstr "Vaedor Base / Медия"
+
+#: patterns/media.php
+msgctxt "Pattern description"
+msgid "Image with heading, text and a key figure. Matches VAEDOR BASE / 02."
+msgstr "Изображение със заглавие, текст и ключова цифра. По VAEDOR BASE / 02."
+
+#. translators: %s: search query.
+#: search.php:19
+msgid "Search results for: %s"
+msgstr "Резултати от търсенето за: %s"
+
+#: searchform.php:12
+msgid "Search for:"
+msgstr "Търсене за:"
+
+#: searchform.php:15
+msgid "Search…"
+msgstr "Търсене…"
+
+#: searchform.php:21
+msgid "Search"
+msgstr "Търсене"
+
+#: sidebar.php:12
+msgid "Sidebar"
+msgstr "Странична лента"
+
+#: template-parts/components/post-card.php:30
+msgid "Read more"
+msgstr "Прочети повече"
+
+#: template-parts/content/content-none.php:9
+msgid "Nothing found"
+msgstr "Нищо не е намерено"
+
+#: template-parts/content/content-none.php:10
+msgid "Try another search or return to the home page."
+msgstr "Опитайте друго търсене или се върнете към началната страница."
+
+#: template-parts/content/content-page.php:26
+#: template-parts/content/content-single.php:29
+msgid "Page"
+msgstr "Страница"

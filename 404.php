@@ -20,9 +20,13 @@ get_header();
 				</div>
 
 				<div class="section__body">
-					<a class="button button--primary" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-						<span class="button__label"><?php esc_html_e( 'Return home', 'vaedor-theme' ); ?></span>
-					</a>
+					<?php get_search_form(); ?>
+
+					<div class="section__actions">
+						<a class="btn btn--primary" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+							<span class="btn__label"><?php esc_html_e( 'Return home', 'vaedor-theme' ); ?></span>
+						</a>
+					</div>
 				</div>
 			</div>
 		</section>

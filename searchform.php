@@ -17,8 +17,8 @@ $vaedor_search_id = wp_unique_id( 'search-field-' );
 	</div>
 
 	<div class="form__actions">
-		<button class="button button--primary" type="submit">
-			<span class="button__label"><?php esc_html_e( 'Search', 'vaedor-theme' ); ?></span>
+		<button class="btn btn--primary" type="submit">
+			<span class="btn__label"><?php esc_html_e( 'Search', 'vaedor-theme' ); ?></span>
 		</button>
 	</div>
 </form>

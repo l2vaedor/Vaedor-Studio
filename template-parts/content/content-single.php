@@ -16,7 +16,10 @@
 
 	<?php if ( has_post_thumbnail() ) : ?>
 		<figure class="entry__media">
-			<?php the_post_thumbnail( 'large', array( 'class' => 'entry__image', 'sizes' => '(max-width: 760px) 100vw, 760px' ) ); ?>
+			<?php
+			$vaedor_width = (int) ( $GLOBALS['content_width'] ?? 640 );
+			the_post_thumbnail( 'large', array( 'class' => 'entry__image', 'sizes' => sprintf( '(max-width: %1$dpx) 100vw, %1$dpx', $vaedor_width ) ) );
+			?>
 		</figure>
 	<?php endif; ?>
 

@@ -1,52 +1,70 @@
 <?php
 /**
- * Title: Vaedor Base / Cards
+ * Title: Vaedor Base / Services and projects
  * Slug: vaedor-theme/cards
  * Categories: vaedor-base
  * Viewport Width: 1440
- * Description: Heading and a responsive grid of three cards. Core blocks only.
+ * Description: Eyebrow, heading with link, three service cards and two project cards. Matches VAEDOR BASE / 02.
  */
-
-$vaedor_image = esc_url( get_theme_file_uri( '/assets/images/section-placeholder.svg' ) );
+$vaedor_placeholder = esc_url( get_theme_file_uri( '/assets/images/section-placeholder.svg' ) );
+$vaedor_services = array(
+	array( 'Дизайн', 'Модерен и функционален дизайн, съобразен с твоята аудитория.' ),
+	array( 'Разработка', 'Чист, оптимизиран код и гъвкави решения с WordPress.' ),
+	array( 'Управление', 'Поддръжка, актуализации и спокойствие в дълготрайен план.' ),
+);
+$vaedor_projects = array(
+	array( 'Демо проект', 'Бутиков хотел', 'Уеб сайт' ),
+	array( 'Демо проект', 'Туристически сайт', 'Уеб сайт' ),
+);
 ?>
-<!-- wp:group {"tagName":"section","align":"full","className":"section","style":{"spacing":{"padding":{"top":"var:preset|spacing|2-xl","bottom":"var:preset|spacing|2-xl"}}},"layout":{"type":"constrained","contentSize":"100%"}} -->
-<section class="wp-block-group alignfull section" style="padding-top:var(--wp--preset--spacing--2-xl);padding-bottom:var(--wp--preset--spacing--2-xl)"><!-- wp:group {"className":"section__head"} -->
-<div class="wp-block-group section__head"><!-- wp:paragraph {"className":"section__eyebrow"} -->
-<p class="section__eyebrow"><?php esc_html_e( 'Services', 'vaedor-theme' ); ?></p>
+<!-- wp:group {"tagName":"section","align":"full","className":"section section--cards"} -->
+<section class="wp-block-group alignfull section section--cards"><!-- wp:group {"className":"section__head section__head--split"} -->
+<div class="wp-block-group section__head section__head--split"><!-- wp:group -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"section__eyebrow"} -->
+<p class="section__eyebrow">Какво правим</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"className":"section__title"} -->
-<h2 class="wp-block-heading section__title"><?php esc_html_e( 'A focused set of cards', 'vaedor-theme' ); ?></h2>
-<!-- /wp:heading -->
+<h2 class="wp-block-heading section__title">Услуги и избрани проекти.</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
 
-<!-- wp:paragraph {"className":"section__description"} -->
-<p class="section__description"><?php esc_html_e( 'Duplicate, remove or reorder cards using the List View.', 'vaedor-theme' ); ?></p>
+<!-- wp:paragraph {"className":"section__link"} -->
+<p class="section__link"><a href="#">Виж всички проекти →</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"layout":{"type":"grid","minimumColumnWidth":"16rem"}} -->
-<div class="wp-block-group"><?php for ( $vaedor_card = 1; $vaedor_card <= 3; $vaedor_card++ ) : ?><!-- wp:group {"className":"card"} -->
-<div class="wp-block-group card"><!-- wp:image {"sizeSlug":"large","linkDestination":"none","className":"card__media"} -->
-<figure class="wp-block-image size-large card__media"><img src="<?php echo $vaedor_image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>" alt=""/></figure>
-<!-- /wp:image -->
-
-<!-- wp:group {"className":"card__body"} -->
-<div class="wp-block-group card__body"><!-- wp:paragraph {"className":"card__meta"} -->
-<p class="card__meta"><?php echo esc_html( sprintf( /* translators: %d: card number. */ __( 'Category %d', 'vaedor-theme' ), $vaedor_card ) ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"level":3,"className":"card__title"} -->
-<h3 class="wp-block-heading card__title"><?php echo esc_html( sprintf( /* translators: %d: card number. */ __( 'Card title %d', 'vaedor-theme' ), $vaedor_card ) ); ?></h3>
+<!-- wp:vaedor/product-grid {"className":"section__grid","columnsDesktop":3,"columnsTablet":2,"columnsMobile":1} --><?php foreach ( $vaedor_services as $vaedor_service ) : ?><!-- wp:group {"className":"card card--service"} -->
+<div class="wp-block-group card card--service"><!-- wp:group {"className":"card__body"} -->
+<div class="wp-block-group card__body"><!-- wp:heading {"level":3,"className":"card__title"} -->
+<h3 class="wp-block-heading card__title"><?php echo esc_html( $vaedor_service[0] ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"card__content"} -->
-<p class="card__content"><?php esc_html_e( 'Summarize the item clearly and keep the action descriptive.', 'vaedor-theme' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"card__actions"} -->
-<p class="card__actions"><a href="#"><?php esc_html_e( 'Learn more', 'vaedor-theme' ); ?></a></p>
+<p class="card__content"><?php echo esc_html( $vaedor_service[1] ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
-<!-- /wp:group --><?php endfor; ?></div>
-<!-- /wp:group --></section>
+<!-- /wp:group --><?php endforeach; ?>
+<!-- /wp:vaedor/product-grid -->
+
+<!-- wp:vaedor/product-grid {"className":"section__grid section__grid--projects","columnsDesktop":2,"columnsTablet":2,"columnsMobile":1} --><?php foreach ( $vaedor_projects as $vaedor_project ) : ?><!-- wp:group {"className":"card card--project"} -->
+<div class="wp-block-group card card--project"><!-- wp:image {"sizeSlug":"large","linkDestination":"none","className":"card__media"} -->
+<figure class="wp-block-image size-large card__media"><img src="<?php echo $vaedor_placeholder; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>" alt="<?php echo esc_attr( $vaedor_project[1] ); ?>"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"card__tag"} -->
+<p class="card__tag"><?php echo esc_html( $vaedor_project[2] ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"card__overlay"} -->
+<div class="wp-block-group card__overlay"><!-- wp:heading {"level":3,"className":"card__title"} -->
+<h3 class="wp-block-heading card__title"><?php echo esc_html( $vaedor_project[0] ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"card__content"} -->
+<p class="card__content"><?php echo esc_html( $vaedor_project[1] ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --><?php endforeach; ?>
+<!-- /wp:vaedor/product-grid --></section>
 <!-- /wp:group -->

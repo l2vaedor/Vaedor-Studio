@@ -1,7 +1,8 @@
 // Core buttons (.wp-element-button) are styled in theme.json → styles.elements.button.
-// This mirrors that look for theme markup (.button) and plain form buttons.
-.button,
-:where(input[type="submit"], input[type="reset"]) {
+// .btn mirrors that look for theme markup. Pick the look with a modifier:
+// .btn--primary (filled), .btn--outline, .btn--text. Plain form buttons look like --primary.
+
+%btn-base {
 	display: inline-flex;
 	min-height: 2.75rem;
 	align-items: center;
@@ -9,10 +10,10 @@
 	gap: 0.5em;
 	max-width: 100%;
 	padding: 0.625rem 1.25rem;
-	border: 1px solid var(--accent-color);
+	border: 1px solid transparent;
 	border-radius: var(--radius-sm);
-	background: var(--accent-color);
-	color: var(--on-accent-color);
+	background: transparent;
+	color: inherit;
 	font-weight: 700;
 	line-height: 1.2;
 	text-align: center;
@@ -20,38 +21,60 @@
 	cursor: pointer;
 	transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 
+	&:active { transform: translateY(1px); }
+	&:focus-visible { outline-offset: 4px; }
+}
+
+%btn-primary {
+	border-color: var(--accent-color);
+	background: var(--accent-color);
+	color: var(--on-accent-color);
+
 	&:hover {
 		border-color: var(--secondary-accent-color);
 		background: var(--secondary-accent-color);
 		color: var(--on-accent-color);
 	}
-
-	&:active { transform: translateY(1px); }
-	&:focus-visible { outline-offset: 4px; }
 }
 
-.button--outline,
-.is-style-outline > .wp-block-button__link {
+%btn-outline {
 	padding: 0.625rem 1.25rem;
+	border-color: var(--accent-color);
 	background: transparent;
 	color: var(--accent-color);
 
 	&:hover { border-color: var(--accent-color); background: var(--accent-color); color: var(--on-accent-color); }
 }
 
+.btn {
+	@extend %btn-base;
+
+	&--primary { @extend %btn-primary; }
+	&--outline { @extend %btn-outline; }
+
+	// .btn.btn--text: a child theme's own .btn padding/background must not leak into the text button.
+	&.btn--text {
+		min-height: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--accent-color);
+
+		&::after { content: "→"; }
+		&:hover { background: transparent; color: var(--secondary-accent-color); text-decoration: underline; }
+	}
+
+	&[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+}
+
+:where(input[type="submit"], input[type="reset"]) {
+	@extend %btn-base;
+	@extend %btn-primary;
+}
+
+.is-style-outline > .wp-block-button__link { @extend %btn-outline; }
+
 // On a dark Group (own text color) outline buttons follow that color.
 :where(.has-text-color) .is-style-outline > .wp-block-button__link:not(:hover) { border-color: currentcolor; color: inherit; }
 
-.button--text {
-	min-height: 0;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	color: var(--accent-color);
-
-	&::after { content: "→"; }
-	&:hover { background: transparent; color: var(--secondary-accent-color); text-decoration: underline; }
-}
-
-:where(button, input):disabled,
-.button[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+:where(button, input):disabled { opacity: 0.55; cursor: not-allowed; }

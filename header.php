@@ -34,7 +34,9 @@ $vaedor_cta_url  = vaedor_option( 'header_cta_url' );
 			</div>
 
 			<?php if ( has_nav_menu( 'primary' ) ) : ?>
-				<nav id="primary-navigation" class="navigation navigation--primary" aria-label="<?php esc_attr_e( 'Primary menu', 'vaedor-theme' ); ?>" data-js="mobile-menu">
+				<nav id="primary-navigation" class="navigation navigation--primary" aria-label="<?php esc_attr_e( 'Primary menu', 'vaedor-theme' ); ?>" data-js="mobile-menu"
+					<?php /* translators: %s: parent menu item, e.g. "Services". Label of the button that opens its submenu. */ ?>
+					data-submenu-label="<?php esc_attr_e( '%s submenu', 'vaedor-theme' ); ?>">
 					<?php
 					wp_nav_menu(
 						array(
@@ -52,7 +54,7 @@ $vaedor_cta_url  = vaedor_option( 'header_cta_url' );
 			<?php if ( ( $vaedor_cta_text && $vaedor_cta_url ) || has_action( 'vaedor_header_actions' ) ) : ?>
 				<div class="header__actions">
 					<?php if ( $vaedor_cta_text && $vaedor_cta_url ) : ?>
-						<a class="button button--primary" href="<?php echo esc_url( $vaedor_cta_url ); ?>"><?php echo esc_html( $vaedor_cta_text ); ?></a>
+						<a class="btn btn--primary" href="<?php echo esc_url( $vaedor_cta_url ); ?>"><?php echo esc_html( $vaedor_cta_text ); ?></a>
 					<?php endif; ?>
 					<?php do_action( 'vaedor_header_actions' ); ?>
 				</div>

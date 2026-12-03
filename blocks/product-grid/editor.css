@@ -1,0 +1,9 @@
+/*
+ * Editor only. The block canvas can be narrow, so media queries would show
+ * one column. Here the desktop column count always applies. Tablet and mobile
+ * counts apply on the live site.
+ */
+
+.product-grid {
+	grid-template-columns: repeat(var(--product-grid-cols-desktop, 4), minmax(0, 1fr));
+}

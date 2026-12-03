@@ -12,6 +12,8 @@ body,
 	--background-color: var(--wp--preset--color--background-color);
 	--secondary-background-color: var(--wp--preset--color--secondary-background-color);
 	--border-color: var(--wp--preset--color--border-color);
+	--background-color-contrast: var(--wp--preset--color--background-color-contrast);
+	--text-color-contrast: var(--wp--preset--color--text-color-contrast);
 
 	--font-family-heading: var(--wp--preset--font-family--heading);
 	--font-size-sm: var(--wp--preset--font-size--small);
@@ -27,6 +29,7 @@ body,
 	--space-lg: var(--wp--preset--spacing--lg);
 	--space-xl: var(--wp--preset--spacing--xl);
 	--space-2xl: var(--wp--preset--spacing--2-xl);
+	--space-3xl: var(--wp--preset--spacing--3-xl);
 
 	--radius-sm: var(--wp--custom--radius--small);
 	--radius-md: var(--wp--custom--radius--medium);

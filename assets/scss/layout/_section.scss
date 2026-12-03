@@ -1,22 +1,58 @@
-// A plain page section. Layout, spacing, background and alignment come from
-// core block supports (Group padding, colors, text align), not modifiers.
+// A page section and its head. The only definition of .section__head, __eyebrow,
+// __title and __description: templates (archive, search, 404) and patterns share it.
+// Pattern-specific modifiers (.section--hero, .section--cards…) live in sections/_sections.scss.
 .section {
 	padding-block: var(--space-2xl);
 
 	&__head {
 		max-width: var(--content-width);
-		margin-block-end: var(--space-lg);
+		margin-block-end: var(--space-xl);
+
+		// Title block on the left, a link or button on the right.
+		&--split {
+			display: flex;
+			max-width: none;
+			align-items: flex-end;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: var(--space-lg);
+		}
 	}
 
 	&__eyebrow {
+		margin: 0 0 var(--space-xs);
+		color: var(--secondary-text-color);
 		font-size: var(--font-size-sm);
-		font-weight: 700;
-		letter-spacing: 0.06em;
+		font-weight: 600;
+		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		opacity: 0.8;
 	}
 
-	&__description { font-size: var(--font-size-lg); }
+	&__title {
+		margin: 0;
+		color: var(--heading-color);
+		font-family: var(--font-family-heading);
+		font-weight: 700;
+		line-height: 1.1;
 
-	&__title + &__description { margin-block-start: var(--space-sm); }
+		&--hero { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+	}
+
+	&__description {
+		margin: var(--space-sm) 0 0;
+		color: var(--text-color);
+		font-size: var(--font-size-lg);
+	}
 }
+
+// On a block with its own text color (e.g. a dark Group) the head follows that color.
+// (Core's own .has-*-color classes use !important, so a color set on the element itself still wins.)
+.has-text-color :is(.section__eyebrow, .section__title, .section__description) { color: inherit; }
+:where(.has-text-color) .section__eyebrow { opacity: 0.8; }
+
+// Paragraph block → Styles: "Eyebrow" looks like .section__eyebrow, "Lead" is larger intro text.
+.is-style-eyebrow { @extend .section__eyebrow; }
+.is-style-lead { font-size: var(--font-size-lg); }
+
+// Search form in a section head (search results) or body (404).
+:is(.section__head, .section__body) > .form--search { max-width: 32rem; margin-block-start: var(--space-md); }

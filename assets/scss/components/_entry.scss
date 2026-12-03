@@ -5,6 +5,10 @@
 
 	&--front { padding-block: 0; }
 
+	// "Nothing found" inside a section: the section already has the padding.
+	&--none { padding: 0; }
+	&--none > * + * { margin-block-start: var(--space-sm); }
+
 	&__header,
 	&__media { max-width: var(--content-width); margin-inline: auto; margin-block-end: var(--space-lg); }
 	&__meta { margin-block-end: var(--space-xs); color: var(--secondary-text-color); font-size: var(--font-size-sm); }
@@ -17,7 +21,8 @@
 	&__content > :is(h2, h3, h4) { margin-block-start: var(--space-xl); }
 }
 
-.main--sidebar .entry { --page-padding: 0px; }
+// Beside a sidebar the column already has the page padding (.main--sidebar).
+.main--sidebar :is(.entry, .comments, .post-navigation) { --page-padding: 0px; }
 
 .pagination,
 .pagination .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs); }
@@ -46,6 +51,7 @@
 	&__list .children { padding-inline-start: var(--space-sm); margin-block-start: var(--space-md); }
 }
 .comment-respond { margin-block-start: var(--space-lg); }
+.comment-reply-title { margin-block-end: var(--space-sm); }
 .comment-body > * + *,
 .comment-form > * + * { margin-block-start: var(--space-sm); }
 .comment-author .avatar { display: inline-block; vertical-align: middle; border-radius: 50%; }
