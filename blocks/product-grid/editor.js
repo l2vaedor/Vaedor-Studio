@@ -9,6 +9,7 @@
 	var registerBlockType = wp.blocks.registerBlockType;
 	var useBlockProps = wp.blockEditor.useBlockProps;
 	var InnerBlocks = wp.blockEditor.InnerBlocks;
+	var useInnerBlocksProps = wp.blockEditor.useInnerBlocksProps;
 	var InspectorControls = wp.blockEditor.InspectorControls;
 	var PanelBody = wp.components.PanelBody;
 	var RangeControl = wp.components.RangeControl;
@@ -32,6 +33,9 @@
 					'--product-grid-cols-mobile': attributes.columnsMobile
 				}
 			} );
+			// Inner blocks are direct children of the grid element, as on the site
+			// (InnerBlocks inside a div would add a wrapper and give one column).
+			var innerBlocksProps = useInnerBlocksProps( blockProps );
 
 			return el(
 				Fragment,
@@ -58,7 +62,7 @@
 						} )
 					)
 				),
-				el( 'div', blockProps, el( InnerBlocks, null ) )
+				el( 'div', innerBlocksProps )
 			);
 		},
 		save: function () {

@@ -2,6 +2,21 @@
 
 Child themes built on this base: check the "Child themes" notes before updating.
 
+## 2.3.1 — 2026-12-04
+
+Checked in the block editor: all 7 patterns parse as valid blocks; the Card, Eyebrow and Lead
+styles and the Landing template show up translated.
+
+### Fixed
+- Product grid in the editor showed one column: `InnerBlocks` added a wrapper inside the grid.
+  `editor.js` now uses `useInnerBlocksProps`, so the inner blocks are grid items, as on the site.
+- Project cards in the editor: the tag and the dark overlay sat below the image (the editor's block
+  wrapper `position: relative` won). They are now scoped to `.card--project`.
+- Service cards in a pattern grid had different heights (`.section__grid` centres items); a
+  `.section__grid.product-grid` stretches them.
+- The pattern placeholder image showed at 300×150: the SVG had no `width`/`height`. It now has
+  1200×800 and fills its column; `<description>` is now the valid SVG `<desc>`.
+
 ## 2.3.0 — 2026-12-04
 
 ### Fixed

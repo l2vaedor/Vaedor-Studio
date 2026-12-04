@@ -22,6 +22,9 @@
 	&__grid {
 		gap: var(--space-2xl);
 		align-items: center;
+
+		// Cards in a product grid share the row height.
+		&.product-grid { align-items: stretch; }
 	}
 
 	&__actions {
@@ -151,32 +154,35 @@
 		border: 0;
 		box-shadow: none;
 		color: var(--text-color-contrast);
-	}
 
-	&__tag {
-		position: absolute;
-		inset-block-start: var(--space-sm);
-		inset-inline-end: var(--space-sm);
-		z-index: 1;
-		margin: 0;
-		padding: 0.25rem 0.75rem;
-		border-radius: 999px;
-		background: color-mix(in srgb, var(--secondary-background-color) 90%, transparent);
-		font-size: var(--font-size-sm);
-		font-weight: 600;
-		color: var(--heading-color);
-	}
+		// Scoped to the project card: one class more than the editor's
+		// .block-editor-block-list__block { position: relative }, so the tag and the
+		// overlay sit on the image in the editor too.
+		.card__tag {
+			position: absolute;
+			inset-block-start: var(--space-sm);
+			inset-inline-end: var(--space-sm);
+			z-index: 1;
+			margin: 0;
+			padding: 0.25rem 0.75rem;
+			border-radius: 999px;
+			background: color-mix(in srgb, var(--secondary-background-color) 90%, transparent);
+			font-size: var(--font-size-sm);
+			font-weight: 600;
+			color: var(--heading-color);
+		}
 
-	&__overlay {
-		position: absolute;
-		inset-block-end: 0;
-		inset-inline: 0;
-		padding: var(--space-lg);
-		background: linear-gradient(to top, color-mix(in srgb, var(--background-color-contrast) 85%, transparent), transparent);
+		.card__overlay {
+			position: absolute;
+			inset-block-end: 0;
+			inset-inline: 0;
+			padding: var(--space-lg);
+			background: linear-gradient(to top, color-mix(in srgb, var(--background-color-contrast) 85%, transparent), transparent);
 
-		.card__title,
-		.card__content {
-			color: var(--text-color-contrast);
+			.card__title,
+			.card__content {
+				color: var(--text-color-contrast);
+			}
 		}
 	}
 }
