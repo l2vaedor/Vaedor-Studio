@@ -2,6 +2,33 @@
 
 Child themes built on this base: check the "Child themes" notes before updating.
 
+## 2.3.0 — 2026-12-04
+
+### Fixed
+- The product grid stylesheet loaded after a child theme's `style.css`, so a child could not change
+  `.product-grid` (gap, columns) without extra specificity. The grid CSS is now in `main.min.css` and
+  `editor.min.css` (`components/_product-grid.scss`); `blocks/product-grid/style.css` and
+  `editor.css` are gone, and so is the separate request on post lists.
+- Page template names from the base are translated under a child theme too (core used the child's text domain).
+
+### Changed
+- Pattern text is English and translatable (Bulgarian in `languages/bg_BG.po`), like the rest of the theme.
+  Pattern descriptions no longer mention the internal design reference.
+- Contact pattern: the text no longer mentions a form (there is none), sample email is `hello@example.com`.
+- FAQ pattern: the `summary` copy in the block comment is gone (the block reads it from `<summary>`).
+- `home.php`, `archive.php` and `search.php` share `template-parts/content/post-list.php`; pagination
+  now sits in `.section__body` on all three (it was outside on archive and search).
+- CSS budget: main 22 KB, editor 14 KB.
+
+### Added
+- Page template **Landing (no title)** (`page-templates/landing.php`): no title, sidebar or comments, for
+  landing pages other than the front page. The article gets `.entry--landing`.
+
+### Child themes
+- A child that styled `.product-grid` with extra specificity to beat the late block stylesheet can drop it.
+- A child that overrides `home.php`, `archive.php` or `search.php` keeps working; it can call
+  `get_template_part( 'template-parts/content/post-list' )` for the grid.
+
 ## 2.2.0 — 2026-12-03
 
 ### Fixed

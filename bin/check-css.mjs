@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 
-const BUDGETS = { 'assets/css/main.min.css': 20 * 1024, 'assets/css/editor.min.css': 12 * 1024 };
+const BUDGETS = { 'assets/css/main.min.css': 22 * 1024, 'assets/css/editor.min.css': 14 * 1024 };
 let failed = false;
 for (const [file, budget] of Object.entries(BUDGETS)) {
 	const buf = fs.readFileSync(new URL(`../${file}`, import.meta.url));

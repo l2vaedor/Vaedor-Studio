@@ -102,3 +102,20 @@ function vaedor_maybe_disable_emoji() {
 	add_filter( 'emoji_svg_url', '__return_false' );
 }
 add_action( 'init', 'vaedor_maybe_disable_emoji' );
+
+/**
+ * Translate the base theme's page template names under a child theme too: core
+ * translates the merged list with the child's text domain only.
+ *
+ * @param string[] $templates Template names keyed by file.
+ * @return string[]
+ */
+function vaedor_translate_page_templates( $templates ) {
+	foreach ( $templates as $file => $name ) {
+		if ( is_file( get_template_directory() . '/' . $file ) && ! is_file( get_stylesheet_directory() . '/' . $file ) ) {
+			$templates[ $file ] = translate( $name, 'vaedor-theme' ); // phpcs:ignore WordPress.WP.I18n -- names come from file headers, extracted by bin/i18n.mjs.
+		}
+	}
+	return $templates;
+}
+add_filter( 'theme_page_templates', 'vaedor_translate_page_templates' );

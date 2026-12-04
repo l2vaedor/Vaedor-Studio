@@ -29,9 +29,11 @@ inc/menus.php        menu locations, BEM menu classes
 inc/widgets.php      sidebar and footer widget areas
 inc/product-grid.php product grid block (render, assets) + post list column sliders
 inc/block-styles.php block styles: Group "Card", Paragraph "Eyebrow" / "Lead"
-blocks/product-grid/ block.json, editor.js (+ editor.asset.php), style.css, editor.css
+blocks/product-grid/ block.json, editor.js (+ editor.asset.php); its CSS is in assets/scss/components/_product-grid.scss
 front-page.php       no own layout: page template for a static front page, home.php for posts
-patterns/            hero, cards, content (process), media, faq, cta, contact
+patterns/            hero, cards, content (process), media, faq, cta, contact (English text, translated in languages/)
+page-templates/      landing.php: page without title, sidebar or comments
+template-parts/      post card, page/single/none content, post-list (grid + pagination for home, archive, search)
 assets/scss/         source; assets/css/ is generated
 assets/js/navigation.js  mobile menu + submenu buttons (aria-expanded, Escape, outside click)
 languages/           .pot, bg_BG.po (source) and the generated bg_BG.l10n.php + JSON
@@ -54,7 +56,7 @@ Do not edit the generated files. Production needs no Node.js.
 `--wp--preset--*` and `--wp--custom--*` variables that WordPress creates from `theme.json`.
 To change a value, change `theme.json`.
 
-Budget: `main.min.css` stays **under 20 KB** (about 4 KB gzipped); the pattern section kit
+Budget: `main.min.css` stays **under 22 KB** (about 4.5 KB gzipped), `editor.min.css` under 14 KB; the pattern section kit
 (`sections/_sections.scss`) is about 3 KB of that. `npm run check` fails when it is over.
 
 ## Class naming (BEM)
@@ -82,6 +84,8 @@ Columns: desktop 1–6, tablet 1–4, mobile 1–2, set in the block sidebar.
 It supports extra CSS classes, wide/full alignment and an HTML anchor.
 Post lists (`home.php`, `archive.php`, `search.php`) use the same grid; their columns are in
 Customizer → List columns (Колони на списъците). Card images get a matching `sizes` attribute.
+The grid CSS is part of `main.min.css` (`components/_product-grid.scss`), so a child theme's `style.css`,
+which loads after it, can override `.product-grid` without extra specificity.
 
 ## Block styles
 
@@ -136,6 +140,9 @@ files from the font's source (e.g. google-webfonts-helper or the foundry) and ch
 
 ## Translations
 
+Pattern text is English in the source too; Bulgarian sites get the `bg_BG` translation when the
+pattern is inserted. Replace the copy after inserting: it is sample text.
+
 Source strings are English; `languages/bg_BG.po` holds the Bulgarian translation.
 No WP-CLI or gettext tools needed:
 
@@ -165,7 +172,8 @@ A child theme is **only** `theme.json` + `style.css` + a few template/pattern fi
 Base loads the child's `style.css` automatically, on the frontend and in the editor, so the child needs no `functions.php`
 (fonts included, see below; `editor-styles`, `responsive-embeds` and `add_editor_style` are already set by the base).
 The footer has a **Footer** widget area for extra columns such as opening hours or social links.
-On the front page the title is hidden and `.alignfull` blocks span the full viewport.
+On the front page the title is hidden and `.alignfull` blocks span the full viewport. For other
+landing pages pick the page template **Landing (no title)**: same layout, no sidebar or comments.
 The base has no landing page of its own. A child theme that needs a fixed landing page
 ships its own `front-page.php` (see `vaedor-studio-child`).
 If a child theme needs PHP logic (CPTs, forms, integrations, options), that logic belongs in a plugin.

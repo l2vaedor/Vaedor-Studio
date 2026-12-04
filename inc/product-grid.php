@@ -69,7 +69,8 @@ function vaedor_render_product_grid( $attributes, $content ) {
 
 /**
  * Register the block from blocks/product-grid/block.json.
- * block.json loads editor.js, style.css (only where the block is used) and editor.css.
+ * block.json loads editor.js; the grid CSS is in main.min.css and editor.min.css
+ * (assets/scss/components/_product-grid.scss).
  */
 function vaedor_register_product_grid_block() {
 	register_block_type(
@@ -85,16 +86,6 @@ function vaedor_register_product_grid_block() {
 	);
 }
 add_action( 'init', 'vaedor_register_product_grid_block' );
-
-/**
- * Post lists (posts page, archives, search) use the same grid without the block, so load its style there too.
- */
-function vaedor_product_grid_assets() {
-	if ( is_home() || is_archive() || is_search() ) {
-		wp_enqueue_style( generate_block_asset_handle( 'vaedor/product-grid', 'style' ) );
-	}
-}
-add_action( 'wp_enqueue_scripts', 'vaedor_product_grid_assets' );
 
 /**
  * Customizer sliders for post lists (home and archive templates).
@@ -162,7 +153,7 @@ function vaedor_post_grid_sizes() {
 	$shell   = (int) wp_get_global_settings( array( 'custom', 'shell-width' ) );
 	$shell   = $shell > 0 ? $shell : 1400;
 
-	// Breakpoints match blocks/product-grid/style.css.
+	// Breakpoints match assets/scss/components/_product-grid.scss.
 	return sprintf(
 		'(max-width: 37.5rem) %dvw, (max-width: 63.99rem) %dvw, %dpx',
 		(int) ceil( 100 / $mobile ),

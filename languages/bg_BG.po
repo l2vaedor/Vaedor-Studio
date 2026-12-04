@@ -55,17 +55,17 @@ msgid "cards"
 msgstr "карти"
 
 #: blocks/product-grid/editor.js:17
-#: inc/product-grid.php:114
+#: inc/product-grid.php:105
 msgid "Desktop (1–6)"
 msgstr "Десктоп (1–6)"
 
 #: blocks/product-grid/editor.js:18
-#: inc/product-grid.php:115
+#: inc/product-grid.php:106
 msgid "Tablet (1–4)"
 msgstr "Таблет (1–4)"
 
 #: blocks/product-grid/editor.js:19
-#: inc/product-grid.php:116
+#: inc/product-grid.php:107
 msgid "Mobile (1–2)"
 msgstr "Мобилно (1–2)"
 
@@ -181,7 +181,7 @@ msgstr "Хедър"
 msgid "Footer"
 msgstr "Футър"
 
-#: inc/product-grid.php:108
+#: inc/product-grid.php:99
 msgid "List columns"
 msgstr "Колони на списъците"
 
@@ -211,6 +211,10 @@ msgstr "Уиджети до съдържанието в поддържаните
 msgid "Extra footer columns, e.g. opening hours or social links."
 msgstr "Допълнителни колони във футъра, напр. работно време или социални мрежи."
 
+#: page-templates/landing.php
+msgid "Landing (no title)"
+msgstr "Целева страница (без заглавие)"
+
 #: patterns/cards.php
 msgctxt "Pattern title"
 msgid "Vaedor Base / Services and projects"
@@ -218,8 +222,64 @@ msgstr "Vaedor Base / Услуги и проекти"
 
 #: patterns/cards.php
 msgctxt "Pattern description"
-msgid "Eyebrow, heading with link, three service cards and two project cards. Matches VAEDOR BASE / 02."
-msgstr "Надзаглавие, заглавие с линк, три карти за услуги и две карти за проекти. По VAEDOR BASE / 02."
+msgid "Eyebrow, heading with link, three service cards and two project cards."
+msgstr "Надзаглавие, заглавие с линк, три карти за услуги и две карти за проекти."
+
+#: patterns/cards.php:11
+#: patterns/content.php:45
+msgid "Design"
+msgstr "Дизайн"
+
+#: patterns/cards.php:11
+msgid "Modern, functional design made for your audience."
+msgstr "Модерен и функционален дизайн, съобразен с твоята аудитория."
+
+#: patterns/cards.php:12
+#: patterns/content.php:57
+msgid "Development"
+msgstr "Разработка"
+
+#: patterns/cards.php:12
+msgid "Clean, optimised code and flexible WordPress solutions."
+msgstr "Чист, оптимизиран код и гъвкави решения с WordPress."
+
+#: patterns/cards.php:13
+msgid "Management"
+msgstr "Управление"
+
+#: patterns/cards.php:13
+msgid "Maintenance, updates and peace of mind for the long term."
+msgstr "Поддръжка, актуализации и спокойствие в дълготрайен план."
+
+#: patterns/cards.php:16
+#: patterns/cards.php:17
+msgid "Demo project"
+msgstr "Демо проект"
+
+#: patterns/cards.php:16
+msgid "Boutique hotel"
+msgstr "Бутиков хотел"
+
+#: patterns/cards.php:16
+#: patterns/cards.php:17
+msgid "Website"
+msgstr "Уеб сайт"
+
+#: patterns/cards.php:17
+msgid "Travel website"
+msgstr "Туристически сайт"
+
+#: patterns/cards.php:24
+msgid "What we do"
+msgstr "Какво правим"
+
+#: patterns/cards.php:28
+msgid "Services and selected projects."
+msgstr "Услуги и избрани проекти."
+
+#: patterns/cards.php:33
+msgid "See all projects →"
+msgstr "Виж всички проекти →"
 
 #: patterns/contact.php
 msgctxt "Pattern title"
@@ -228,8 +288,28 @@ msgstr "Vaedor Base / Контакт"
 
 #: patterns/contact.php
 msgctxt "Pattern description"
-msgid "Heading, text and contact details. Form needs a form plugin. Matches VAEDOR BASE / 02."
-msgstr "Заглавие, текст и данни за контакт. Формата изисква плъгин за форми. По VAEDOR BASE / 02."
+msgid "Heading, text, contact details and an enquiry button."
+msgstr "Заглавие, текст, данни за контакт и бутон за запитване."
+
+#: patterns/contact.php:14
+msgid "Contact"
+msgstr "Контакт"
+
+#: patterns/contact.php:18
+msgid "Tell me about your project."
+msgstr "Разкажи ми за проекта."
+
+#: patterns/contact.php:22
+msgid "Send a message and I will get back to you as soon as possible to discuss the details."
+msgstr "Пиши ми и ще се свържа с теб възможно най-скоро, за да обсъдим детайлите."
+
+#: patterns/contact.php:33
+msgid "City, Country"
+msgstr "София, България"
+
+#: patterns/contact.php:41
+msgid "Send an enquiry →"
+msgstr "Изпрати запитване →"
 
 #: patterns/content.php
 msgctxt "Pattern title"
@@ -238,8 +318,44 @@ msgstr "Vaedor Base / Процес"
 
 #: patterns/content.php
 msgctxt "Pattern description"
-msgid "Heading with side text and a four-step process. Matches VAEDOR BASE / 02."
-msgstr "Заглавие с текст встрани и процес в четири стъпки. По VAEDOR BASE / 02."
+msgid "Heading with side text and a four-step process."
+msgstr "Заглавие с текст встрани и процес в четири стъпки."
+
+#: patterns/content.php:14
+msgid "Process"
+msgstr "Процес"
+
+#: patterns/content.php:18
+msgid "From idea to finished website."
+msgstr "От идея до готов сайт."
+
+#: patterns/content.php:23
+msgid "A clear, structured process that turns good ideas into real results."
+msgstr "Ясен и структуриран процес, с който превръщаме добрите идеи в реални резултати."
+
+#: patterns/content.php:33
+msgid "Conversation"
+msgstr "Разговор"
+
+#: patterns/content.php:36
+msgid "We talk about goals, ideas and specific needs."
+msgstr "Обсъждаме целите, идеите и конкретните нужди."
+
+#: patterns/content.php:48
+msgid "We create a visual concept that fits your brand."
+msgstr "Създаваме визуална концепция, съобразена с бранда ти."
+
+#: patterns/content.php:60
+msgid "We turn the design into a working website."
+msgstr "Превръщаме дизайна в работещ уеб сайт."
+
+#: patterns/content.php:69
+msgid "Launch"
+msgstr "Публикуване"
+
+#: patterns/content.php:72
+msgid "We test, optimise and put the site online."
+msgstr "Тестваме, оптимизираме и пускаме сайта онлайн."
 
 #: patterns/cta.php
 msgctxt "Pattern title"
@@ -248,8 +364,21 @@ msgstr "Vaedor Base / Призив за действие"
 
 #: patterns/cta.php
 msgctxt "Pattern description"
-msgid "Dark band with eyebrow, title and one button. Matches VAEDOR BASE / 02."
-msgstr "Тъмна лента с надзаглавие, заглавие и един бутон. По VAEDOR BASE / 02."
+msgid "Dark band with eyebrow, title and one button."
+msgstr "Тъмна лента с надзаглавие, заглавие и един бутон."
+
+#: patterns/cta.php:14
+msgid "Ready?"
+msgstr "Готов ли си?"
+
+#: patterns/cta.php:18
+msgid "Let’s build your website."
+msgstr "Да създадем твоя сайт."
+
+#: patterns/cta.php:24
+#: patterns/hero.php:28
+msgid "Discuss a project →"
+msgstr "Обсъди проект →"
 
 #: patterns/faq.php
 msgctxt "Pattern title"
@@ -258,8 +387,40 @@ msgstr "Vaedor Base / Често задавани въпроси"
 
 #: patterns/faq.php
 msgctxt "Pattern description"
-msgid "Heading on the left, expandable questions on the right. Matches VAEDOR BASE / 02."
-msgstr "Заглавие вляво, разгъващи се въпроси вдясно. По VAEDOR BASE / 02."
+msgid "Heading on the left, expandable questions on the right."
+msgstr "Заглавие вляво, разгъващи се въпроси вдясно."
+
+#: patterns/faq.php:14
+msgid "FAQ"
+msgstr "Чести въпроси"
+
+#: patterns/faq.php:18
+msgid "Before we start."
+msgstr "Преди да започнем."
+
+#: patterns/faq.php:24
+msgid "How long does it take to build a website?"
+msgstr "Колко време отнема изработката на сайт?"
+
+#: patterns/faq.php:25
+msgid "Usually 2 to 6 weeks, depending on how complex the project and its content are."
+msgstr "Обикновено отнема между 2 и 6 седмици, в зависимост от сложността на проекта и съдържанието."
+
+#: patterns/faq.php:30
+msgid "Do you work with WordPress?"
+msgstr "Работите ли с WordPress?"
+
+#: patterns/faq.php:31
+msgid "Yes. We build and maintain websites entirely on WordPress."
+msgstr "Да. Създаваме и поддържаме сайтове изцяло на WordPress."
+
+#: patterns/faq.php:36
+msgid "Can I manage the website myself?"
+msgstr "Ще мога ли сам да управлявам сайта?"
+
+#: patterns/faq.php:37
+msgid "Yes. You get a short training and can update texts, images and pages yourself."
+msgstr "Да. Ще получиш кратко обучение и ще можеш сам да обновяваш текстове, снимки и страници."
 
 #: patterns/hero.php
 msgctxt "Pattern title"
@@ -268,8 +429,28 @@ msgstr "Vaedor Base / Hero"
 
 #: patterns/hero.php
 msgctxt "Pattern description"
-msgid "Eyebrow, title, text, two buttons and a device mockup. Matches VAEDOR BASE / 02."
-msgstr "Надзаглавие, заглавие, текст, два бутона и макет на устройство. По VAEDOR BASE / 02."
+msgid "Eyebrow, title, text, two buttons and a device mockup."
+msgstr "Надзаглавие, заглавие, текст, два бутона и макет на устройство."
+
+#: patterns/hero.php:15
+msgid "Websites for business"
+msgstr "Уеб сайтове за бизнес"
+
+#: patterns/hero.php:19
+msgid "Websites with character and purpose."
+msgstr "Сайтове с характер и смисъл."
+
+#: patterns/hero.php:23
+msgid "We build websites that look great, work flawlessly and help businesses grow."
+msgstr "Създаваме уеб сайтове, които изглеждат отлично, работят безупречно и помагат на бизнеса да растат."
+
+#: patterns/hero.php:32
+msgid "See the projects"
+msgstr "Виж проектите"
+
+#: patterns/hero.php:39
+msgid "Business website demo on a laptop and a phone"
+msgstr "Демо на уеб сайт за бизнес на лаптоп и телефон"
 
 #: patterns/media.php
 msgctxt "Pattern title"
@@ -278,8 +459,32 @@ msgstr "Vaedor Base / Медия"
 
 #: patterns/media.php
 msgctxt "Pattern description"
-msgid "Image with heading, text and a key figure. Matches VAEDOR BASE / 02."
-msgstr "Изображение със заглавие, текст и ключова цифра. По VAEDOR BASE / 02."
+msgid "Image with heading, text and a key figure."
+msgstr "Изображение със заглавие, текст и ключова цифра."
+
+#: patterns/media.php:15
+msgid "Desk with a laptop and a notebook"
+msgstr "Работно място с лаптоп и бележник"
+
+#: patterns/media.php:21
+msgid "Better results together"
+msgstr "Заедно по-добри резултати"
+
+#: patterns/media.php:25
+msgid "We work with you directly."
+msgstr "Работим директно заедно."
+
+#: patterns/media.php:29
+msgid "We believe in open communication and partnership. We work with you directly, from the first idea to the final result."
+msgstr "Вярваме в откритата комуникация и партньорството. Работим директно с теб – от първата идея до финалния резултат."
+
+#: patterns/media.php:37
+msgid "years of experience"
+msgstr "години опит"
+
+#: patterns/media.php:37
+msgid "with web projects"
+msgstr "с уеб проекти"
 
 #. translators: %s: search query.
 #: search.php:19
@@ -314,7 +519,7 @@ msgstr "Нищо не е намерено"
 msgid "Try another search or return to the home page."
 msgstr "Опитайте друго търсене или се върнете към началната страница."
 
-#: template-parts/content/content-page.php:26
+#: template-parts/content/content-page.php:29
 #: template-parts/content/content-single.php:29
 msgid "Page"
 msgstr "Страница"

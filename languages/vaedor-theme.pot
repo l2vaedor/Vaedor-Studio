@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Vaedor Base 2.2.0\n"
+"Project-Id-Version: Vaedor Base 2.3.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -53,17 +53,17 @@ msgid "cards"
 msgstr ""
 
 #: blocks/product-grid/editor.js:17
-#: inc/product-grid.php:114
+#: inc/product-grid.php:105
 msgid "Desktop (1–6)"
 msgstr ""
 
 #: blocks/product-grid/editor.js:18
-#: inc/product-grid.php:115
+#: inc/product-grid.php:106
 msgid "Tablet (1–4)"
 msgstr ""
 
 #: blocks/product-grid/editor.js:19
-#: inc/product-grid.php:116
+#: inc/product-grid.php:107
 msgid "Mobile (1–2)"
 msgstr ""
 
@@ -179,7 +179,7 @@ msgstr ""
 msgid "Footer"
 msgstr ""
 
-#: inc/product-grid.php:108
+#: inc/product-grid.php:99
 msgid "List columns"
 msgstr ""
 
@@ -209,6 +209,10 @@ msgstr ""
 msgid "Extra footer columns, e.g. opening hours or social links."
 msgstr ""
 
+#: page-templates/landing.php
+msgid "Landing (no title)"
+msgstr ""
+
 #: patterns/cards.php
 msgctxt "Pattern title"
 msgid "Vaedor Base / Services and projects"
@@ -216,7 +220,63 @@ msgstr ""
 
 #: patterns/cards.php
 msgctxt "Pattern description"
-msgid "Eyebrow, heading with link, three service cards and two project cards. Matches VAEDOR BASE / 02."
+msgid "Eyebrow, heading with link, three service cards and two project cards."
+msgstr ""
+
+#: patterns/cards.php:11
+#: patterns/content.php:45
+msgid "Design"
+msgstr ""
+
+#: patterns/cards.php:11
+msgid "Modern, functional design made for your audience."
+msgstr ""
+
+#: patterns/cards.php:12
+#: patterns/content.php:57
+msgid "Development"
+msgstr ""
+
+#: patterns/cards.php:12
+msgid "Clean, optimised code and flexible WordPress solutions."
+msgstr ""
+
+#: patterns/cards.php:13
+msgid "Management"
+msgstr ""
+
+#: patterns/cards.php:13
+msgid "Maintenance, updates and peace of mind for the long term."
+msgstr ""
+
+#: patterns/cards.php:16
+#: patterns/cards.php:17
+msgid "Demo project"
+msgstr ""
+
+#: patterns/cards.php:16
+msgid "Boutique hotel"
+msgstr ""
+
+#: patterns/cards.php:16
+#: patterns/cards.php:17
+msgid "Website"
+msgstr ""
+
+#: patterns/cards.php:17
+msgid "Travel website"
+msgstr ""
+
+#: patterns/cards.php:24
+msgid "What we do"
+msgstr ""
+
+#: patterns/cards.php:28
+msgid "Services and selected projects."
+msgstr ""
+
+#: patterns/cards.php:33
+msgid "See all projects →"
 msgstr ""
 
 #: patterns/contact.php
@@ -226,7 +286,27 @@ msgstr ""
 
 #: patterns/contact.php
 msgctxt "Pattern description"
-msgid "Heading, text and contact details. Form needs a form plugin. Matches VAEDOR BASE / 02."
+msgid "Heading, text, contact details and an enquiry button."
+msgstr ""
+
+#: patterns/contact.php:14
+msgid "Contact"
+msgstr ""
+
+#: patterns/contact.php:18
+msgid "Tell me about your project."
+msgstr ""
+
+#: patterns/contact.php:22
+msgid "Send a message and I will get back to you as soon as possible to discuss the details."
+msgstr ""
+
+#: patterns/contact.php:33
+msgid "City, Country"
+msgstr ""
+
+#: patterns/contact.php:41
+msgid "Send an enquiry →"
 msgstr ""
 
 #: patterns/content.php
@@ -236,7 +316,43 @@ msgstr ""
 
 #: patterns/content.php
 msgctxt "Pattern description"
-msgid "Heading with side text and a four-step process. Matches VAEDOR BASE / 02."
+msgid "Heading with side text and a four-step process."
+msgstr ""
+
+#: patterns/content.php:14
+msgid "Process"
+msgstr ""
+
+#: patterns/content.php:18
+msgid "From idea to finished website."
+msgstr ""
+
+#: patterns/content.php:23
+msgid "A clear, structured process that turns good ideas into real results."
+msgstr ""
+
+#: patterns/content.php:33
+msgid "Conversation"
+msgstr ""
+
+#: patterns/content.php:36
+msgid "We talk about goals, ideas and specific needs."
+msgstr ""
+
+#: patterns/content.php:48
+msgid "We create a visual concept that fits your brand."
+msgstr ""
+
+#: patterns/content.php:60
+msgid "We turn the design into a working website."
+msgstr ""
+
+#: patterns/content.php:69
+msgid "Launch"
+msgstr ""
+
+#: patterns/content.php:72
+msgid "We test, optimise and put the site online."
 msgstr ""
 
 #: patterns/cta.php
@@ -246,7 +362,20 @@ msgstr ""
 
 #: patterns/cta.php
 msgctxt "Pattern description"
-msgid "Dark band with eyebrow, title and one button. Matches VAEDOR BASE / 02."
+msgid "Dark band with eyebrow, title and one button."
+msgstr ""
+
+#: patterns/cta.php:14
+msgid "Ready?"
+msgstr ""
+
+#: patterns/cta.php:18
+msgid "Let’s build your website."
+msgstr ""
+
+#: patterns/cta.php:24
+#: patterns/hero.php:28
+msgid "Discuss a project →"
 msgstr ""
 
 #: patterns/faq.php
@@ -256,7 +385,39 @@ msgstr ""
 
 #: patterns/faq.php
 msgctxt "Pattern description"
-msgid "Heading on the left, expandable questions on the right. Matches VAEDOR BASE / 02."
+msgid "Heading on the left, expandable questions on the right."
+msgstr ""
+
+#: patterns/faq.php:14
+msgid "FAQ"
+msgstr ""
+
+#: patterns/faq.php:18
+msgid "Before we start."
+msgstr ""
+
+#: patterns/faq.php:24
+msgid "How long does it take to build a website?"
+msgstr ""
+
+#: patterns/faq.php:25
+msgid "Usually 2 to 6 weeks, depending on how complex the project and its content are."
+msgstr ""
+
+#: patterns/faq.php:30
+msgid "Do you work with WordPress?"
+msgstr ""
+
+#: patterns/faq.php:31
+msgid "Yes. We build and maintain websites entirely on WordPress."
+msgstr ""
+
+#: patterns/faq.php:36
+msgid "Can I manage the website myself?"
+msgstr ""
+
+#: patterns/faq.php:37
+msgid "Yes. You get a short training and can update texts, images and pages yourself."
 msgstr ""
 
 #: patterns/hero.php
@@ -266,7 +427,27 @@ msgstr ""
 
 #: patterns/hero.php
 msgctxt "Pattern description"
-msgid "Eyebrow, title, text, two buttons and a device mockup. Matches VAEDOR BASE / 02."
+msgid "Eyebrow, title, text, two buttons and a device mockup."
+msgstr ""
+
+#: patterns/hero.php:15
+msgid "Websites for business"
+msgstr ""
+
+#: patterns/hero.php:19
+msgid "Websites with character and purpose."
+msgstr ""
+
+#: patterns/hero.php:23
+msgid "We build websites that look great, work flawlessly and help businesses grow."
+msgstr ""
+
+#: patterns/hero.php:32
+msgid "See the projects"
+msgstr ""
+
+#: patterns/hero.php:39
+msgid "Business website demo on a laptop and a phone"
 msgstr ""
 
 #: patterns/media.php
@@ -276,7 +457,31 @@ msgstr ""
 
 #: patterns/media.php
 msgctxt "Pattern description"
-msgid "Image with heading, text and a key figure. Matches VAEDOR BASE / 02."
+msgid "Image with heading, text and a key figure."
+msgstr ""
+
+#: patterns/media.php:15
+msgid "Desk with a laptop and a notebook"
+msgstr ""
+
+#: patterns/media.php:21
+msgid "Better results together"
+msgstr ""
+
+#: patterns/media.php:25
+msgid "We work with you directly."
+msgstr ""
+
+#: patterns/media.php:29
+msgid "We believe in open communication and partnership. We work with you directly, from the first idea to the final result."
+msgstr ""
+
+#: patterns/media.php:37
+msgid "years of experience"
+msgstr ""
+
+#: patterns/media.php:37
+msgid "with web projects"
 msgstr ""
 
 #. translators: %s: search query.
@@ -312,7 +517,7 @@ msgstr ""
 msgid "Try another search or return to the home page."
 msgstr ""
 
-#: template-parts/content/content-page.php:26
+#: template-parts/content/content-page.php:29
 #: template-parts/content/content-single.php:29
 msgid "Page"
 msgstr ""

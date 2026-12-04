@@ -6,4 +6,5 @@
 @use 'components/button';
 @use 'components/forms';
 @use 'components/card';
+@use 'components/product-grid' with ($responsive: false);
 @use 'gutenberg/blocks';

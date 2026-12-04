@@ -80,6 +80,10 @@ function extract() {
 			if (desc) add({ msgid: desc[1].trim(), msgctxt: 'Pattern description' }, rel);
 		}
 
+		// Page templates: WordPress translates the name with the theme text domain, no context.
+		const template = src.match(/^\s*\*\s*Template Name:\s*(.+)$/m);
+		if (template) add({ msgid: template[1].trim() }, rel);
+
 		for (const { re, map } of CALLS) {
 			re.lastIndex = 0;
 			let m;

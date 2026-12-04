@@ -24,22 +24,7 @@ get_header();
 					<?php get_search_form(); ?>
 				</div>
 
-				<?php if ( have_posts() ) : ?>
-					<div class="section__body"><div class="card-grid product-grid" style="<?php echo esc_attr( vaedor_post_grid_style() ); ?>">
-						<?php
-						while ( have_posts() ) :
-							the_post();
-							get_template_part( 'template-parts/components/post-card' );
-						endwhile;
-						?>
-					</div></div>
-
-					<?php vaedor_posts_pagination(); ?>
-				<?php else : ?>
-					<div class="section__body">
-						<?php get_template_part( 'template-parts/content/content', 'none' ); ?>
-					</div>
-				<?php endif; ?>
+				<?php get_template_part( 'template-parts/content/post-list' ); ?>
 			</div>
 		</section>
 	</div>

@@ -4,33 +4,33 @@
  * Slug: vaedor-theme/cards
  * Categories: vaedor-base
  * Viewport Width: 1440
- * Description: Eyebrow, heading with link, three service cards and two project cards. Matches VAEDOR BASE / 02.
+ * Description: Eyebrow, heading with link, three service cards and two project cards.
  */
 $vaedor_placeholder = esc_url( get_theme_file_uri( '/assets/images/section-placeholder.svg' ) );
 $vaedor_services = array(
-	array( 'Дизайн', 'Модерен и функционален дизайн, съобразен с твоята аудитория.' ),
-	array( 'Разработка', 'Чист, оптимизиран код и гъвкави решения с WordPress.' ),
-	array( 'Управление', 'Поддръжка, актуализации и спокойствие в дълготрайен план.' ),
+	array( __( 'Design', 'vaedor-theme' ), __( 'Modern, functional design made for your audience.', 'vaedor-theme' ) ),
+	array( __( 'Development', 'vaedor-theme' ), __( 'Clean, optimised code and flexible WordPress solutions.', 'vaedor-theme' ) ),
+	array( __( 'Management', 'vaedor-theme' ), __( 'Maintenance, updates and peace of mind for the long term.', 'vaedor-theme' ) ),
 );
 $vaedor_projects = array(
-	array( 'Демо проект', 'Бутиков хотел', 'Уеб сайт' ),
-	array( 'Демо проект', 'Туристически сайт', 'Уеб сайт' ),
+	array( __( 'Demo project', 'vaedor-theme' ), __( 'Boutique hotel', 'vaedor-theme' ), __( 'Website', 'vaedor-theme' ) ),
+	array( __( 'Demo project', 'vaedor-theme' ), __( 'Travel website', 'vaedor-theme' ), __( 'Website', 'vaedor-theme' ) ),
 );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"section section--cards"} -->
 <section class="wp-block-group alignfull section section--cards"><!-- wp:group {"className":"section__head section__head--split"} -->
 <div class="wp-block-group section__head section__head--split"><!-- wp:group -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"section__eyebrow"} -->
-<p class="section__eyebrow">Какво правим</p>
+<p class="section__eyebrow"><?php esc_html_e( 'What we do', 'vaedor-theme' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"className":"section__title"} -->
-<h2 class="wp-block-heading section__title">Услуги и избрани проекти.</h2>
+<h2 class="wp-block-heading section__title"><?php esc_html_e( 'Services and selected projects.', 'vaedor-theme' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"section__link"} -->
-<p class="section__link"><a href="#">Виж всички проекти →</a></p>
+<p class="section__link"><a href="#"><?php esc_html_e( 'See all projects →', 'vaedor-theme' ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

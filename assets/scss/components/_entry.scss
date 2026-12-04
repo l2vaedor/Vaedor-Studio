@@ -3,7 +3,8 @@
 .entry {
 	padding: var(--space-2xl) var(--page-padding);
 
-	&--front { padding-block: 0; }
+	&--front,
+	&--landing { padding-block: 0; }
 
 	// "Nothing found" inside a section: the section already has the padding.
 	&--none { padding: 0; }
