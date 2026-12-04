@@ -124,7 +124,9 @@ add_filter( 'vaedor_entry_meta', fn( $parts ) => array_diff( $parts, array( 'aut
 
 ## Fonts
 
-The base uses system fonts. A child theme ships its own fonts as local `.woff2` files and
+The base uses system fonts: no files to load, Cyrillic on every platform (Segoe UI, San
+Francisco, Roboto, Helvetica/Arial, Noto). Four presets: `base` and `heading` (the same sans
+stack), `serif` (Cambria, Georgia…) and `monospace` (for `code`). A child theme ships its own fonts as local `.woff2` files and
 declares them in its `theme.json` with `fontFace`. WordPress then prints the `@font-face` rules
 on the site **and** in the editor; no PHP, no Google Fonts request (which sends visitor IPs to
 Google, a GDPR problem for EU clients). `file:./` resolves to the child theme folder.
@@ -146,7 +148,9 @@ Google, a GDPR problem for EU clients). `file:./` resolves to the child theme fo
 }
 ```
 
-Keep the slugs `base` and `heading`: the theme's CSS reads those two. Prefer one variable
+Keep the slugs `base` and `heading`: the theme's CSS reads those two. A child's
+`fontFamilies` replaces the whole base list; copy `serif` or `monospace` if the editor should
+still offer them (`code` falls back to the system monospace font). Prefer one variable
 font per family (`"fontWeight": "400 700"`) and only the styles you use. Download `.woff2`
 files from the font's source (e.g. google-webfonts-helper or the foundry) and check the license
 (OFL is fine). See `vaedor-restaurant` for a working example.

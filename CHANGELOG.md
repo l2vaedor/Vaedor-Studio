@@ -2,6 +2,22 @@
 
 Child themes built on this base: check the "Child themes" notes before updating.
 
+## 2.5.1 — 2026-12-04
+
+Checked the primary menu without JavaScript (desktop 1280, mobile 375): on desktop submenus
+open on hover and keyboard focus, the second level shows inside the panel; on mobile the menu
+is a full open list. No change needed.
+
+### Changed
+- Fonts: fuller system font stack (Roboto, Helvetica Neue, Arial, Noto Sans, Liberation Sans and
+  emoji fonts after `system-ui` / Segoe UI), so every platform gets a sans with Cyrillic.
+- New font presets `serif` (Cambria, Georgia, Noto Serif, Times New Roman) and `monospace`
+  (ui-monospace, Cascadia Mono, Menlo, Consolas). `code` uses the `monospace` preset.
+
+### Child themes
+- A child with its own `fontFamilies` is unchanged; it does not get the two new presets
+  (theme.json replaces the list) and `code` keeps the system monospace font.
+
 ## 2.5.0 — 2026-12-04
 
 Checked the primary menu with 2 submenu levels on desktop (1280) and mobile (375): toggles, hover,

@@ -43,7 +43,7 @@ a:hover { color: var(--secondary-accent-color); }
 :where(ul, ol) { padding-inline-start: 1.5em; }
 :where(blockquote) { padding: var(--space-md); border-inline-start: 3px solid var(--accent-color); background: var(--secondary-background-color); }
 :where(pre) { max-width: 100%; overflow: auto; padding: var(--space-sm); background: var(--secondary-background-color); }
-:where(code) { padding: 0.1em 0.3em; background: var(--secondary-background-color); font-family: ui-monospace, monospace; }
+:where(code) { padding: 0.1em 0.3em; background: var(--secondary-background-color); font-family: var(--wp--preset--font-family--monospace, ui-monospace, monospace); }
 :where(hr) { margin-block: var(--space-lg); border: 0; border-block-start: var(--line); }
 :where(table) { width: 100%; border-collapse: collapse; }
 :where(th, td) { padding: 0.75rem; border: var(--line); text-align: start; }
