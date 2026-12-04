@@ -1,0 +1,14 @@
+# Text files use LF everywhere (also on Windows with core.autocrlf=true).
+* text=auto eol=lf
+
+# Binary files: no line-ending conversion, no text diff.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary

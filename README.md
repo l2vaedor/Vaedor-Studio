@@ -17,6 +17,9 @@ Requirements: WordPress 6.6+, PHP 8.0+.
 | Page content and section layout | Gutenberg, with core blocks (Group, Columns, Cover, Buttons…) |
 
 Customizer values are theme mods. An empty value falls back to `theme.json`.
+Colors that depend on others follow them: a new accent sets the hover color and the text on
+accent; a new text or background color sets the muted text (kept at 4.5:1 contrast or more) and
+the border color.
 
 ## Structure
 
@@ -108,6 +111,16 @@ Filters for a child theme or a plugin (they must run before `after_setup_theme`)
 | `vaedor_wp_block_styles` | `true` | `false` drops core's opinionated block CSS (`wp-block-styles`) |
 | `vaedor_disable_emoji` | `false` | `true` removes WordPress emoji scripts and styles |
 | `vaedor_content_width` | from `theme.json` | content width for embeds and images |
+| `vaedor_entry_meta` | `date, author, categories, tags` | post details on single posts; drop or reorder parts |
+
+## Single posts
+
+Above the title: date · author · categories (the default "Uncategorized" alone is not shown).
+Below the content: tags. A one-author site drops the author:
+
+```php
+add_filter( 'vaedor_entry_meta', fn( $parts ) => array_diff( $parts, array( 'author' ) ) );
+```
 
 ## Fonts
 
@@ -173,6 +186,11 @@ warnings; keep it that way.
 Skip link, labelled navigation landmarks, `aria-expanded` menu toggle with Escape support,
 a button after every parent menu item that opens its submenu (touch and keyboard; hover still works on desktop),
 visible `:focus-visible` outlines, and `prefers-reduced-motion`, which disables transitions and animations.
+
+## Theme screenshot
+
+`screenshot.png` (1200×900) shows the base with the Hero and Services patterns. A child theme
+ships its own `screenshot.png` with its look.
 
 ## Child themes and plugins
 

@@ -1,6 +1,7 @@
 <?php
 /**
- * Single post content template part.
+ * Single post content template part. Date, author, categories and tags: see
+ * vaedor_entry_meta_parts() in inc/template-functions.php.
  *
  * @package Vaedor_Base
  */
@@ -8,9 +9,7 @@
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'entry entry--single' ); ?>>
 	<header class="entry__header">
-		<div class="entry__meta">
-			<time class="entry__date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
-		</div>
+		<div class="entry__meta"><?php vaedor_entry_meta(); ?></div>
 
 		<?php the_title( '<h1 class="entry__title">', '</h1>' ); ?>
 	</header>
@@ -41,4 +40,6 @@
 		);
 		?>
 	</div>
+
+	<?php vaedor_entry_tags(); ?>
 </article>

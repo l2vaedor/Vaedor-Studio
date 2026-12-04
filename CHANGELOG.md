@@ -2,6 +2,21 @@
 
 Child themes built on this base: check the "Child themes" notes before updating.
 
+## 2.4.0 — 2026-12-04
+
+### Added
+- Single posts show the author and the categories next to the date (`date · author · categories`;
+  the default category alone is hidden) and the tags below the content. Filter `vaedor_entry_meta`
+  drops or reorders the parts.
+- Customizer: a new text or background color also sets the muted text color (as light as it can be
+  while it keeps 4.5:1 contrast on the background) and the border color.
+- `screenshot.png` (1200×900): the base with the Hero and Services patterns.
+- `.gitattributes`: LF line endings for text files, binary fonts and images.
+- Git tags for each version (`v2.2.0` …).
+
+### Child themes
+- A child theme that styled `.entry__meta` as one line of text: it is now a flex row with `·` separators.
+
 ## 2.3.2 — 2026-12-04
 
 ### Changed

@@ -196,6 +196,22 @@ function vaedor_customizer_palette( $theme_json ) {
 		}
 	}
 
+	// A new text or background color also needs matching muted text and borders.
+	$has_text = sanitize_hex_color( (string) get_theme_mod( 'vaedor_color_text-color', '' ) );
+	$has_bg   = sanitize_hex_color( (string) get_theme_mod( 'vaedor_color_background-color', '' ) );
+	if ( ( $has_text || $has_bg ) && isset( $colors['text-color'], $colors['background-color'] ) ) {
+		$text = sanitize_hex_color( $palette[ $colors['text-color'] ]['color'] );
+		$bg   = sanitize_hex_color( $palette[ $colors['background-color'] ]['color'] );
+		if ( $text && $bg ) {
+			if ( isset( $colors['secondary-text-color'] ) ) {
+				$palette[ $colors['secondary-text-color'] ]['color'] = vaedor_muted_hex( $text, $bg );
+			}
+			if ( isset( $colors['border-color'] ) ) {
+				$palette[ $colors['border-color'] ]['color'] = vaedor_mix_hex( $bg, $text, 0.15 );
+			}
+		}
+	}
+
 	if ( ! $changed ) {
 		return $theme_json;
 	}
@@ -239,6 +255,24 @@ function vaedor_mix_hex( $color, $with, $amount ) {
 		$c[] = (int) round( $channel * ( 1 - $amount ) + $b[ $i ] * $amount );
 	}
 	return vsprintf( '#%02X%02X%02X', $c );
+}
+
+/**
+ * Muted text color: the text color moved toward the background, as far as it can go
+ * while it still reads on that background (WCAG AA, 4.5:1).
+ *
+ * @param string $text       Text color.
+ * @param string $background Background color.
+ * @return string #RRGGBB
+ */
+function vaedor_muted_hex( $text, $background ) {
+	foreach ( array( 0.3, 0.25, 0.2, 0.15, 0.1, 0.05 ) as $amount ) {
+		$muted = vaedor_mix_hex( $text, $background, $amount );
+		if ( vaedor_contrast_ratio( $muted, $background ) >= 4.5 ) {
+			return $muted;
+		}
+	}
+	return vaedor_mix_hex( $text, $background, 0 );
 }
 
 /**

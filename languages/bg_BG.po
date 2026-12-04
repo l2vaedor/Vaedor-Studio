@@ -54,22 +54,22 @@ msgctxt "block keyword"
 msgid "cards"
 msgstr "карти"
 
-#: blocks/product-grid/editor.js:17
+#: blocks/product-grid/editor.js:18
 #: inc/product-grid.php:105
 msgid "Desktop (1–6)"
 msgstr "Десктоп (1–6)"
 
-#: blocks/product-grid/editor.js:18
+#: blocks/product-grid/editor.js:19
 #: inc/product-grid.php:106
 msgid "Tablet (1–4)"
 msgstr "Таблет (1–4)"
 
-#: blocks/product-grid/editor.js:19
+#: blocks/product-grid/editor.js:20
 #: inc/product-grid.php:107
 msgid "Mobile (1–2)"
 msgstr "Мобилно (1–2)"
 
-#: blocks/product-grid/editor.js:44
+#: blocks/product-grid/editor.js:48
 msgid "Columns"
 msgstr "Колони"
 
@@ -112,7 +112,7 @@ msgstr "Подменю „%s“"
 msgid "Menu"
 msgstr "Меню"
 
-#: home.php:14
+#: home.php:15
 msgid "Latest posts"
 msgstr "Последни публикации"
 
@@ -144,39 +144,39 @@ msgstr "Заглавия"
 msgid "Background"
 msgstr "Фон"
 
-#: inc/customizer.php:36
+#: inc/customizer.php:37
 msgid "Header button text"
 msgstr "Текст на бутона в хедъра"
 
-#: inc/customizer.php:37
+#: inc/customizer.php:42
 msgid "Header button URL"
 msgstr "Линк на бутона в хедъра"
 
-#: inc/customizer.php:38
+#: inc/customizer.php:47
 msgid "Footer description"
 msgstr "Описание във футъра"
 
-#: inc/customizer.php:39
+#: inc/customizer.php:52
 msgid "Address"
 msgstr "Адрес"
 
-#: inc/customizer.php:40
+#: inc/customizer.php:57
 msgid "Phone"
 msgstr "Телефон"
 
-#: inc/customizer.php:41
+#: inc/customizer.php:62
 msgid "Email"
 msgstr "Имейл"
 
-#: inc/customizer.php:42
+#: inc/customizer.php:67
 msgid "Copyright ({year} and {site} are replaced)"
 msgstr "Авторски права ({year} и {site} се заменят)"
 
-#: inc/customizer.php:59
+#: inc/customizer.php:105
 msgid "Header"
 msgstr "Хедър"
 
-#: inc/customizer.php:60
+#: inc/customizer.php:112
 #: inc/widgets.php:32
 msgid "Footer"
 msgstr "Футър"
@@ -189,15 +189,27 @@ msgstr "Колони на списъците"
 msgid "Vaedor Base"
 msgstr "Vaedor Base"
 
-#: inc/template-functions.php:20
+#: inc/template-functions.php:32
 #: single.php:21
 msgid "Previous"
 msgstr "Предишна"
 
-#: inc/template-functions.php:21
+#: inc/template-functions.php:33
 #: single.php:22
 msgid "Next"
 msgstr "Следваща"
+
+#: inc/template-functions.php:79
+msgid "Author:"
+msgstr "Автор:"
+
+#: inc/template-functions.php:86
+msgid "Categories:"
+msgstr "Категории:"
+
+#: inc/template-functions.php:108
+msgid "Tags"
+msgstr "Етикети"
 
 #: inc/widgets.php:20
 msgid "Primary sidebar"
@@ -225,59 +237,59 @@ msgctxt "Pattern description"
 msgid "Eyebrow, heading with link, three service cards and two project cards."
 msgstr "Надзаглавие, заглавие с линк, три карти за услуги и две карти за проекти."
 
-#: patterns/cards.php:11
-#: patterns/content.php:45
+#: patterns/cards.php:14
+#: patterns/content.php:48
 msgid "Design"
 msgstr "Дизайн"
 
-#: patterns/cards.php:11
+#: patterns/cards.php:14
 msgid "Modern, functional design made for your audience."
 msgstr "Модерен и функционален дизайн, съобразен с твоята аудитория."
 
-#: patterns/cards.php:12
-#: patterns/content.php:57
+#: patterns/cards.php:15
+#: patterns/content.php:60
 msgid "Development"
 msgstr "Разработка"
 
-#: patterns/cards.php:12
+#: patterns/cards.php:15
 msgid "Clean, optimised code and flexible WordPress solutions."
 msgstr "Чист, оптимизиран код и гъвкави решения с WordPress."
 
-#: patterns/cards.php:13
+#: patterns/cards.php:16
 msgid "Management"
 msgstr "Управление"
 
-#: patterns/cards.php:13
+#: patterns/cards.php:16
 msgid "Maintenance, updates and peace of mind for the long term."
 msgstr "Поддръжка, актуализации и спокойствие в дълготрайен план."
 
-#: patterns/cards.php:16
-#: patterns/cards.php:17
+#: patterns/cards.php:19
+#: patterns/cards.php:20
 msgid "Demo project"
 msgstr "Демо проект"
 
-#: patterns/cards.php:16
+#: patterns/cards.php:19
 msgid "Boutique hotel"
 msgstr "Бутиков хотел"
 
-#: patterns/cards.php:16
-#: patterns/cards.php:17
+#: patterns/cards.php:19
+#: patterns/cards.php:20
 msgid "Website"
 msgstr "Уеб сайт"
 
-#: patterns/cards.php:17
+#: patterns/cards.php:20
 msgid "Travel website"
 msgstr "Туристически сайт"
 
-#: patterns/cards.php:24
+#: patterns/cards.php:27
 msgid "What we do"
 msgstr "Какво правим"
 
-#: patterns/cards.php:28
+#: patterns/cards.php:31
 msgid "Services and selected projects."
 msgstr "Услуги и избрани проекти."
 
-#: patterns/cards.php:33
+#: patterns/cards.php:36
 msgid "See all projects →"
 msgstr "Виж всички проекти →"
 
@@ -291,23 +303,23 @@ msgctxt "Pattern description"
 msgid "Heading, text, contact details and an enquiry button."
 msgstr "Заглавие, текст, данни за контакт и бутон за запитване."
 
-#: patterns/contact.php:14
+#: patterns/contact.php:17
 msgid "Contact"
 msgstr "Контакт"
 
-#: patterns/contact.php:18
+#: patterns/contact.php:21
 msgid "Tell me about your project."
 msgstr "Разкажи ми за проекта."
 
-#: patterns/contact.php:22
+#: patterns/contact.php:25
 msgid "Send a message and I will get back to you as soon as possible to discuss the details."
 msgstr "Пиши ми и ще се свържа с теб възможно най-скоро, за да обсъдим детайлите."
 
-#: patterns/contact.php:33
+#: patterns/contact.php:36
 msgid "City, Country"
 msgstr "София, България"
 
-#: patterns/contact.php:41
+#: patterns/contact.php:44
 msgid "Send an enquiry →"
 msgstr "Изпрати запитване →"
 
@@ -321,39 +333,39 @@ msgctxt "Pattern description"
 msgid "Heading with side text and a four-step process."
 msgstr "Заглавие с текст встрани и процес в четири стъпки."
 
-#: patterns/content.php:14
+#: patterns/content.php:17
 msgid "Process"
 msgstr "Процес"
 
-#: patterns/content.php:18
+#: patterns/content.php:21
 msgid "From idea to finished website."
 msgstr "От идея до готов сайт."
 
-#: patterns/content.php:23
+#: patterns/content.php:26
 msgid "A clear, structured process that turns good ideas into real results."
 msgstr "Ясен и структуриран процес, с който превръщаме добрите идеи в реални резултати."
 
-#: patterns/content.php:33
+#: patterns/content.php:36
 msgid "Conversation"
 msgstr "Разговор"
 
-#: patterns/content.php:36
+#: patterns/content.php:39
 msgid "We talk about goals, ideas and specific needs."
 msgstr "Обсъждаме целите, идеите и конкретните нужди."
 
-#: patterns/content.php:48
+#: patterns/content.php:51
 msgid "We create a visual concept that fits your brand."
 msgstr "Създаваме визуална концепция, съобразена с бранда ти."
 
-#: patterns/content.php:60
+#: patterns/content.php:63
 msgid "We turn the design into a working website."
 msgstr "Превръщаме дизайна в работещ уеб сайт."
 
-#: patterns/content.php:69
+#: patterns/content.php:72
 msgid "Launch"
 msgstr "Публикуване"
 
-#: patterns/content.php:72
+#: patterns/content.php:75
 msgid "We test, optimise and put the site online."
 msgstr "Тестваме, оптимизираме и пускаме сайта онлайн."
 
@@ -367,16 +379,16 @@ msgctxt "Pattern description"
 msgid "Dark band with eyebrow, title and one button."
 msgstr "Тъмна лента с надзаглавие, заглавие и един бутон."
 
-#: patterns/cta.php:14
+#: patterns/cta.php:17
 msgid "Ready?"
 msgstr "Готов ли си?"
 
-#: patterns/cta.php:18
+#: patterns/cta.php:21
 msgid "Let’s build your website."
 msgstr "Да създадем твоя сайт."
 
-#: patterns/cta.php:24
-#: patterns/hero.php:28
+#: patterns/cta.php:27
+#: patterns/hero.php:31
 msgid "Discuss a project →"
 msgstr "Обсъди проект →"
 
@@ -390,35 +402,35 @@ msgctxt "Pattern description"
 msgid "Heading on the left, expandable questions on the right."
 msgstr "Заглавие вляво, разгъващи се въпроси вдясно."
 
-#: patterns/faq.php:14
+#: patterns/faq.php:17
 msgid "FAQ"
 msgstr "Чести въпроси"
 
-#: patterns/faq.php:18
+#: patterns/faq.php:21
 msgid "Before we start."
 msgstr "Преди да започнем."
 
-#: patterns/faq.php:24
+#: patterns/faq.php:27
 msgid "How long does it take to build a website?"
 msgstr "Колко време отнема изработката на сайт?"
 
-#: patterns/faq.php:25
+#: patterns/faq.php:28
 msgid "Usually 2 to 6 weeks, depending on how complex the project and its content are."
 msgstr "Обикновено отнема между 2 и 6 седмици, в зависимост от сложността на проекта и съдържанието."
 
-#: patterns/faq.php:30
+#: patterns/faq.php:33
 msgid "Do you work with WordPress?"
 msgstr "Работите ли с WordPress?"
 
-#: patterns/faq.php:31
+#: patterns/faq.php:34
 msgid "Yes. We build and maintain websites entirely on WordPress."
 msgstr "Да. Създаваме и поддържаме сайтове изцяло на WordPress."
 
-#: patterns/faq.php:36
+#: patterns/faq.php:39
 msgid "Can I manage the website myself?"
 msgstr "Ще мога ли сам да управлявам сайта?"
 
-#: patterns/faq.php:37
+#: patterns/faq.php:40
 msgid "Yes. You get a short training and can update texts, images and pages yourself."
 msgstr "Да. Ще получиш кратко обучение и ще можеш сам да обновяваш текстове, снимки и страници."
 
@@ -432,23 +444,23 @@ msgctxt "Pattern description"
 msgid "Eyebrow, title, text, two buttons and a device mockup."
 msgstr "Надзаглавие, заглавие, текст, два бутона и макет на устройство."
 
-#: patterns/hero.php:15
+#: patterns/hero.php:18
 msgid "Websites for business"
 msgstr "Уеб сайтове за бизнес"
 
-#: patterns/hero.php:19
+#: patterns/hero.php:22
 msgid "Websites with character and purpose."
 msgstr "Сайтове с характер и смисъл."
 
-#: patterns/hero.php:23
+#: patterns/hero.php:26
 msgid "We build websites that look great, work flawlessly and help businesses grow."
 msgstr "Създаваме уеб сайтове, които изглеждат отлично, работят безупречно и помагат на бизнеса да растат."
 
-#: patterns/hero.php:32
+#: patterns/hero.php:35
 msgid "See the projects"
 msgstr "Виж проектите"
 
-#: patterns/hero.php:39
+#: patterns/hero.php:42
 msgid "Business website demo on a laptop and a phone"
 msgstr "Демо на уеб сайт за бизнес на лаптоп и телефон"
 
@@ -462,27 +474,27 @@ msgctxt "Pattern description"
 msgid "Image with heading, text and a key figure."
 msgstr "Изображение със заглавие, текст и ключова цифра."
 
-#: patterns/media.php:15
+#: patterns/media.php:18
 msgid "Desk with a laptop and a notebook"
 msgstr "Работно място с лаптоп и бележник"
 
-#: patterns/media.php:21
+#: patterns/media.php:24
 msgid "Better results together"
 msgstr "Заедно по-добри резултати"
 
-#: patterns/media.php:25
+#: patterns/media.php:28
 msgid "We work with you directly."
 msgstr "Работим директно заедно."
 
-#: patterns/media.php:29
+#: patterns/media.php:32
 msgid "We believe in open communication and partnership. We work with you directly, from the first idea to the final result."
 msgstr "Вярваме в откритата комуникация и партньорството. Работим директно с теб – от първата идея до финалния резултат."
 
-#: patterns/media.php:37
+#: patterns/media.php:40
 msgid "years of experience"
 msgstr "години опит"
 
-#: patterns/media.php:37
+#: patterns/media.php:40
 msgid "with web projects"
 msgstr "с уеб проекти"
 
@@ -507,19 +519,19 @@ msgstr "Търсене"
 msgid "Sidebar"
 msgstr "Странична лента"
 
-#: template-parts/components/post-card.php:30
+#: template-parts/components/post-card.php:39
 msgid "Read more"
 msgstr "Прочети повече"
 
-#: template-parts/content/content-none.php:9
+#: template-parts/content/content-none.php:10
 msgid "Nothing found"
 msgstr "Нищо не е намерено"
 
-#: template-parts/content/content-none.php:10
+#: template-parts/content/content-none.php:11
 msgid "Try another search or return to the home page."
 msgstr "Опитайте друго търсене или се върнете към началната страница."
 
 #: template-parts/content/content-page.php:29
-#: template-parts/content/content-single.php:29
+#: template-parts/content/content-single.php:37
 msgid "Page"
 msgstr "Страница"
