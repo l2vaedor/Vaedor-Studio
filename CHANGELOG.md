@@ -2,6 +2,27 @@
 
 Child themes built on this base: check the "Child themes" notes before updating.
 
+## 2.5.0 — 2026-12-04
+
+Checked the primary menu with 2 submenu levels on desktop (1280) and mobile (375): toggles, hover,
+one open branch at a time, Escape (innermost first, focus back to its button), outside click.
+
+### Added
+- Transitions on all links, buttons, `summary` and form buttons (color, background, border,
+  underline color, shadow, opacity), using `--transition`. Inputs fade their border and focus ring.
+- Menu: submenus and the mobile menu panel fade and slide in (`opacity`, `translate`,
+  `display … allow-discrete` with `@starting-style`). Browsers without it open them at once.
+- Menu links and `.btn--text` fade their underline in on hover instead of switching it on.
+
+### Changed
+- Desktop dropdowns have rounded corners, a soft shadow and sit above the content (`z-index: 10`).
+- Footer menu links get the hover color.
+- CSS budget: main 24 KB.
+
+### Child themes
+- A child that set `transition` on `a` or `.btn` keeps its own; the base rule uses `:where()`
+  (zero specificity).
+
 ## 2.4.0 — 2026-12-04
 
 ### Added

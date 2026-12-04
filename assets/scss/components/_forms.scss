@@ -8,6 +8,7 @@
 	color: var(--text-color);
 	// Body line height (1.6) made inputs taller than buttons next to them.
 	line-height: 1.25;
+	transition: border-color var(--transition), outline-color var(--transition), box-shadow var(--transition);
 }
 :where(input, textarea)::placeholder { color: var(--secondary-text-color); opacity: 1; }
 :where(input, textarea, select):focus { border-color: var(--accent-color); outline: 3px solid var(--accent-color); outline-offset: 1px; }

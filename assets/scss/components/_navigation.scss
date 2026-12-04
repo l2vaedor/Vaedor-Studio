@@ -1,6 +1,43 @@
 // Mobile first: the primary menu is a full-width list toggled by navigation.js.
 .navigation--primary { width: 100%; order: 4; }
 
+// Opening fades and slides in: the mobile menu panel and every submenu. Uses display transitions
+// and @starting-style (Chrome 117+, Safari 17.5+, Firefox 129+); older browsers just show and hide.
+$menu-shift: -0.375rem;
+
+@mixin menu-reveal {
+	transition:
+		opacity var(--transition),
+		translate var(--transition),
+		display var(--transition) allow-discrete;
+}
+
+@mixin menu-open {
+	display: flex;
+	opacity: 1;
+	translate: none;
+
+	@starting-style {
+		opacity: 0;
+		translate: 0 $menu-shift;
+	}
+}
+
+@media (max-width: 63.99rem) {
+	.navigation--primary {
+		@include menu-reveal;
+
+		&:not([hidden]) {
+			@starting-style {
+				opacity: 0;
+				translate: 0 $menu-shift;
+			}
+		}
+
+		&[hidden] { opacity: 0; translate: 0 $menu-shift; }
+	}
+}
+
 .menu {
 	display: flex;
 	padding: 0;
@@ -17,6 +54,8 @@
 	}
 
 	&--primary .sub-menu {
+		@include menu-reveal;
+
 		display: flex;
 		flex-direction: column;
 		padding-inline-start: var(--space-md);
@@ -61,8 +100,8 @@
 	}
 
 	// With JS, submenus stay closed until their button opens them.
-	&.has-submenu-toggles .sub-menu { display: none; }
-	&.has-submenu-toggles .is-open > .sub-menu { display: flex; }
+	&.has-submenu-toggles .sub-menu { display: none; opacity: 0; translate: 0 $menu-shift; }
+	&.has-submenu-toggles .is-open > .sub-menu { @include menu-open; }
 
 	&--primary a,
 	&--footer a {
@@ -70,15 +109,19 @@
 		padding-block: 0.625rem;
 		color: var(--text-color);
 		font-weight: 600;
-		text-decoration: none;
+		// Underline is always there but transparent, so it can fade in on hover.
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.3em;
 	}
 
 	&--primary a:hover,
 	&--primary .current-menu-item > a {
 		color: var(--accent-color);
-		text-decoration: underline;
-		text-underline-offset: 0.3em;
+		text-decoration-color: currentcolor;
 	}
+
+	&--footer a:hover { color: var(--accent-color); text-decoration-color: currentcolor; }
 
 	&--footer { flex-wrap: wrap; gap: var(--space-xs) var(--space-md); }
 }
@@ -111,18 +154,24 @@
 
 		> .menu__item > .sub-menu {
 			position: absolute;
+			z-index: 10;
 			display: none;
 			inset-block-start: 100%;
 			inset-inline-end: 0;
 			min-width: 14rem;
 			padding: var(--space-sm);
 			border: var(--line);
+			border-radius: var(--radius-sm);
 			background: var(--background-color);
+			box-shadow: 0 8px 24px color-mix(in srgb, var(--heading-color) 10%, transparent);
+			opacity: 0;
+			translate: 0 $menu-shift;
 		}
 
 		// Hover always opens; focus opens only without JS (with JS the button does).
+		// The second submenu level opens inside the panel with its button.
+		// (.is-open is covered by the rule above, which has higher specificity.)
 		> .menu__item:hover > .sub-menu,
-		> .menu__item.is-open > .sub-menu,
-		&:not(.has-submenu-toggles) > .menu__item:focus-within > .sub-menu { display: flex; }
+		&:not(.has-submenu-toggles) > .menu__item:focus-within > .sub-menu { @include menu-open; }
 	}
 }

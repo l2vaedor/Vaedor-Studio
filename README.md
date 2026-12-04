@@ -59,7 +59,7 @@ Do not edit the generated files. Production needs no Node.js.
 `--wp--preset--*` and `--wp--custom--*` variables that WordPress creates from `theme.json`.
 To change a value, change `theme.json`.
 
-Budget: `main.min.css` stays **under 22 KB** (about 4.5 KB gzipped), `editor.min.css` under 14 KB; the pattern section kit
+Budget: `main.min.css` stays **under 24 KB** (about 5 KB gzipped), `editor.min.css` under 14 KB; the pattern section kit
 (`sections/_sections.scss`) is about 3 KB of that. `npm run check` fails when it is over.
 
 ## Class naming (BEM)

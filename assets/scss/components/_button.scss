@@ -19,7 +19,13 @@
 	text-align: center;
 	text-decoration: none;
 	cursor: pointer;
-	transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+	transition:
+		background-color var(--transition),
+		border-color var(--transition),
+		color var(--transition),
+		text-decoration-color var(--transition),
+		box-shadow var(--transition),
+		transform var(--transition);
 
 	&:active { transform: translateY(1px); }
 	&:focus-visible { outline-offset: 4px; }
@@ -59,9 +65,12 @@
 		border: 0;
 		background: transparent;
 		color: var(--accent-color);
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.18em;
 
 		&::after { content: "→"; }
-		&:hover { background: transparent; color: var(--secondary-accent-color); text-decoration: underline; }
+		&:hover { background: transparent; color: var(--secondary-accent-color); text-decoration-color: currentcolor; }
 	}
 
 	&[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }

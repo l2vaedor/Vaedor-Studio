@@ -23,6 +23,19 @@ body {
 // A block with its own text color (e.g. a dark Group) recolors its headings too.
 :where(.has-text-color) :where(h1, h2, h3, h4, h5, h6) { color: inherit; }
 
+// Links and buttons fade between states (hover, focus, current). Zero specificity: a component
+// that sets its own transition (e.g. .btn, adding transform) replaces this one.
+// prefers-reduced-motion (below) turns all of it off.
+:where(a, button, summary, .wp-element-button, input:is([type="submit"], [type="reset"], [type="button"])) {
+	transition:
+		color var(--transition),
+		background-color var(--transition),
+		border-color var(--transition),
+		text-decoration-color var(--transition),
+		box-shadow var(--transition),
+		opacity var(--transition);
+}
+
 a { color: var(--accent-color); text-underline-offset: 0.18em; }
 a:hover { color: var(--secondary-accent-color); }
 :where(.has-text-color) a:where(:not(.wp-element-button)) { color: inherit; }
