@@ -45,8 +45,8 @@ function vaedor_grid_style( $desktop, $tablet, $mobile ) {
 /**
  * Render callback for vaedor/product-grid.
  *
- * get_block_wrapper_attributes() adds the block class, extra CSS classes,
- * alignment (alignwide / alignfull) and the HTML anchor.
+ * The wrapper attributes (get_block_wrapper_attributes()) add the block class,
+ * extra CSS classes, alignment (alignwide / alignfull) and the HTML anchor.
  *
  * @param array  $attributes Block attributes.
  * @param string $content    Saved inner blocks.
@@ -109,7 +109,13 @@ function vaedor_customize_post_grid( $wp_customize ) {
 
 	foreach ( $fields as $key => $field ) {
 		$id = 'vaedor_' . $key;
-		$wp_customize->add_setting( $id, array( 'default' => $field[1], 'sanitize_callback' => 'absint' ) );
+		$wp_customize->add_setting(
+			$id,
+			array(
+				'default'           => $field[1],
+				'sanitize_callback' => 'absint',
+			)
+		);
 		$wp_customize->add_control(
 			$id,
 			array(

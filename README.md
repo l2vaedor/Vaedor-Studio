@@ -158,7 +158,15 @@ to `{locale}.po`, change the `Language` header, translate, build.
 ## Code style
 
 `phpcs.xml.dist` configures the WordPress Coding Standards (text domain, `vaedor` prefix).
-Install once with Composer (`composer global require wp-coding-standards/wpcs`), then run `phpcs`.
+Install once with Composer:
+
+```sh
+composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+composer global require wp-coding-standards/wpcs:"^3.0"
+```
+
+Then run `phpcs` in the theme folder (`phpcbf` fixes formatting). The code passes with no errors or
+warnings; keep it that way.
 
 ## Accessibility
 

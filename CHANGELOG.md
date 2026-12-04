@@ -2,6 +2,13 @@
 
 Child themes built on this base: check the "Child themes" notes before updating.
 
+## 2.3.2 — 2026-12-04
+
+### Changed
+- Code passes `phpcs` (WordPress Coding Standards, `phpcs.xml.dist`) with no errors or warnings.
+  Only formatting and doc comments changed (arrays one item per line, function doc blocks,
+  `@package` in pattern headers); no security or i18n findings. No change in output.
+
 ## 2.3.1 — 2026-12-04
 
 Checked in the block editor: all 7 patterns parse as valid blocks; the Card, Eyebrow and Lead

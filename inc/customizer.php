@@ -33,13 +33,41 @@ function vaedor_customizer_colors() {
  */
 function vaedor_customizer_fields() {
 	return array(
-		'header_cta_text'    => array( 'label' => __( 'Header button text', 'vaedor-theme' ), 'type' => 'text', 'section' => 'vaedor_header' ),
-		'header_cta_url'     => array( 'label' => __( 'Header button URL', 'vaedor-theme' ), 'type' => 'url', 'section' => 'vaedor_header' ),
-		'footer_description' => array( 'label' => __( 'Footer description', 'vaedor-theme' ), 'type' => 'textarea', 'section' => 'vaedor_footer' ),
-		'footer_address'     => array( 'label' => __( 'Address', 'vaedor-theme' ), 'type' => 'text', 'section' => 'vaedor_footer' ),
-		'footer_phone'       => array( 'label' => __( 'Phone', 'vaedor-theme' ), 'type' => 'tel', 'section' => 'vaedor_footer' ),
-		'footer_email'       => array( 'label' => __( 'Email', 'vaedor-theme' ), 'type' => 'email', 'section' => 'vaedor_footer' ),
-		'footer_copyright'   => array( 'label' => __( 'Copyright ({year} and {site} are replaced)', 'vaedor-theme' ), 'type' => 'text', 'section' => 'vaedor_footer' ),
+		'header_cta_text'    => array(
+			'label'   => __( 'Header button text', 'vaedor-theme' ),
+			'type'    => 'text',
+			'section' => 'vaedor_header',
+		),
+		'header_cta_url'     => array(
+			'label'   => __( 'Header button URL', 'vaedor-theme' ),
+			'type'    => 'url',
+			'section' => 'vaedor_header',
+		),
+		'footer_description' => array(
+			'label'   => __( 'Footer description', 'vaedor-theme' ),
+			'type'    => 'textarea',
+			'section' => 'vaedor_footer',
+		),
+		'footer_address'     => array(
+			'label'   => __( 'Address', 'vaedor-theme' ),
+			'type'    => 'text',
+			'section' => 'vaedor_footer',
+		),
+		'footer_phone'       => array(
+			'label'   => __( 'Phone', 'vaedor-theme' ),
+			'type'    => 'tel',
+			'section' => 'vaedor_footer',
+		),
+		'footer_email'       => array(
+			'label'   => __( 'Email', 'vaedor-theme' ),
+			'type'    => 'email',
+			'section' => 'vaedor_footer',
+		),
+		'footer_copyright'   => array(
+			'label'   => __( 'Copyright ({year} and {site} are replaced)', 'vaedor-theme' ),
+			'type'    => 'text',
+			'section' => 'vaedor_footer',
+		),
 	);
 }
 
@@ -52,12 +80,39 @@ function vaedor_customizer_fields() {
 function vaedor_customize_register( $wp_customize ) {
 	foreach ( vaedor_customizer_colors() as $slug => $label ) {
 		$id = 'vaedor_color_' . $slug;
-		$wp_customize->add_setting( $id, array( 'default' => '', 'sanitize_callback' => 'sanitize_hex_color' ) );
-		$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, $id, array( 'label' => $label, 'section' => 'colors' ) ) );
+		$wp_customize->add_setting(
+			$id,
+			array(
+				'default'           => '',
+				'sanitize_callback' => 'sanitize_hex_color',
+			)
+		);
+		$wp_customize->add_control(
+			new WP_Customize_Color_Control(
+				$wp_customize,
+				$id,
+				array(
+					'label'   => $label,
+					'section' => 'colors',
+				)
+			)
+		);
 	}
 
-	$wp_customize->add_section( 'vaedor_header', array( 'title' => __( 'Header', 'vaedor-theme' ), 'priority' => 40 ) );
-	$wp_customize->add_section( 'vaedor_footer', array( 'title' => __( 'Footer', 'vaedor-theme' ), 'priority' => 41 ) );
+	$wp_customize->add_section(
+		'vaedor_header',
+		array(
+			'title'    => __( 'Header', 'vaedor-theme' ),
+			'priority' => 40,
+		)
+	);
+	$wp_customize->add_section(
+		'vaedor_footer',
+		array(
+			'title'    => __( 'Footer', 'vaedor-theme' ),
+			'priority' => 41,
+		)
+	);
 
 	$sanitizers = array(
 		'text'     => 'sanitize_text_field',
@@ -68,8 +123,21 @@ function vaedor_customize_register( $wp_customize ) {
 	);
 	foreach ( vaedor_customizer_fields() as $key => $field ) {
 		$id = 'vaedor_' . $key;
-		$wp_customize->add_setting( $id, array( 'default' => '', 'sanitize_callback' => $sanitizers[ $field['type'] ] ) );
-		$wp_customize->add_control( $id, array( 'label' => $field['label'], 'section' => $field['section'], 'type' => $field['type'] ) );
+		$wp_customize->add_setting(
+			$id,
+			array(
+				'default'           => '',
+				'sanitize_callback' => $sanitizers[ $field['type'] ],
+			)
+		);
+		$wp_customize->add_control(
+			$id,
+			array(
+				'label'   => $field['label'],
+				'section' => $field['section'],
+				'type'    => $field['type'],
+			)
+		);
 	}
 }
 add_action( 'customize_register', 'vaedor_customize_register' );
@@ -191,8 +259,8 @@ function vaedor_contrast_ratio( $one, $two ) {
 		);
 		return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
 	};
-	$l1 = $luminance( $one );
-	$l2 = $luminance( $two );
+	$l1        = $luminance( $one );
+	$l2        = $luminance( $two );
 	return ( max( $l1, $l2 ) + 0.05 ) / ( min( $l1, $l2 ) + 0.05 );
 }
 add_action( 'customize_save_after', 'wp_clean_theme_json_cache' );

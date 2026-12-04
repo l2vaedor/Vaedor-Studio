@@ -4,6 +4,7 @@
  *
  * @package Vaedor_Base
  */
+
 ?>
 <div class="entry entry--none">
 	<h2 class="entry__title"><?php esc_html_e( 'Nothing found', 'vaedor-theme' ); ?></h2>

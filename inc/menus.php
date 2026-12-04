@@ -24,7 +24,14 @@ function vaedor_register_menus() {
 }
 add_action( 'after_setup_theme', 'vaedor_register_menus' );
 
-/** Keep the core Walker and its accessibility attributes; add BEM classes only. */
+/**
+ * Keep the core Walker and its accessibility attributes; add BEM classes only.
+ *
+ * @param string[] $classes Menu item classes.
+ * @param WP_Post  $item    Menu item.
+ * @param stdClass $args    wp_nav_menu() arguments.
+ * @return string[]
+ */
 function vaedor_menu_item_classes( $classes, $item, $args ) {
 	if ( in_array( $args->theme_location, array( 'primary', 'footer' ), true ) ) {
 		$classes[] = 'menu__item';
@@ -33,6 +40,14 @@ function vaedor_menu_item_classes( $classes, $item, $args ) {
 }
 add_filter( 'nav_menu_css_class', 'vaedor_menu_item_classes', 10, 3 );
 
+/**
+ * BEM class on menu links.
+ *
+ * @param array<string, string> $atts Link attributes.
+ * @param WP_Post               $item Menu item.
+ * @param stdClass              $args wp_nav_menu() arguments.
+ * @return array<string, string>
+ */
 function vaedor_menu_link_attributes( $atts, $item, $args ) {
 	if ( in_array( $args->theme_location, array( 'primary', 'footer' ), true ) ) {
 		$atts['class'] = trim( ( $atts['class'] ?? '' ) . ' menu__link' );

@@ -1,6 +1,6 @@
 {
   "name": "vaedor-base",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "private": true,
   "scripts": {
     "build": "sass --style=compressed --no-source-map assets/scss/main.scss:assets/css/main.min.css assets/scss/editor.scss:assets/css/editor.min.css",

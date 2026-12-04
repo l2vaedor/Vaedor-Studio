@@ -4,6 +4,7 @@
  *
  * @package Vaedor_Base
  */
+
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'entry entry--single' ); ?>>
 	<header class="entry__header">
@@ -18,7 +19,13 @@
 		<figure class="entry__media">
 			<?php
 			$vaedor_width = (int) ( $GLOBALS['content_width'] ?? 640 );
-			the_post_thumbnail( 'large', array( 'class' => 'entry__image', 'sizes' => sprintf( '(max-width: %1$dpx) 100vw, %1$dpx', $vaedor_width ) ) );
+			the_post_thumbnail(
+				'large',
+				array(
+					'class' => 'entry__image',
+					'sizes' => sprintf( '(max-width: %1$dpx) 100vw, %1$dpx', $vaedor_width ),
+				)
+			);
 			?>
 		</figure>
 	<?php endif; ?>
@@ -26,7 +33,12 @@
 	<div class="entry__content">
 		<?php
 		the_content();
-		wp_link_pages( array( 'before' => '<nav class="pagination" aria-label="' . esc_attr__( 'Page', 'vaedor-theme' ) . '">', 'after' => '</nav>' ) );
+		wp_link_pages(
+			array(
+				'before' => '<nav class="pagination" aria-label="' . esc_attr__( 'Page', 'vaedor-theme' ) . '">',
+				'after'  => '</nav>',
+			)
+		);
 		?>
 	</div>
 </article>

@@ -4,11 +4,20 @@
  *
  * @package Vaedor_Base
  */
+
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'card card--post' ); ?>>
 	<?php if ( has_post_thumbnail() ) : ?>
 		<a class="card__media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-			<?php the_post_thumbnail( 'medium_large', array( 'class' => 'card__image', 'sizes' => vaedor_post_grid_sizes() ) ); ?>
+			<?php
+			the_post_thumbnail(
+				'medium_large',
+				array(
+					'class' => 'card__image',
+					'sizes' => vaedor_post_grid_sizes(),
+				)
+			);
+			?>
 		</a>
 	<?php endif; ?>
 

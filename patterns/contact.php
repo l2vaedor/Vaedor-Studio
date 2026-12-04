@@ -5,7 +5,10 @@
  * Categories: vaedor-base
  * Viewport Width: 1440
  * Description: Heading, text, contact details and an enquiry button.
+ *
+ * @package Vaedor_Base
  */
+
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"section section--contact"} -->
 <section class="wp-block-group alignfull section section--contact"><!-- wp:columns {"className":"section__grid"} -->

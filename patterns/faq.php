@@ -5,7 +5,10 @@
  * Categories: vaedor-base
  * Viewport Width: 1440
  * Description: Heading on the left, expandable questions on the right.
+ *
+ * @package Vaedor_Base
  */
+
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"section section--faq"} -->
 <section class="wp-block-group alignfull section section--faq"><!-- wp:columns {"className":"section__grid"} -->

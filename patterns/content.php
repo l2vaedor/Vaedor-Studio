@@ -5,7 +5,10 @@
  * Categories: vaedor-base
  * Viewport Width: 1440
  * Description: Heading with side text and a four-step process.
+ *
+ * @package Vaedor_Base
  */
+
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"section section--content"} -->
 <section class="wp-block-group alignfull section section--content"><!-- wp:group {"className":"section__head section__head--split"} -->

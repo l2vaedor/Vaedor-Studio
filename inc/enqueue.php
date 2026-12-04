@@ -4,15 +4,27 @@
  *
  * @package Vaedor_Base
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Cache-busting version for a theme file: its modification time, or the theme version.
+ *
+ * @param string $relative_path Path inside the theme, e.g. /assets/css/main.min.css.
+ * @return string
+ */
 function vaedor_asset_version( $relative_path ) {
 	$path = get_theme_file_path( $relative_path );
 	return is_file( $path ) ? (string) filemtime( $path ) : wp_get_theme()->get( 'Version' );
 }
 
+/**
+ * Frontend styles and scripts.
+ *
+ * @return void
+ */
 function vaedor_enqueue_assets() {
 	$css = '/assets/css/main.min.css';
 	wp_enqueue_style( 'vaedor-base', get_theme_file_uri( $css ), array(), vaedor_asset_version( $css ) );
@@ -25,7 +37,16 @@ function vaedor_enqueue_assets() {
 
 	if ( has_nav_menu( 'primary' ) ) {
 		$js = '/assets/js/navigation.js';
-		wp_enqueue_script( 'vaedor-navigation', get_theme_file_uri( $js ), array(), vaedor_asset_version( $js ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_enqueue_script(
+			'vaedor-navigation',
+			get_theme_file_uri( $js ),
+			array(),
+			vaedor_asset_version( $js ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 	}
 
 	// Core's progressive enhancement is needed only for threaded comments.

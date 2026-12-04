@@ -5,7 +5,10 @@
  * Categories: vaedor-base
  * Viewport Width: 1440
  * Description: Dark band with eyebrow, title and one button.
+ *
+ * @package Vaedor_Base
  */
+
 ?>
 <!-- wp:group {"tagName":"section","align":"full","backgroundColor":"background-color-contrast","textColor":"text-color-contrast","className":"section section--cta"} -->
 <section class="wp-block-group alignfull section section--cta has-text-color has-background has-text-color-contrast-color has-background-color-contrast-background-color"><!-- wp:group {"className":"section__cta-inner"} -->

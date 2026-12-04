@@ -5,7 +5,10 @@
  * Categories: vaedor-base
  * Viewport Width: 1440
  * Description: Eyebrow, title, text, two buttons and a device mockup.
+ *
+ * @package Vaedor_Base
  */
+
 $vaedor_image = esc_url( get_theme_file_uri( '/assets/images/section-placeholder.svg' ) );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"section section--hero"} -->

@@ -5,6 +5,7 @@
  *
  * @package Vaedor_Base
  */
+
 ?>
 <div class="section__body">
 	<?php if ( have_posts() ) : ?>
