@@ -13,7 +13,8 @@ Requirements: WordPress 6.6+, PHP 8.0+.
 | Palette, fonts, font sizes, heading sizes (h1–h6), body typography, spacing scale, content/wide widths, shell width, radii, button look | `theme.json` |
 | Logo | Customizer → Site Identity (core) |
 | Brand colors (accent, text, headings, background) | Customizer → Colors (overrides the `theme.json` palette) |
-| Header button, footer description, address, phone, email, copyright | Customizer → Header / Footer |
+| Header button, footer description, copyright | Customizer → Header / Footer |
+| Address, opening hours, phone, email | Settings → Contacts |
 | Page content and section layout | Gutenberg, with core blocks (Group, Columns, Cover, Buttons…) |
 
 Customizer values are theme mods. An empty value falls back to `theme.json`.
@@ -112,6 +113,15 @@ Filters for a child theme or a plugin (they must run before `after_setup_theme`)
 | `vaedor_disable_emoji` | `false` | `true` removes WordPress emoji scripts and styles |
 | `vaedor_content_width` | from `theme.json` | content width for embeds and images |
 | `vaedor_entry_meta` | `date, author, categories, tags` | post details on single posts; drop or reorder parts |
+
+## Contacts, header, footer
+
+- Page content follows Settings → Contacts with `[vaedor_phone]`, `[vaedor_email]`,
+  `[vaedor_address]`, `[vaedor_hours]` and the links `#vaedor-phone` / `#vaedor-email`.
+- A child theme changes parts, not whole files: `template-parts/header/brand.php`,
+  `template-parts/header/search.php`, `template-parts/footer/main.php`, `…/bottom.php`;
+  actions `vaedor_before_header`, `vaedor_header_actions`, `vaedor_header_bottom`.
+- Header search: `add_theme_support( 'vaedor-header-search' )`.
 
 ## Single posts
 

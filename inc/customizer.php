@@ -48,21 +48,6 @@ function vaedor_customizer_fields() {
 			'type'    => 'textarea',
 			'section' => 'vaedor_footer',
 		),
-		'footer_address'     => array(
-			'label'   => __( 'Address', 'vaedor-theme' ),
-			'type'    => 'text',
-			'section' => 'vaedor_footer',
-		),
-		'footer_phone'       => array(
-			'label'   => __( 'Phone', 'vaedor-theme' ),
-			'type'    => 'tel',
-			'section' => 'vaedor_footer',
-		),
-		'footer_email'       => array(
-			'label'   => __( 'Email', 'vaedor-theme' ),
-			'type'    => 'email',
-			'section' => 'vaedor_footer',
-		),
 		'footer_copyright'   => array(
 			'label'   => __( 'Copyright ({year} and {site} are replaced)', 'vaedor-theme' ),
 			'type'    => 'text',
@@ -109,8 +94,9 @@ function vaedor_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'vaedor_footer',
 		array(
-			'title'    => __( 'Footer', 'vaedor-theme' ),
-			'priority' => 41,
+			'title'       => __( 'Footer', 'vaedor-theme' ),
+			'description' => __( 'Address, opening hours, phone and email are in Settings → Contacts.', 'vaedor-theme' ),
+			'priority'    => 41,
 		)
 	);
 
@@ -118,15 +104,13 @@ function vaedor_customize_register( $wp_customize ) {
 		'text'     => 'sanitize_text_field',
 		'textarea' => 'sanitize_textarea_field',
 		'url'      => 'esc_url_raw',
-		'email'    => 'sanitize_email',
-		'tel'      => 'sanitize_text_field',
 	);
 	foreach ( vaedor_customizer_fields() as $key => $field ) {
 		$id = 'vaedor_' . $key;
 		$wp_customize->add_setting(
 			$id,
 			array(
-				'default'           => '',
+				'default'           => vaedor_option_default( $key ),
 				'sanitize_callback' => $sanitizers[ $field['type'] ],
 			)
 		);
@@ -143,13 +127,32 @@ function vaedor_customize_register( $wp_customize ) {
 add_action( 'customize_register', 'vaedor_customize_register' );
 
 /**
- * Read a header/footer field.
+ * Read a header/footer field. Address, hours, phone and email come from
+ * Settings → Contacts (see inc/contacts.php).
  *
  * @param string $key Field key without prefix.
  * @return string
  */
 function vaedor_option( $key ) {
-	return (string) get_theme_mod( 'vaedor_' . $key, '' );
+	$contacts = vaedor_contact_fields();
+	if ( isset( $contacts[ $key ] ) ) {
+		$value = get_option( $contacts[ $key ]['option'], null );
+		if ( null !== $value ) {
+			return (string) $value;
+		}
+		// Not saved in Settings yet: keep what was typed in the Customizer before.
+	}
+	return (string) get_theme_mod( 'vaedor_' . $key, vaedor_option_default( $key ) );
+}
+
+/**
+ * Value of a field that was never saved. A child theme sets it with `vaedor_option_default`.
+ *
+ * @param string $key Field key without prefix.
+ * @return string
+ */
+function vaedor_option_default( $key ) {
+	return (string) apply_filters( 'vaedor_option_default', '', $key );
 }
 
 /**

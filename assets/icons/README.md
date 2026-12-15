@@ -37,7 +37,7 @@ accessible name on the control itself, for example `<button aria-label="Search">
   `heart`, `bookmark`, `play`, `eye`.
 - Contact and content: `mail`, `phone`, `map-pin`, `calendar`, `clock`, `user`,
   `users`, `home`, `info`, `warning`, `file`, `image`, `globe`, `rss`, `quote`.
-- Brands: `facebook`, `instagram`, `youtube`, `linkedin`.
+- Brands: `facebook`, `instagram`, `youtube`, `linkedin`, `discord`, `tiktok`.
 
 Every ID is prefixed with `vaedor-icon-`, for example
 `#vaedor-icon-arrow-right`.

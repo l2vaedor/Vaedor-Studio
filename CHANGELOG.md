@@ -2,6 +2,30 @@
 
 Child themes built on this base: check the "Child themes" notes before updating.
 
+## 2.7.0 — 2026-12-11
+
+### Changed
+- Address, opening hours, phone and email moved from the Customizer to **Settings → Contacts**
+  (options `vaedor_contact_*`). Address and hours are multiline. Values typed in the Customizer
+  before are used until the page is saved. `vaedor_option()` keys are unchanged.
+- New `vaedor_address_line()` and `vaedor_address_html()`.
+
+## 2.6.0 — 2026-12-11
+
+### Added
+- Header: `vaedor_before_header` and `vaedor_header_bottom` actions; template parts
+  `header/brand`, `header/search`.
+- Footer: template parts `footer/main` and `footer/bottom`, so a child theme changes the
+  columns without copying `footer.php`.
+- Customizer: opening hours. Shortcodes `[vaedor_phone]`, `[vaedor_email]`, `[vaedor_address]`,
+  `[vaedor_hours]`; links `#vaedor-phone` / `#vaedor-email` in blocks. Filter `vaedor_option_default`.
+- `vaedor_icon()` (filter `vaedor_icon_href`) and the `.icon` block.
+- Optional header search: `add_theme_support( 'vaedor-header-search' )`.
+- Page template "No sidebar". Button modifier `.btn--secondary`.
+
+### Child themes
+- Nothing is required. A child with its own `header.php` / `footer.php` is not affected.
+
 ## 2.5.1 — 2026-12-04
 
 Checked the primary menu without JavaScript (desktop 1280, mobile 375): on desktop submenus

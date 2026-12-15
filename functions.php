@@ -21,6 +21,9 @@ $vaedor_includes = array(
 	'/inc/block-styles.php',
 	'/inc/template-functions.php',
 	'/inc/customizer.php',
+	'/inc/contacts.php',
+	'/inc/icons.php',
+	'/inc/header-search.php',
 );
 
 foreach ( $vaedor_includes as $vaedor_file ) {
