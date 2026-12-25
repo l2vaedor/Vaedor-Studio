@@ -84,31 +84,21 @@ msgstr[1] "%s коментара"
 msgid "Comments are closed."
 msgstr "Коментарите са затворени."
 
-#. translators: {year} and {site} are replaced with the current year and site name.
-#: footer.php:15
-msgid "© {year} {site}. All rights reserved."
-msgstr "© {year} {site}. Всички права запазени."
-
-#: footer.php:50
-#: inc/menus.php:21
-msgid "Footer menu"
-msgstr "Меню във футъра"
-
 #: header.php:21
 msgid "Skip to content"
 msgstr "Към съдържанието"
 
-#: header.php:37
+#: header.php:30
 #: inc/menus.php:20
 msgid "Primary menu"
 msgstr "Основно меню"
 
 #. translators: %s: parent menu item, e.g. "Services". Label of the button that opens its submenu.
-#: header.php:39
+#: header.php:32
 msgid "%s submenu"
 msgstr "Подменю „%s“"
 
-#: header.php:66
+#: header.php:59
 msgid "Menu"
 msgstr "Меню"
 
@@ -127,6 +117,36 @@ msgstr "Надзаглавие"
 #: inc/block-styles.php:27
 msgid "Lead"
 msgstr "Въвеждащ текст"
+
+#: inc/contacts.php:23
+msgid "Address"
+msgstr "Адрес"
+
+#: inc/contacts.php:29
+msgid "Opening hours"
+msgstr "Работно време"
+
+#: inc/contacts.php:35
+msgid "Phone"
+msgstr "Телефон"
+
+#: inc/contacts.php:41
+msgid "Email"
+msgstr "Имейл"
+
+#: inc/contacts.php:59
+msgid "The email address is not valid and was not saved."
+msgstr "Имейл адресът не е валиден и не е записан."
+
+#: inc/contacts.php:108
+msgid "One day per line."
+msgstr "Всеки ден на нов ред."
+
+#: inc/contacts.php:114
+#: inc/contacts.php:114
+#: inc/contacts.php:122
+msgid "Contacts"
+msgstr "Контакти"
 
 #: inc/customizer.php:22
 msgid "Accent"
@@ -157,29 +177,36 @@ msgid "Footer description"
 msgstr "Описание във футъра"
 
 #: inc/customizer.php:52
-msgid "Address"
-msgstr "Адрес"
-
-#: inc/customizer.php:57
-msgid "Phone"
-msgstr "Телефон"
-
-#: inc/customizer.php:62
-msgid "Email"
-msgstr "Имейл"
-
-#: inc/customizer.php:67
 msgid "Copyright ({year} and {site} are replaced)"
 msgstr "Авторски права ({year} и {site} се заменят)"
 
-#: inc/customizer.php:105
+#: inc/customizer.php:90
 msgid "Header"
 msgstr "Хедър"
 
-#: inc/customizer.php:112
+#: inc/customizer.php:97
 #: inc/widgets.php:32
 msgid "Footer"
 msgstr "Футър"
+
+#: inc/customizer.php:98
+msgid "Address, opening hours, phone and email are in Settings → Contacts."
+msgstr "Адресът, работното време, телефонът и имейлът са в Настройки → Контакти."
+
+#: inc/header-search.php:27
+#: inc/header-search.php:27
+#: searchform.php:21
+msgid "Search"
+msgstr "Търсене"
+
+#: inc/header-search.php:27
+msgid "Close search"
+msgstr "Затвори търсенето"
+
+#: inc/menus.php:21
+#: template-parts/footer/main.php:47
+msgid "Footer menu"
+msgstr "Меню във футъра"
 
 #: inc/product-grid.php:99
 msgid "List columns"
@@ -226,6 +253,10 @@ msgstr "Допълнителни колони във футъра, напр. р�
 #: page-templates/landing.php
 msgid "Landing (no title)"
 msgstr "Целева страница (без заглавие)"
+
+#: page-templates/page-no-sidebar.php
+msgid "No sidebar"
+msgstr "Без сайдбар"
 
 #: patterns/cards.php
 msgctxt "Pattern title"
@@ -511,10 +542,6 @@ msgstr "Търсене за:"
 msgid "Search…"
 msgstr "Търсене…"
 
-#: searchform.php:21
-msgid "Search"
-msgstr "Търсене"
-
 #: sidebar.php:12
 msgid "Sidebar"
 msgstr "Странична лента"
@@ -535,3 +562,8 @@ msgstr "Опитайте друго търсене или се върнете к
 #: template-parts/content/content-single.php:37
 msgid "Page"
 msgstr "Страница"
+
+#. translators: {year} and {site} are replaced with the current year and site name.
+#: template-parts/footer/bottom.php:11
+msgid "© {year} {site}. All rights reserved."
+msgstr "© {year} {site}. Всички права запазени."

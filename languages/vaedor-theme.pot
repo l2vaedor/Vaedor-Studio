@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Vaedor Base 2.4.0\n"
+"Project-Id-Version: Vaedor Base 2.7.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -82,31 +82,21 @@ msgstr[1] ""
 msgid "Comments are closed."
 msgstr ""
 
-#. translators: {year} and {site} are replaced with the current year and site name.
-#: footer.php:15
-msgid "© {year} {site}. All rights reserved."
-msgstr ""
-
-#: footer.php:50
-#: inc/menus.php:21
-msgid "Footer menu"
-msgstr ""
-
 #: header.php:21
 msgid "Skip to content"
 msgstr ""
 
-#: header.php:37
+#: header.php:30
 #: inc/menus.php:20
 msgid "Primary menu"
 msgstr ""
 
 #. translators: %s: parent menu item, e.g. "Services". Label of the button that opens its submenu.
-#: header.php:39
+#: header.php:32
 msgid "%s submenu"
 msgstr ""
 
-#: header.php:66
+#: header.php:59
 msgid "Menu"
 msgstr ""
 
@@ -124,6 +114,36 @@ msgstr ""
 
 #: inc/block-styles.php:27
 msgid "Lead"
+msgstr ""
+
+#: inc/contacts.php:23
+msgid "Address"
+msgstr ""
+
+#: inc/contacts.php:29
+msgid "Opening hours"
+msgstr ""
+
+#: inc/contacts.php:35
+msgid "Phone"
+msgstr ""
+
+#: inc/contacts.php:41
+msgid "Email"
+msgstr ""
+
+#: inc/contacts.php:59
+msgid "The email address is not valid and was not saved."
+msgstr ""
+
+#: inc/contacts.php:108
+msgid "One day per line."
+msgstr ""
+
+#: inc/contacts.php:114
+#: inc/contacts.php:114
+#: inc/contacts.php:122
+msgid "Contacts"
 msgstr ""
 
 #: inc/customizer.php:22
@@ -155,28 +175,35 @@ msgid "Footer description"
 msgstr ""
 
 #: inc/customizer.php:52
-msgid "Address"
-msgstr ""
-
-#: inc/customizer.php:57
-msgid "Phone"
-msgstr ""
-
-#: inc/customizer.php:62
-msgid "Email"
-msgstr ""
-
-#: inc/customizer.php:67
 msgid "Copyright ({year} and {site} are replaced)"
 msgstr ""
 
-#: inc/customizer.php:105
+#: inc/customizer.php:90
 msgid "Header"
 msgstr ""
 
-#: inc/customizer.php:112
+#: inc/customizer.php:97
 #: inc/widgets.php:32
 msgid "Footer"
+msgstr ""
+
+#: inc/customizer.php:98
+msgid "Address, opening hours, phone and email are in Settings → Contacts."
+msgstr ""
+
+#: inc/header-search.php:27
+#: inc/header-search.php:27
+#: searchform.php:21
+msgid "Search"
+msgstr ""
+
+#: inc/header-search.php:27
+msgid "Close search"
+msgstr ""
+
+#: inc/menus.php:21
+#: template-parts/footer/main.php:47
+msgid "Footer menu"
 msgstr ""
 
 #: inc/product-grid.php:99
@@ -223,6 +250,10 @@ msgstr ""
 
 #: page-templates/landing.php
 msgid "Landing (no title)"
+msgstr ""
+
+#: page-templates/page-no-sidebar.php
+msgid "No sidebar"
 msgstr ""
 
 #: patterns/cards.php
@@ -509,10 +540,6 @@ msgstr ""
 msgid "Search…"
 msgstr ""
 
-#: searchform.php:21
-msgid "Search"
-msgstr ""
-
 #: sidebar.php:12
 msgid "Sidebar"
 msgstr ""
@@ -532,4 +559,9 @@ msgstr ""
 #: template-parts/content/content-page.php:29
 #: template-parts/content/content-single.php:37
 msgid "Page"
+msgstr ""
+
+#. translators: {year} and {site} are replaced with the current year and site name.
+#: template-parts/footer/bottom.php:11
+msgid "© {year} {site}. All rights reserved."
 msgstr ""
