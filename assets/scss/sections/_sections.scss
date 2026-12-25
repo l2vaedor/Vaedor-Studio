@@ -39,7 +39,7 @@
 		font-weight: 600;
 
 		a {
-			color: var(--accent-color);
+			color: var(--accent-text-color);
 			text-decoration: none;
 		}
 	}
@@ -71,7 +71,7 @@
 		margin: 0;
 		font-size: 1.5rem;
 		font-weight: 700;
-		color: var(--accent-color);
+		color: var(--accent-text-color);
 	}
 
 	&__step-title {
@@ -95,7 +95,7 @@
 		font-size: 3rem;
 		font-weight: 700;
 		line-height: 1;
-		color: var(--accent-color);
+		color: var(--accent-text-color);
 	}
 
 	&__stat-label {
@@ -139,6 +139,9 @@
 		border: var(--line);
 		border-radius: var(--radius-md);
 		font-size: var(--font-size-sm);
+
+		// A contact that is not filled in Settings → Contacts.
+		&:is(:empty, :has(> a:empty)) { display: none; }
 	}
 }
 

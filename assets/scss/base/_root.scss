@@ -5,6 +5,9 @@ body,
 .editor-styles-wrapper {
 	--accent-color: var(--wp--preset--color--accent-color);
 	--secondary-accent-color: var(--wp--preset--color--secondary-accent-color);
+	// The accent as text (links, outline buttons): readable on the background, see inc/customizer.php.
+	--accent-text-color: var(--wp--custom--accent-text);
+	--accent-text-hover-color: var(--wp--custom--accent-text-hover);
 	--on-accent-color: var(--wp--preset--color--on-accent-color);
 	--heading-color: var(--wp--preset--color--heading-color);
 	--text-color: var(--wp--preset--color--text-color);
@@ -21,6 +24,7 @@ body,
 
 	--shell-width: var(--wp--custom--shell-width);
 	--content-width: var(--wp--style--global--content-size);
+	--wide-width: min(var(--wp--style--global--wide-size), var(--shell-width));
 	--page-padding: var(--wp--custom--page-padding);
 
 	--space-xs: var(--wp--preset--spacing--xs);

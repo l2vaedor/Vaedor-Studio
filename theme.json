@@ -29,7 +29,7 @@
     },
     "layout": {
       "contentSize": "640px",
-      "wideSize": "960px"
+      "wideSize": "1400px"
     },
     "spacing": {
       "blockGap": true,
@@ -71,6 +71,8 @@
     "custom": {
       "shell-width": "1400px",
       "page-padding": "24px",
+      "accent-text": "var(--wp--preset--color--accent-color)",
+      "accent-text-hover": "var(--wp--preset--color--secondary-accent-color)",
       "line-height": { "body": "1.6", "heading": "1.2" },
       "radius": { "small": "6px", "medium": "12px", "large": "20px" }
     }

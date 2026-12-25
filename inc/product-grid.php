@@ -133,6 +133,13 @@ function vaedor_customize_post_grid( $wp_customize ) {
 }
 add_action( 'customize_register', 'vaedor_customize_post_grid' );
 
+/** Show the chosen number next to each column slider. */
+function vaedor_customize_controls_script() {
+	$js = '/assets/js/customizer-controls.js';
+	wp_enqueue_script( 'vaedor-customizer-controls', get_theme_file_uri( $js ), array( 'customize-controls' ), vaedor_asset_version( $js ), true );
+}
+add_action( 'customize_controls_enqueue_scripts', 'vaedor_customize_controls_script' );
+
 /**
  * Style attribute for post lists, from the Customizer sliders.
  *

@@ -2,6 +2,86 @@
 
 Child themes built on this base: check the "Child themes" notes before updating.
 
+## 2.9.0 — 2026-12-25
+
+### Fixed
+- A child theme with its own `inc/setup.php`, `inc/customizer.php` or `inc/enqueue.php` replaced the base
+  files of the same name and every page ended in a fatal error. The base now always loads its own `inc/` files.
+- Custom accent that does not read as text (e.g. yellow on white): links, outline buttons and the focus outline
+  use a darker or lighter version of it with 4.5:1 contrast. Filled buttons keep the chosen color.
+- Logo: the browser loads a file that fits its box (`sizes`), and the high loading priority goes to the
+  first large image of the page, not to the logo.
+- Opening the mobile menu from the keyboard moves the focus to its first link; before, Tab skipped the menu.
+- No empty author link on posts without an author.
+
+### Added
+- Breadcrumbs above the title of pages, posts, archives and search results. Switch: Customizer → Header →
+  Show breadcrumbs. Yoast SEO prints the trail when its breadcrumbs are on. `vaedor_breadcrumbs()`, filter `vaedor_breadcrumbs`.
+- `theme.json` → `settings.custom.accent-text` and `accent-text-hover` (`--accent-text-color`, `--accent-text-hover-color`).
+- GitHub Actions: CSS budget, generated files, PHP syntax (8.0 and 8.4), WordPress Coding Standards.
+
+### Changed
+- Archive titles without "Category:", "Tag:"… in front.
+
+### Child themes
+- Checked with 7 child themes and WooCommerce at 1280 and 375px.
+- Breadcrumbs are off under a child theme until switched on in the Customizer. To turn them on from code, return
+  `'1'` for the key `breadcrumbs` in `vaedor_option_default`. A child with its own page, post or archive template
+  calls `vaedor_breadcrumbs()` where it wants them.
+- Archive titles lose the prefix. To keep it, on `after_setup_theme`:
+  `remove_filter( 'get_the_archive_title_prefix', '__return_empty_string', 5 )`.
+- A child palette with a light accent sets `accent-text` in its own `theme.json` to a color that reads on its background.
+- Child CSS that used `--accent-color` for text keeps working, but does not get the readable version; use `--accent-text-color`.
+
+## 2.8.0 — 2026-12-25
+
+### Fixed
+- Customizer colors: with a dark background, cards, the footer and inputs stayed white and their text
+  was unreadable. The surface color now follows the background, muted text keeps 4.5:1 on both, and
+  text or headings that were not set by hand switch to a readable color.
+- Text on a custom accent is always readable (4.5:1), also with light headings; the hover color gets
+  lighter instead of darker when dark text on it would become hard to read.
+- One H1 per page: H1 headings in the content become H2 below the page or post title; the front page
+  and Landing get a visually hidden H1 when their content has none (filter `vaedor_hidden_title`).
+- Wide blocks: `theme.json` `wideSize` was ignored on the site (1400px) and used in the editor (960px).
+  Both now use it. The base value is 1400px, so the site looks the same.
+- `vaedor_disable_emoji` also removes the emoji CSS, not only the script.
+- Contact pattern shows the details from Settings → Contacts instead of sample ones; empty ones are hidden.
+
+### Added
+- Customizer → List columns shows the chosen number next to each slider.
+- `vaedor_get_content()`, `vaedor_hidden_title()`.
+
+### Child themes
+- Wide blocks are never wider than `shell-width`. A child with a `shell-width` under 1400px and no own
+  `wideSize` should set `wideSize` to the same value, so the editor matches the site.
+- A page with a visible title and an H1 heading in the content: that heading now has the H2 size.
+- Contact patterns already inserted in pages do not change.
+
+## 2.7.0 — 2026-12-11
+
+### Changed
+- Address, opening hours, phone and email moved from the Customizer to **Settings → Contacts**
+  (options `vaedor_contact_*`). Address and hours are multiline. Values typed in the Customizer
+  before are used until the page is saved. `vaedor_option()` keys are unchanged.
+- New `vaedor_address_line()` and `vaedor_address_html()`.
+
+## 2.6.0 — 2026-12-11
+
+### Added
+- Header: `vaedor_before_header` and `vaedor_header_bottom` actions; template parts
+  `header/brand`, `header/search`.
+- Footer: template parts `footer/main` and `footer/bottom`, so a child theme changes the
+  columns without copying `footer.php`.
+- Customizer: opening hours. Shortcodes `[vaedor_phone]`, `[vaedor_email]`, `[vaedor_address]`,
+  `[vaedor_hours]`; links `#vaedor-phone` / `#vaedor-email` in blocks. Filter `vaedor_option_default`.
+- `vaedor_icon()` (filter `vaedor_icon_href`) and the `.icon` block.
+- Optional header search: `add_theme_support( 'vaedor-header-search' )`.
+- Page template "No sidebar". Button modifier `.btn--secondary`.
+
+### Child themes
+- Nothing is required. A child with its own `header.php` / `footer.php` is not affected.
+
 ## 2.5.1 — 2026-12-04
 
 Checked the primary menu without JavaScript (desktop 1280, mobile 375): on desktop submenus

@@ -84,35 +84,25 @@ msgstr[1] "%s коментара"
 msgid "Comments are closed."
 msgstr "Коментарите са затворени."
 
-#. translators: {year} and {site} are replaced with the current year and site name.
-#: footer.php:15
-msgid "© {year} {site}. All rights reserved."
-msgstr "© {year} {site}. Всички права запазени."
-
-#: footer.php:50
-#: inc/menus.php:21
-msgid "Footer menu"
-msgstr "Меню във футъра"
-
 #: header.php:21
 msgid "Skip to content"
 msgstr "Към съдържанието"
 
-#: header.php:37
+#: header.php:30
 #: inc/menus.php:20
 msgid "Primary menu"
 msgstr "Основно меню"
 
 #. translators: %s: parent menu item, e.g. "Services". Label of the button that opens its submenu.
-#: header.php:39
+#: header.php:32
 msgid "%s submenu"
 msgstr "Подменю „%s“"
 
-#: header.php:66
+#: header.php:59
 msgid "Menu"
 msgstr "Меню"
 
-#: home.php:15
+#: home.php:16
 msgid "Latest posts"
 msgstr "Последни публикации"
 
@@ -127,6 +117,48 @@ msgstr "Надзаглавие"
 #: inc/block-styles.php:27
 msgid "Lead"
 msgstr "Въвеждащ текст"
+
+#: inc/breadcrumbs.php:32
+msgid "Breadcrumbs"
+msgstr "Път до страницата"
+
+#: inc/breadcrumbs.php:42
+msgid "Home"
+msgstr "Начало"
+
+#: inc/breadcrumbs.php:66
+msgid "Search results"
+msgstr "Резултати от търсенето"
+
+#: inc/contacts.php:23
+msgid "Address"
+msgstr "Адрес"
+
+#: inc/contacts.php:29
+msgid "Opening hours"
+msgstr "Работно време"
+
+#: inc/contacts.php:35
+msgid "Phone"
+msgstr "Телефон"
+
+#: inc/contacts.php:41
+msgid "Email"
+msgstr "Имейл"
+
+#: inc/contacts.php:59
+msgid "The email address is not valid and was not saved."
+msgstr "Имейл адресът не е валиден и не е записан."
+
+#: inc/contacts.php:108
+msgid "One day per line."
+msgstr "Всеки ден на нов ред."
+
+#: inc/contacts.php:114
+#: inc/contacts.php:114
+#: inc/contacts.php:122
+msgid "Contacts"
+msgstr "Контакти"
 
 #: inc/customizer.php:22
 msgid "Accent"
@@ -153,33 +185,44 @@ msgid "Header button URL"
 msgstr "Линк на бутона в хедъра"
 
 #: inc/customizer.php:47
+msgid "Show breadcrumbs"
+msgstr "Показване на пътя до страницата (Начало / …)"
+
+#: inc/customizer.php:52
 msgid "Footer description"
 msgstr "Описание във футъра"
 
-#: inc/customizer.php:52
-msgid "Address"
-msgstr "Адрес"
-
 #: inc/customizer.php:57
-msgid "Phone"
-msgstr "Телефон"
-
-#: inc/customizer.php:62
-msgid "Email"
-msgstr "Имейл"
-
-#: inc/customizer.php:67
 msgid "Copyright ({year} and {site} are replaced)"
 msgstr "Авторски права ({year} и {site} се заменят)"
 
-#: inc/customizer.php:105
+#: inc/customizer.php:95
 msgid "Header"
 msgstr "Хедър"
 
-#: inc/customizer.php:112
+#: inc/customizer.php:102
 #: inc/widgets.php:32
 msgid "Footer"
 msgstr "Футър"
+
+#: inc/customizer.php:103
+msgid "Address, opening hours, phone and email are in Settings → Contacts."
+msgstr "Адресът, работното време, телефонът и имейлът са в Настройки → Контакти."
+
+#: inc/header-search.php:27
+#: inc/header-search.php:27
+#: searchform.php:21
+msgid "Search"
+msgstr "Търсене"
+
+#: inc/header-search.php:27
+msgid "Close search"
+msgstr "Затвори търсенето"
+
+#: inc/menus.php:21
+#: template-parts/footer/main.php:47
+msgid "Footer menu"
+msgstr "Меню във футъра"
 
 #: inc/product-grid.php:99
 msgid "List columns"
@@ -189,25 +232,25 @@ msgstr "Колони на списъците"
 msgid "Vaedor Base"
 msgstr "Vaedor Base"
 
-#: inc/template-functions.php:32
+#: inc/template-functions.php:121
 #: single.php:21
 msgid "Previous"
 msgstr "Предишна"
 
-#: inc/template-functions.php:33
+#: inc/template-functions.php:122
 #: single.php:22
 msgid "Next"
 msgstr "Следваща"
 
-#: inc/template-functions.php:79
+#: inc/template-functions.php:168
 msgid "Author:"
 msgstr "Автор:"
 
-#: inc/template-functions.php:86
+#: inc/template-functions.php:175
 msgid "Categories:"
 msgstr "Категории:"
 
-#: inc/template-functions.php:108
+#: inc/template-functions.php:197
 msgid "Tags"
 msgstr "Етикети"
 
@@ -226,6 +269,10 @@ msgstr "Допълнителни колони във футъра, напр. р�
 #: page-templates/landing.php
 msgid "Landing (no title)"
 msgstr "Целева страница (без заглавие)"
+
+#: page-templates/page-no-sidebar.php
+msgid "No sidebar"
+msgstr "Без сайдбар"
 
 #: patterns/cards.php
 msgctxt "Pattern title"
@@ -300,8 +347,8 @@ msgstr "Vaedor Base / Контакт"
 
 #: patterns/contact.php
 msgctxt "Pattern description"
-msgid "Heading, text, contact details and an enquiry button."
-msgstr "Заглавие, текст, данни за контакт и бутон за запитване."
+msgid "Heading, text, contact details from Settings → Contacts and an enquiry button."
+msgstr "Заглавие, текст, данни от Настройки → Контакти и бутон за запитване."
 
 #: patterns/contact.php:17
 msgid "Contact"
@@ -314,10 +361,6 @@ msgstr "Разкажи ми за проекта."
 #: patterns/contact.php:25
 msgid "Send a message and I will get back to you as soon as possible to discuss the details."
 msgstr "Пиши ми и ще се свържа с теб възможно най-скоро, за да обсъдим детайлите."
-
-#: patterns/contact.php:36
-msgid "City, Country"
-msgstr "София, България"
 
 #: patterns/contact.php:44
 msgid "Send an enquiry →"
@@ -499,7 +542,7 @@ msgid "with web projects"
 msgstr "с уеб проекти"
 
 #. translators: %s: search query.
-#: search.php:19
+#: search.php:20
 msgid "Search results for: %s"
 msgstr "Резултати от търсенето за: %s"
 
@@ -510,10 +553,6 @@ msgstr "Търсене за:"
 #: searchform.php:15
 msgid "Search…"
 msgstr "Търсене…"
-
-#: searchform.php:21
-msgid "Search"
-msgstr "Търсене"
 
 #: sidebar.php:12
 msgid "Sidebar"
@@ -531,7 +570,12 @@ msgstr "Нищо не е намерено"
 msgid "Try another search or return to the home page."
 msgstr "Опитайте друго търсене или се върнете към началната страница."
 
-#: template-parts/content/content-page.php:29
-#: template-parts/content/content-single.php:37
+#: template-parts/content/content-page.php:34
+#: template-parts/content/content-single.php:38
 msgid "Page"
 msgstr "Страница"
+
+#. translators: {year} and {site} are replaced with the current year and site name.
+#: template-parts/footer/bottom.php:11
+msgid "© {year} {site}. All rights reserved."
+msgstr "© {year} {site}. Всички права запазени."

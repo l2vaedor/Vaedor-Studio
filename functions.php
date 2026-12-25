@@ -20,9 +20,14 @@ $vaedor_includes = array(
 	'/inc/product-grid.php',
 	'/inc/block-styles.php',
 	'/inc/template-functions.php',
+	'/inc/breadcrumbs.php',
 	'/inc/customizer.php',
+	'/inc/contacts.php',
+	'/inc/icons.php',
+	'/inc/header-search.php',
 );
 
 foreach ( $vaedor_includes as $vaedor_file ) {
-	require_once get_theme_file_path( $vaedor_file );
+	// Always the base theme's file: a child theme may have its own inc/setup.php.
+	require_once get_template_directory() . $vaedor_file;
 }

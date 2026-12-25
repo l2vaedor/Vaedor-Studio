@@ -4,7 +4,7 @@
  * Slug: vaedor-theme/contact
  * Categories: vaedor-base
  * Viewport Width: 1440
- * Description: Heading, text, contact details and an enquiry button.
+ * Description: Heading, text, contact details from Settings → Contacts and an enquiry button.
  *
  * @package Vaedor_Base
  */
@@ -27,13 +27,13 @@
 
 <!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","orientation":"horizontal"},"className":"section__contact-list"} -->
 <div class="wp-block-group section__contact-list"><!-- wp:paragraph {"className":"section__contact-item"} -->
-<p class="section__contact-item">hello@example.com</p>
+<p class="section__contact-item"><a href="#vaedor-email">[vaedor_email]</a></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"section__contact-item"} -->
-<p class="section__contact-item">+359 88 123 4567</p>
+<p class="section__contact-item"><a href="#vaedor-phone">[vaedor_phone]</a></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"section__contact-item"} -->
-<p class="section__contact-item"><?php esc_html_e( 'City, Country', 'vaedor-theme' ); ?></p>
+<p class="section__contact-item">[vaedor_address]</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column -->
@@ -41,7 +41,7 @@
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:buttons {"className":"section__actions"} -->
 <div class="wp-block-buttons section__actions"><!-- wp:button {"width":100} -->
-<div class="wp-block-button has-custom-width wp-block-button__width-100"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Send an enquiry →', 'vaedor-theme' ); ?></a></div>
+<div class="wp-block-button has-custom-width wp-block-button__width-100"><a class="wp-block-button__link wp-element-button" href="#vaedor-email"><?php esc_html_e( 'Send an enquiry →', 'vaedor-theme' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:column --></div>

@@ -43,24 +43,14 @@ function vaedor_customizer_fields() {
 			'type'    => 'url',
 			'section' => 'vaedor_header',
 		),
+		'breadcrumbs'        => array(
+			'label'   => __( 'Show breadcrumbs', 'vaedor-theme' ),
+			'type'    => 'checkbox',
+			'section' => 'vaedor_header',
+		),
 		'footer_description' => array(
 			'label'   => __( 'Footer description', 'vaedor-theme' ),
 			'type'    => 'textarea',
-			'section' => 'vaedor_footer',
-		),
-		'footer_address'     => array(
-			'label'   => __( 'Address', 'vaedor-theme' ),
-			'type'    => 'text',
-			'section' => 'vaedor_footer',
-		),
-		'footer_phone'       => array(
-			'label'   => __( 'Phone', 'vaedor-theme' ),
-			'type'    => 'tel',
-			'section' => 'vaedor_footer',
-		),
-		'footer_email'       => array(
-			'label'   => __( 'Email', 'vaedor-theme' ),
-			'type'    => 'email',
 			'section' => 'vaedor_footer',
 		),
 		'footer_copyright'   => array(
@@ -109,8 +99,9 @@ function vaedor_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'vaedor_footer',
 		array(
-			'title'    => __( 'Footer', 'vaedor-theme' ),
-			'priority' => 41,
+			'title'       => __( 'Footer', 'vaedor-theme' ),
+			'description' => __( 'Address, opening hours, phone and email are in Settings → Contacts.', 'vaedor-theme' ),
+			'priority'    => 41,
 		)
 	);
 
@@ -118,15 +109,14 @@ function vaedor_customize_register( $wp_customize ) {
 		'text'     => 'sanitize_text_field',
 		'textarea' => 'sanitize_textarea_field',
 		'url'      => 'esc_url_raw',
-		'email'    => 'sanitize_email',
-		'tel'      => 'sanitize_text_field',
+		'checkbox' => static fn( $value ) => $value ? '1' : '',
 	);
 	foreach ( vaedor_customizer_fields() as $key => $field ) {
 		$id = 'vaedor_' . $key;
 		$wp_customize->add_setting(
 			$id,
 			array(
-				'default'           => '',
+				'default'           => vaedor_option_default( $key ),
 				'sanitize_callback' => $sanitizers[ $field['type'] ],
 			)
 		);
@@ -143,13 +133,34 @@ function vaedor_customize_register( $wp_customize ) {
 add_action( 'customize_register', 'vaedor_customize_register' );
 
 /**
- * Read a header/footer field.
+ * Read a header/footer field. Address, hours, phone and email come from
+ * Settings → Contacts (see inc/contacts.php).
  *
  * @param string $key Field key without prefix.
  * @return string
  */
 function vaedor_option( $key ) {
-	return (string) get_theme_mod( 'vaedor_' . $key, '' );
+	$contacts = vaedor_contact_fields();
+	if ( isset( $contacts[ $key ] ) ) {
+		$value = get_option( $contacts[ $key ]['option'], null );
+		if ( null !== $value ) {
+			return (string) $value;
+		}
+		// Not saved in Settings yet: keep what was typed in the Customizer before.
+	}
+	return (string) get_theme_mod( 'vaedor_' . $key, vaedor_option_default( $key ) );
+}
+
+/**
+ * Value of a field that was never saved. A child theme sets it with `vaedor_option_default`.
+ *
+ * @param string $key Field key without prefix.
+ * @return string
+ */
+function vaedor_option_default( $key ) {
+	// A child theme may have its own breadcrumbs, so there they start off.
+	$value = 'breadcrumbs' === $key && ! is_child_theme() ? '1' : '';
+	return (string) apply_filters( 'vaedor_option_default', $value, $key );
 }
 
 /**
@@ -183,28 +194,53 @@ function vaedor_customizer_palette( $theme_json ) {
 		$colors[ $color['slug'] ] = $index;
 	}
 
+	// A new background the theme's own text or headings do not read on: use the text for dark areas.
+	$background = sanitize_hex_color( (string) get_theme_mod( 'vaedor_color_background-color', '' ) );
+	foreach ( $background ? array( 'text-color', 'heading-color' ) : array() as $slug ) {
+		if ( ! isset( $colors[ $slug ] ) || get_theme_mod( 'vaedor_color_' . $slug, '' ) ) {
+			continue;
+		}
+		$current = sanitize_hex_color( $palette[ $colors[ $slug ] ]['color'] );
+		if ( ! $current || vaedor_contrast_ratio( $current, $background ) >= 4.5 ) {
+			continue;
+		}
+		$light                                = isset( $colors['text-color-contrast'] ) ? sanitize_hex_color( $palette[ $colors['text-color-contrast'] ]['color'] ) : '';
+		$palette[ $colors[ $slug ] ]['color'] = vaedor_on_accent_hex( $background, $light ? $light : '#FFFFFF' );
+	}
+
 	// A new accent also needs a matching hover color and a readable text color on it.
 	$accent = sanitize_hex_color( (string) get_theme_mod( 'vaedor_color_accent-color', '' ) );
 	if ( $accent ) {
+		$heading   = isset( $colors['heading-color'] ) ? sanitize_hex_color( $palette[ $colors['heading-color'] ]['color'] ) : '';
+		$on_accent = vaedor_on_accent_hex( $accent, $heading ? $heading : '#000000' );
 		if ( isset( $colors['secondary-accent-color'] ) ) {
-			$palette[ $colors['secondary-accent-color'] ]['color'] = vaedor_mix_hex( $accent, '#000000', 0.2 );
+			// Darker on hover, or lighter when the text on it would become hard to read.
+			$hover = vaedor_mix_hex( $accent, '#000000', 0.2 );
+			if ( vaedor_contrast_ratio( $on_accent, $hover ) < 4.5 ) {
+				$hover = vaedor_mix_hex( $accent, '#FFFFFF', 0.2 );
+			}
+			$palette[ $colors['secondary-accent-color'] ]['color'] = $hover;
 		}
 		if ( isset( $colors['on-accent-color'] ) ) {
-			$dark = isset( $colors['heading-color'] ) ? sanitize_hex_color( $palette[ $colors['heading-color'] ]['color'] ) : '';
-			$dark = $dark ? $dark : '#000000';
-			$palette[ $colors['on-accent-color'] ]['color'] = vaedor_contrast_ratio( $accent, '#FFFFFF' ) >= vaedor_contrast_ratio( $accent, $dark ) ? '#FFFFFF' : $dark;
+			$palette[ $colors['on-accent-color'] ]['color'] = $on_accent;
 		}
 	}
 
-	// A new text or background color also needs matching muted text and borders.
+	// A new text or background color also needs a matching surface, muted text and borders.
 	$has_text = sanitize_hex_color( (string) get_theme_mod( 'vaedor_color_text-color', '' ) );
 	$has_bg   = sanitize_hex_color( (string) get_theme_mod( 'vaedor_color_background-color', '' ) );
 	if ( ( $has_text || $has_bg ) && isset( $colors['text-color'], $colors['background-color'] ) ) {
 		$text = sanitize_hex_color( $palette[ $colors['text-color'] ]['color'] );
 		$bg   = sanitize_hex_color( $palette[ $colors['background-color'] ]['color'] );
 		if ( $text && $bg ) {
+			$surface = isset( $colors['secondary-background-color'] ) ? sanitize_hex_color( $palette[ $colors['secondary-background-color'] ]['color'] ) : '';
+			// Cards, footer and inputs: follow the background when the text reads worse on them than on it.
+			if ( $surface && vaedor_contrast_ratio( $text, $surface ) < min( 4.5, vaedor_contrast_ratio( $text, $bg ) ) ) {
+				$surface = vaedor_mix_hex( $bg, $text, 0.06 );
+				$palette[ $colors['secondary-background-color'] ]['color'] = $surface;
+			}
 			if ( isset( $colors['secondary-text-color'] ) ) {
-				$palette[ $colors['secondary-text-color'] ]['color'] = vaedor_muted_hex( $text, $bg );
+				$palette[ $colors['secondary-text-color'] ]['color'] = vaedor_muted_hex( $text, $bg, $surface ? $surface : $bg );
 			}
 			if ( isset( $colors['border-color'] ) ) {
 				$palette[ $colors['border-color'] ]['color'] = vaedor_mix_hex( $bg, $text, 0.15 );
@@ -215,11 +251,30 @@ function vaedor_customizer_palette( $theme_json ) {
 	if ( ! $changed ) {
 		return $theme_json;
 	}
+	$settings = array( 'color' => array( 'palette' => $palette ) );
+
+	// Links and outline buttons use the accent as text. When it does not read on the background, they
+	// get a version of it that does (--wp--custom--accent-text); filled buttons keep the chosen color.
+	$slugs = array( 'accent-color', 'text-color', 'background-color' );
+	if ( ! array_diff_key( array_flip( $slugs ), $colors ) ) {
+		list( $accent, $text, $bg ) = array_map( static fn( $slug ) => sanitize_hex_color( $palette[ $colors[ $slug ] ]['color'] ), $slugs );
+
+		$surface = isset( $colors['secondary-background-color'] ) ? sanitize_hex_color( $palette[ $colors['secondary-background-color'] ]['color'] ) : '';
+		if ( $accent && $text && $bg ) {
+			$readable = vaedor_accent_text_hex( $accent, $text, $bg, $surface );
+			if ( $readable !== $accent ) {
+				$settings['custom'] = array(
+					'accent-text'       => $readable,
+					'accent-text-hover' => vaedor_mix_hex( $readable, $text, 0.3 ),
+				);
+			}
+		}
+	}
 
 	return $theme_json->update_with(
 		array(
 			'version'  => 3,
-			'settings' => array( 'color' => array( 'palette' => $palette ) ),
+			'settings' => $settings,
 		)
 	);
 }
@@ -258,21 +313,60 @@ function vaedor_mix_hex( $color, $with, $amount ) {
 }
 
 /**
+ * Text color that reads on a filled area: white or the preferred color, whichever has more
+ * contrast; black or white when neither reaches 4.5:1.
+ *
+ * @param string $fill      Color of the area.
+ * @param string $preferred Preferred text color, e.g. the heading color.
+ * @return string #RRGGBB
+ */
+function vaedor_on_accent_hex( $fill, $preferred ) {
+	$best = vaedor_contrast_ratio( $fill, '#FFFFFF' ) >= vaedor_contrast_ratio( $fill, $preferred ) ? '#FFFFFF' : $preferred;
+	if ( vaedor_contrast_ratio( $fill, $best ) >= 4.5 ) {
+		return $best;
+	}
+	return vaedor_contrast_ratio( $fill, '#FFFFFF' ) >= vaedor_contrast_ratio( $fill, '#000000' ) ? '#FFFFFF' : '#000000';
+}
+
+/**
  * Muted text color: the text color moved toward the background, as far as it can go
- * while it still reads on that background (WCAG AA, 4.5:1).
+ * while it still reads on the background and on the surface (WCAG AA, 4.5:1).
  *
  * @param string $text       Text color.
  * @param string $background Background color.
+ * @param string $surface    Color of cards and the footer; the background when empty.
  * @return string #RRGGBB
  */
-function vaedor_muted_hex( $text, $background ) {
+function vaedor_muted_hex( $text, $background, $surface = '' ) {
+	$surface = $surface ? $surface : $background;
 	foreach ( array( 0.3, 0.25, 0.2, 0.15, 0.1, 0.05 ) as $amount ) {
 		$muted = vaedor_mix_hex( $text, $background, $amount );
-		if ( vaedor_contrast_ratio( $muted, $background ) >= 4.5 ) {
+		if ( min( vaedor_contrast_ratio( $muted, $background ), vaedor_contrast_ratio( $muted, $surface ) ) >= 4.5 ) {
 			return $muted;
 		}
 	}
 	return vaedor_mix_hex( $text, $background, 0 );
+}
+
+/**
+ * The accent as a text color: the accent itself when it reads on the background and on the
+ * surface (WCAG AA, 4.5:1), otherwise moved toward the text color until it does.
+ *
+ * @param string $accent     Accent color.
+ * @param string $text       Text color.
+ * @param string $background Background color.
+ * @param string $surface    Color of cards and the footer; the background when empty.
+ * @return string Hex color.
+ */
+function vaedor_accent_text_hex( $accent, $text, $background, $surface = '' ) {
+	$surface = $surface ? $surface : $background;
+	foreach ( range( 0, 9 ) as $step ) {
+		$color = $step ? vaedor_mix_hex( $accent, $text, $step / 10 ) : $accent;
+		if ( min( vaedor_contrast_ratio( $color, $background ), vaedor_contrast_ratio( $color, $surface ) ) >= 4.5 ) {
+			return $color;
+		}
+	}
+	return $text;
 }
 
 /**

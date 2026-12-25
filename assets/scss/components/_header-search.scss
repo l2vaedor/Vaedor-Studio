@@ -1,0 +1,32 @@
+// Optional header search (add_theme_support( 'vaedor-header-search' )).
+.header {
+	&__search-toggle {
+		display: inline-grid;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		place-items: center;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--heading-color);
+
+		&:hover,
+		&[aria-expanded="true"] { color: var(--accent-text-color); }
+	}
+
+	&__search-icon--close,
+	&__search-toggle[aria-expanded="true"] &__search-icon { display: none; }
+	&__search-toggle[aria-expanded="true"] &__search-icon--close { display: inline-block; }
+
+	&__search {
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline: 0;
+		padding-block: var(--space-md);
+		border-block-end: var(--line);
+		background: var(--secondary-background-color);
+
+		&[hidden] { display: none; }
+	}
+}
