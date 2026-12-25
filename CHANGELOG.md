@@ -2,6 +2,31 @@
 
 Child themes built on this base: check the "Child themes" notes before updating.
 
+## 2.8.0 — 2026-12-25
+
+### Fixed
+- Customizer colors: with a dark background, cards, the footer and inputs stayed white and their text
+  was unreadable. The surface color now follows the background, muted text keeps 4.5:1 on both, and
+  text or headings that were not set by hand switch to a readable color.
+- Text on a custom accent is always readable (4.5:1), also with light headings; the hover color gets
+  lighter instead of darker when dark text on it would become hard to read.
+- One H1 per page: H1 headings in the content become H2 below the page or post title; the front page
+  and Landing get a visually hidden H1 when their content has none (filter `vaedor_hidden_title`).
+- Wide blocks: `theme.json` `wideSize` was ignored on the site (1400px) and used in the editor (960px).
+  Both now use it. The base value is 1400px, so the site looks the same.
+- `vaedor_disable_emoji` also removes the emoji CSS, not only the script.
+- Contact pattern shows the details from Settings → Contacts instead of sample ones; empty ones are hidden.
+
+### Added
+- Customizer → List columns shows the chosen number next to each slider.
+- `vaedor_get_content()`, `vaedor_hidden_title()`.
+
+### Child themes
+- Wide blocks are never wider than `shell-width`. A child with a `shell-width` under 1400px and no own
+  `wideSize` should set `wideSize` to the same value, so the editor matches the site.
+- A page with a visible title and an H1 heading in the content: that heading now has the H2 size.
+- Contact patterns already inserted in pages do not change.
+
 ## 2.7.0 — 2026-12-11
 
 ### Changed

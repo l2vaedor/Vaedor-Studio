@@ -31,7 +31,7 @@
 
 	<div class="entry__content">
 		<?php
-		the_content();
+		echo vaedor_get_content(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of the_content().
 		wp_link_pages(
 			array(
 				'before' => '<nav class="pagination" aria-label="' . esc_attr__( 'Page', 'vaedor-theme' ) . '">',

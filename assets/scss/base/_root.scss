@@ -21,6 +21,7 @@ body,
 
 	--shell-width: var(--wp--custom--shell-width);
 	--content-width: var(--wp--style--global--content-size);
+	--wide-width: min(var(--wp--style--global--wide-size), var(--shell-width));
 	--page-padding: var(--wp--custom--page-padding);
 
 	--space-xs: var(--wp--preset--spacing--xs);

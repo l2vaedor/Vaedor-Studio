@@ -1,4 +1,4 @@
-// Readable column; .alignwide grows to the shell, .alignfull spans the viewport
+// Readable column; .alignwide grows to theme.json wideSize (never past the shell), .alignfull spans the viewport
 // (or the content column when a sidebar is shown).
 .entry {
 	padding: var(--space-2xl) var(--page-padding);
@@ -50,7 +50,7 @@
 	&__image { width: 100%; border-radius: var(--radius-md); }
 
 	&__content > * { max-width: var(--content-width); margin-inline: auto; }
-	&__content > .alignwide { max-width: var(--shell-width); }
+	&__content > .alignwide { max-width: var(--wide-width); }
 	&__content > .alignfull { max-width: none; margin-inline: calc(-1 * var(--page-padding)); }
 	&__content > * + * { margin-block-start: var(--space-md); }
 	&__content > :is(h2, h3, h4) { margin-block-start: var(--space-xl); }

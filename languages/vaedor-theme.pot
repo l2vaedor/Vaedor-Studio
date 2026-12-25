@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Vaedor Base 2.7.0\n"
+"Project-Id-Version: Vaedor Base 2.8.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -214,25 +214,25 @@ msgstr ""
 msgid "Vaedor Base"
 msgstr ""
 
-#: inc/template-functions.php:32
+#: inc/template-functions.php:76
 #: single.php:21
 msgid "Previous"
 msgstr ""
 
-#: inc/template-functions.php:33
+#: inc/template-functions.php:77
 #: single.php:22
 msgid "Next"
 msgstr ""
 
-#: inc/template-functions.php:79
+#: inc/template-functions.php:123
 msgid "Author:"
 msgstr ""
 
-#: inc/template-functions.php:86
+#: inc/template-functions.php:130
 msgid "Categories:"
 msgstr ""
 
-#: inc/template-functions.php:108
+#: inc/template-functions.php:152
 msgid "Tags"
 msgstr ""
 
@@ -329,7 +329,7 @@ msgstr ""
 
 #: patterns/contact.php
 msgctxt "Pattern description"
-msgid "Heading, text, contact details and an enquiry button."
+msgid "Heading, text, contact details from Settings → Contacts and an enquiry button."
 msgstr ""
 
 #: patterns/contact.php:17
@@ -342,10 +342,6 @@ msgstr ""
 
 #: patterns/contact.php:25
 msgid "Send a message and I will get back to you as soon as possible to discuss the details."
-msgstr ""
-
-#: patterns/contact.php:36
-msgid "City, Country"
 msgstr ""
 
 #: patterns/contact.php:44
@@ -556,7 +552,7 @@ msgstr ""
 msgid "Try another search or return to the home page."
 msgstr ""
 
-#: template-parts/content/content-page.php:29
+#: template-parts/content/content-page.php:33
 #: template-parts/content/content-single.php:37
 msgid "Page"
 msgstr ""

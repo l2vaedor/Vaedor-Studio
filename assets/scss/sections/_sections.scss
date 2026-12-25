@@ -139,6 +139,9 @@
 		border: var(--line);
 		border-radius: var(--radius-md);
 		font-size: var(--font-size-sm);
+
+		// A contact that is not filled in Settings → Contacts.
+		&:is(:empty, :has(> a:empty)) { display: none; }
 	}
 }
 

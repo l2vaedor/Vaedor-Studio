@@ -20,6 +20,50 @@ function vaedor_get_main_classes( $has_sidebar = false ) {
 }
 
 /**
+ * Post content with one H1 per page: when the template prints the title as H1, H1 headings
+ * inside the content become H2; otherwise the first one stays and the rest become H2.
+ *
+ * @param bool $has_title Whether the template prints the title as H1.
+ * @return string
+ */
+function vaedor_get_content( $has_title = true ) {
+	ob_start();
+	the_content();
+	$content = (string) ob_get_clean();
+	$seen    = $has_title;
+
+	$result = preg_replace_callback(
+		'#<h1(?=[\s>])([^>]*)>(.*?)</h1>#is',
+		static function ( $heading ) use ( &$seen ) {
+			if ( ! $seen ) {
+				$seen = true;
+				return $heading[0];
+			}
+			return '<h2' . $heading[1] . '>' . $heading[2] . '</h2>';
+		},
+		$content
+	);
+	return $result ?? $content;
+}
+
+/**
+ * H1 for screen readers and search engines on a page with no visible title and no H1 in its
+ * content: the site name on the front page, the page title on the Landing template.
+ *
+ * @param string $content Content from vaedor_get_content().
+ * @return void
+ */
+function vaedor_hidden_title( $content ) {
+	if ( preg_match( '#<h1[\s>]#i', $content ) ) {
+		return;
+	}
+	$title = apply_filters( 'vaedor_hidden_title', is_front_page() ? get_bloginfo( 'name' ) : get_the_title() );
+	if ( $title ) {
+		printf( '<h1 class="screen-reader-text">%s</h1>', esc_html( wp_strip_all_tags( $title ) ) );
+	}
+}
+
+/**
  * Numbered pagination for post lists.
  *
  * @return void

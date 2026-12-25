@@ -20,7 +20,8 @@ Requirements: WordPress 6.6+, PHP 8.0+.
 Customizer values are theme mods. An empty value falls back to `theme.json`.
 Colors that depend on others follow them: a new accent sets the hover color and the text on
 accent; a new text or background color sets the muted text (kept at 4.5:1 contrast or more) and
-the border color.
+the border color. On a dark background the surface color (cards, footer, inputs) follows it, and
+text or headings that were not set by hand switch to a readable color.
 
 ## Structure
 
@@ -122,6 +123,14 @@ Filters for a child theme or a plugin (they must run before `after_setup_theme`)
   `template-parts/header/search.php`, `template-parts/footer/main.php`, `…/bottom.php`;
   actions `vaedor_before_header`, `vaedor_header_actions`, `vaedor_header_bottom`.
 - Header search: `add_theme_support( 'vaedor-header-search' )`.
+
+## One H1 per page
+
+The template's title is the H1. H1 headings inside the content are printed as H2 then (the editor
+still shows H1). The front page and the Landing template have no visible title: their first H1
+block is the heading, and without one the theme prints a visually hidden H1 (site name on the
+front page, page title on Landing; filter `vaedor_hidden_title`). A child theme with its own
+`content-page.php` or `content-single.php` calls `vaedor_get_content()` to get the same.
 
 ## Single posts
 
