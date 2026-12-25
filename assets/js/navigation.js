@@ -62,10 +62,12 @@
 		// A focused toggle becomes hidden at desktop width.
 		if (desktop.matches && document.activeElement === toggle) menu.querySelector('a')?.focus();
 	};
-	toggle.addEventListener('click', () => {
+	toggle.addEventListener('click', (event) => {
 		const open = toggle.getAttribute('aria-expanded') !== 'true';
 		toggle.setAttribute('aria-expanded', String(open));
 		menu.hidden = !open;
+		// The menu is before the button in the page: from the keyboard (detail 0) go to its first link.
+		if (open && event.detail === 0) menu.querySelector('a')?.focus();
 	});
 
 	document.addEventListener('keydown', (event) => {

@@ -2,6 +2,37 @@
 
 Child themes built on this base: check the "Child themes" notes before updating.
 
+## 2.9.0 — 2026-12-25
+
+### Fixed
+- A child theme with its own `inc/setup.php`, `inc/customizer.php` or `inc/enqueue.php` replaced the base
+  files of the same name and every page ended in a fatal error. The base now always loads its own `inc/` files.
+- Custom accent that does not read as text (e.g. yellow on white): links, outline buttons and the focus outline
+  use a darker or lighter version of it with 4.5:1 contrast. Filled buttons keep the chosen color.
+- Logo: the browser loads a file that fits its box (`sizes`), and the high loading priority goes to the
+  first large image of the page, not to the logo.
+- Opening the mobile menu from the keyboard moves the focus to its first link; before, Tab skipped the menu.
+- No empty author link on posts without an author.
+
+### Added
+- Breadcrumbs above the title of pages, posts, archives and search results. Switch: Customizer → Header →
+  Show breadcrumbs. Yoast SEO prints the trail when its breadcrumbs are on. `vaedor_breadcrumbs()`, filter `vaedor_breadcrumbs`.
+- `theme.json` → `settings.custom.accent-text` and `accent-text-hover` (`--accent-text-color`, `--accent-text-hover-color`).
+- GitHub Actions: CSS budget, generated files, PHP syntax (8.0 and 8.4), WordPress Coding Standards.
+
+### Changed
+- Archive titles without "Category:", "Tag:"… in front.
+
+### Child themes
+- Checked with 7 child themes and WooCommerce at 1280 and 375px.
+- Breadcrumbs are off under a child theme until switched on in the Customizer. To turn them on from code, return
+  `'1'` for the key `breadcrumbs` in `vaedor_option_default`. A child with its own page, post or archive template
+  calls `vaedor_breadcrumbs()` where it wants them.
+- Archive titles lose the prefix. To keep it, on `after_setup_theme`:
+  `remove_filter( 'get_the_archive_title_prefix', '__return_empty_string', 5 )`.
+- A child palette with a light accent sets `accent-text` in its own `theme.json` to a color that reads on its background.
+- Child CSS that used `--accent-color` for text keeps working, but does not get the readable version; use `--accent-text-color`.
+
 ## 2.8.0 — 2026-12-25
 
 ### Fixed

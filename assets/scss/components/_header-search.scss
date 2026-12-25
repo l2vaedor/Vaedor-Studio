@@ -12,7 +12,7 @@
 		color: var(--heading-color);
 
 		&:hover,
-		&[aria-expanded="true"] { color: var(--accent-color); }
+		&[aria-expanded="true"] { color: var(--accent-text-color); }
 	}
 
 	&__search-icon--close,

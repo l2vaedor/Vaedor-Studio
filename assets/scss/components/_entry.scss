@@ -23,7 +23,7 @@
 
 		> * + *::before { margin-inline-end: var(--space-xs); content: "·"; }
 		a { color: inherit; }
-		a:hover { color: var(--accent-color); }
+		a:hover { color: var(--accent-text-color); }
 	}
 
 	// Tags below a single post (vaedor_entry_tags()).
@@ -45,7 +45,7 @@
 			font-size: var(--font-size-sm);
 			text-decoration: none;
 		}
-		a:hover { border-color: var(--accent-color); color: var(--accent-color); }
+		a:hover { border-color: var(--accent-text-color); color: var(--accent-text-color); }
 	}
 	&__image { width: 100%; border-radius: var(--radius-md); }
 

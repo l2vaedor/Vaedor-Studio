@@ -9,6 +9,7 @@
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'entry entry--single' ); ?>>
 	<header class="entry__header">
+		<?php vaedor_breadcrumbs(); ?>
 		<div class="entry__meta"><?php vaedor_entry_meta(); ?></div>
 
 		<?php the_title( '<h1 class="entry__title">', '</h1>' ); ?>

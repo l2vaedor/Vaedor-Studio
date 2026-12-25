@@ -102,7 +102,7 @@ msgstr "Подменю „%s“"
 msgid "Menu"
 msgstr "Меню"
 
-#: home.php:15
+#: home.php:16
 msgid "Latest posts"
 msgstr "Последни публикации"
 
@@ -117,6 +117,18 @@ msgstr "Надзаглавие"
 #: inc/block-styles.php:27
 msgid "Lead"
 msgstr "Въвеждащ текст"
+
+#: inc/breadcrumbs.php:32
+msgid "Breadcrumbs"
+msgstr "Път до страницата"
+
+#: inc/breadcrumbs.php:42
+msgid "Home"
+msgstr "Начало"
+
+#: inc/breadcrumbs.php:66
+msgid "Search results"
+msgstr "Резултати от търсенето"
 
 #: inc/contacts.php:23
 msgid "Address"
@@ -173,23 +185,27 @@ msgid "Header button URL"
 msgstr "Линк на бутона в хедъра"
 
 #: inc/customizer.php:47
+msgid "Show breadcrumbs"
+msgstr "Показване на пътя до страницата (Начало / …)"
+
+#: inc/customizer.php:52
 msgid "Footer description"
 msgstr "Описание във футъра"
 
-#: inc/customizer.php:52
+#: inc/customizer.php:57
 msgid "Copyright ({year} and {site} are replaced)"
 msgstr "Авторски права ({year} и {site} се заменят)"
 
-#: inc/customizer.php:90
+#: inc/customizer.php:95
 msgid "Header"
 msgstr "Хедър"
 
-#: inc/customizer.php:97
+#: inc/customizer.php:102
 #: inc/widgets.php:32
 msgid "Footer"
 msgstr "Футър"
 
-#: inc/customizer.php:98
+#: inc/customizer.php:103
 msgid "Address, opening hours, phone and email are in Settings → Contacts."
 msgstr "Адресът, работното време, телефонът и имейлът са в Настройки → Контакти."
 
@@ -216,25 +232,25 @@ msgstr "Колони на списъците"
 msgid "Vaedor Base"
 msgstr "Vaedor Base"
 
-#: inc/template-functions.php:76
+#: inc/template-functions.php:121
 #: single.php:21
 msgid "Previous"
 msgstr "Предишна"
 
-#: inc/template-functions.php:77
+#: inc/template-functions.php:122
 #: single.php:22
 msgid "Next"
 msgstr "Следваща"
 
-#: inc/template-functions.php:123
+#: inc/template-functions.php:168
 msgid "Author:"
 msgstr "Автор:"
 
-#: inc/template-functions.php:130
+#: inc/template-functions.php:175
 msgid "Categories:"
 msgstr "Категории:"
 
-#: inc/template-functions.php:152
+#: inc/template-functions.php:197
 msgid "Tags"
 msgstr "Етикети"
 
@@ -526,7 +542,7 @@ msgid "with web projects"
 msgstr "с уеб проекти"
 
 #. translators: %s: search query.
-#: search.php:19
+#: search.php:20
 msgid "Search results for: %s"
 msgstr "Резултати от търсенето за: %s"
 
@@ -554,8 +570,8 @@ msgstr "Нищо не е намерено"
 msgid "Try another search or return to the home page."
 msgstr "Опитайте друго търсене или се върнете към началната страница."
 
-#: template-parts/content/content-page.php:33
-#: template-parts/content/content-single.php:37
+#: template-parts/content/content-page.php:34
+#: template-parts/content/content-single.php:38
 msgid "Page"
 msgstr "Страница"
 

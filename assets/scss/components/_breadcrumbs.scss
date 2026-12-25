@@ -1,0 +1,12 @@
+// Trail above the title (inc/breadcrumbs.php). Yoast prints its own spans inside .breadcrumbs.
+.breadcrumbs {
+	margin-block-end: var(--space-sm);
+	color: var(--secondary-text-color);
+	font-size: var(--font-size-sm);
+
+	a { color: inherit; }
+	a:hover { color: var(--accent-text-color); }
+
+	&__list { display: flex; flex-wrap: wrap; padding: 0; margin: 0; list-style: none; }
+	&__item + &__item::before { margin-inline: var(--space-xs); content: "/" / ""; }
+}

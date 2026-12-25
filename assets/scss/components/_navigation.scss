@@ -96,7 +96,7 @@ $menu-shift: -0.375rem;
 		}
 
 		&[aria-expanded="true"]::before { transform: translateY(25%) rotate(-135deg); }
-		&:hover { color: var(--accent-color); }
+		&:hover { color: var(--accent-text-color); }
 	}
 
 	// With JS, submenus stay closed until their button opens them.
@@ -117,11 +117,11 @@ $menu-shift: -0.375rem;
 
 	&--primary a:hover,
 	&--primary .current-menu-item > a {
-		color: var(--accent-color);
+		color: var(--accent-text-color);
 		text-decoration-color: currentcolor;
 	}
 
-	&--footer a:hover { color: var(--accent-color); text-decoration-color: currentcolor; }
+	&--footer a:hover { color: var(--accent-text-color); text-decoration-color: currentcolor; }
 
 	&--footer { flex-wrap: wrap; gap: var(--space-xs) var(--space-md); }
 }

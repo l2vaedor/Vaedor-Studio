@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Vaedor Base 2.8.0\n"
+"Project-Id-Version: Vaedor Base 2.9.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -100,7 +100,7 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
-#: home.php:15
+#: home.php:16
 msgid "Latest posts"
 msgstr ""
 
@@ -114,6 +114,18 @@ msgstr ""
 
 #: inc/block-styles.php:27
 msgid "Lead"
+msgstr ""
+
+#: inc/breadcrumbs.php:32
+msgid "Breadcrumbs"
+msgstr ""
+
+#: inc/breadcrumbs.php:42
+msgid "Home"
+msgstr ""
+
+#: inc/breadcrumbs.php:66
+msgid "Search results"
 msgstr ""
 
 #: inc/contacts.php:23
@@ -171,23 +183,27 @@ msgid "Header button URL"
 msgstr ""
 
 #: inc/customizer.php:47
-msgid "Footer description"
+msgid "Show breadcrumbs"
 msgstr ""
 
 #: inc/customizer.php:52
+msgid "Footer description"
+msgstr ""
+
+#: inc/customizer.php:57
 msgid "Copyright ({year} and {site} are replaced)"
 msgstr ""
 
-#: inc/customizer.php:90
+#: inc/customizer.php:95
 msgid "Header"
 msgstr ""
 
-#: inc/customizer.php:97
+#: inc/customizer.php:102
 #: inc/widgets.php:32
 msgid "Footer"
 msgstr ""
 
-#: inc/customizer.php:98
+#: inc/customizer.php:103
 msgid "Address, opening hours, phone and email are in Settings → Contacts."
 msgstr ""
 
@@ -214,25 +230,25 @@ msgstr ""
 msgid "Vaedor Base"
 msgstr ""
 
-#: inc/template-functions.php:76
+#: inc/template-functions.php:121
 #: single.php:21
 msgid "Previous"
 msgstr ""
 
-#: inc/template-functions.php:77
+#: inc/template-functions.php:122
 #: single.php:22
 msgid "Next"
 msgstr ""
 
-#: inc/template-functions.php:123
+#: inc/template-functions.php:168
 msgid "Author:"
 msgstr ""
 
-#: inc/template-functions.php:130
+#: inc/template-functions.php:175
 msgid "Categories:"
 msgstr ""
 
-#: inc/template-functions.php:152
+#: inc/template-functions.php:197
 msgid "Tags"
 msgstr ""
 
@@ -524,7 +540,7 @@ msgid "with web projects"
 msgstr ""
 
 #. translators: %s: search query.
-#: search.php:19
+#: search.php:20
 msgid "Search results for: %s"
 msgstr ""
 
@@ -552,8 +568,8 @@ msgstr ""
 msgid "Try another search or return to the home page."
 msgstr ""
 
-#: template-parts/content/content-page.php:33
-#: template-parts/content/content-single.php:37
+#: template-parts/content/content-page.php:34
+#: template-parts/content/content-single.php:38
 msgid "Page"
 msgstr ""
 

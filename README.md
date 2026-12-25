@@ -13,14 +13,15 @@ Requirements: WordPress 6.6+, PHP 8.0+.
 | Palette, fonts, font sizes, heading sizes (h1–h6), body typography, spacing scale, content/wide widths, shell width, radii, button look | `theme.json` |
 | Logo | Customizer → Site Identity (core) |
 | Brand colors (accent, text, headings, background) | Customizer → Colors (overrides the `theme.json` palette) |
-| Header button, footer description, copyright | Customizer → Header / Footer |
+| Header button, breadcrumbs, footer description, copyright | Customizer → Header / Footer |
 | Address, opening hours, phone, email | Settings → Contacts |
 | Page content and section layout | Gutenberg, with core blocks (Group, Columns, Cover, Buttons…) |
 
 Customizer values are theme mods. An empty value falls back to `theme.json`.
 Colors that depend on others follow them: a new accent sets the hover color and the text on
 accent; a new text or background color sets the muted text (kept at 4.5:1 contrast or more) and
-the border color. On a dark background the surface color (cards, footer, inputs) follows it, and
+the border color. An accent that does not read as text gets a readable version for links, outline
+buttons and focus (`--accent-text-color`, 4.5:1). On a dark background the surface color (cards, footer, inputs) follows it, and
 text or headings that were not set by hand switch to a readable color.
 
 ## Structure
@@ -30,6 +31,7 @@ functions.php        loads inc/*
 inc/setup.php        theme supports, text domain, content width (from theme.json), pattern category
 inc/enqueue.php      main.min.css + navigation.js (only when a primary menu exists)
 inc/customizer.php   the 3 Customizer sections + palette filter
+inc/breadcrumbs.php  trail above the title (Yoast SEO's own when it is on)
 inc/menus.php        menu locations, BEM menu classes
 inc/widgets.php      sidebar and footer widget areas
 inc/product-grid.php product grid block (render, assets) + post list column sliders
@@ -44,6 +46,7 @@ assets/js/navigation.js  mobile menu + submenu buttons (aria-expanded, Escape, o
 languages/           .pot, bg_BG.po (source) and the generated bg_BG.l10n.php + JSON
 bin/                 i18n.mjs (translations), check-css.mjs (CSS budget)
 phpcs.xml.dist       WordPress Coding Standards config
+.github/workflows/   the same checks on every pull request
 ```
 
 ## CSS
@@ -78,6 +81,7 @@ Budget: `main.min.css` stays **under 24 KB** (about 5 KB gzipped), `editor.min.c
 - `.btn` with `__label`. Modifiers: `.btn--primary` (filled), `.btn--outline`, `.btn--text`.
   Always add a modifier: plain `.btn` is only the shape. This is the only button class.
 - `.product-grid`: grid with columns per breakpoint (CSS variables from the block or the Customizer).
+- `.breadcrumbs` with `__list`, `__item`, `__link`; current page `.breadcrumbs__item--current`.
 - `.header__*`, `.footer__*`, `.menu--primary|footer`, `.entry__*`.
 
 Variants are modifiers on the block itself, never wrapper or context classes.
@@ -113,6 +117,7 @@ Filters for a child theme or a plugin (they must run before `after_setup_theme`)
 | `vaedor_wp_block_styles` | `true` | `false` drops core's opinionated block CSS (`wp-block-styles`) |
 | `vaedor_disable_emoji` | `false` | `true` removes WordPress emoji scripts and styles |
 | `vaedor_content_width` | from `theme.json` | content width for embeds and images |
+| `vaedor_breadcrumbs` | trail of the page | add, drop or rename steps (`label`, `url`) |
 | `vaedor_entry_meta` | `date, author, categories, tags` | post details on single posts; drop or reorder parts |
 
 ## Contacts, header, footer
@@ -131,6 +136,12 @@ still shows H1). The front page and the Landing template have no visible title: 
 block is the heading, and without one the theme prints a visually hidden H1 (site name on the
 front page, page title on Landing; filter `vaedor_hidden_title`). A child theme with its own
 `content-page.php` or `content-single.php` calls `vaedor_get_content()` to get the same.
+
+## Breadcrumbs
+
+`vaedor_breadcrumbs()` prints Home / parents / current page above the title of pages, posts, archives and
+search results; not on the front page, Landing and 404. On or off: Customizer → Header → Show breadcrumbs.
+On by default in the base, off under a child theme. The structured data (`BreadcrumbList`) comes from the SEO plugin.
 
 ## Single posts
 
@@ -208,6 +219,7 @@ warnings; keep it that way.
 
 Skip link, labelled navigation landmarks, `aria-expanded` menu toggle with Escape support,
 a button after every parent menu item that opens its submenu (touch and keyboard; hover still works on desktop),
+focus moves into the mobile menu when it is opened from the keyboard,
 visible `:focus-visible` outlines, and `prefers-reduced-motion`, which disables transitions and animations.
 
 ## Theme screenshot

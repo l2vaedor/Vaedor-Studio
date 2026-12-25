@@ -43,6 +43,11 @@ function vaedor_customizer_fields() {
 			'type'    => 'url',
 			'section' => 'vaedor_header',
 		),
+		'breadcrumbs'        => array(
+			'label'   => __( 'Show breadcrumbs', 'vaedor-theme' ),
+			'type'    => 'checkbox',
+			'section' => 'vaedor_header',
+		),
 		'footer_description' => array(
 			'label'   => __( 'Footer description', 'vaedor-theme' ),
 			'type'    => 'textarea',
@@ -104,6 +109,7 @@ function vaedor_customize_register( $wp_customize ) {
 		'text'     => 'sanitize_text_field',
 		'textarea' => 'sanitize_textarea_field',
 		'url'      => 'esc_url_raw',
+		'checkbox' => static fn( $value ) => $value ? '1' : '',
 	);
 	foreach ( vaedor_customizer_fields() as $key => $field ) {
 		$id = 'vaedor_' . $key;
@@ -152,7 +158,9 @@ function vaedor_option( $key ) {
  * @return string
  */
 function vaedor_option_default( $key ) {
-	return (string) apply_filters( 'vaedor_option_default', '', $key );
+	// A child theme may have its own breadcrumbs, so there they start off.
+	$value = 'breadcrumbs' === $key && ! is_child_theme() ? '1' : '';
+	return (string) apply_filters( 'vaedor_option_default', $value, $key );
 }
 
 /**
@@ -243,11 +251,30 @@ function vaedor_customizer_palette( $theme_json ) {
 	if ( ! $changed ) {
 		return $theme_json;
 	}
+	$settings = array( 'color' => array( 'palette' => $palette ) );
+
+	// Links and outline buttons use the accent as text. When it does not read on the background, they
+	// get a version of it that does (--wp--custom--accent-text); filled buttons keep the chosen color.
+	$slugs = array( 'accent-color', 'text-color', 'background-color' );
+	if ( ! array_diff_key( array_flip( $slugs ), $colors ) ) {
+		list( $accent, $text, $bg ) = array_map( static fn( $slug ) => sanitize_hex_color( $palette[ $colors[ $slug ] ]['color'] ), $slugs );
+
+		$surface = isset( $colors['secondary-background-color'] ) ? sanitize_hex_color( $palette[ $colors['secondary-background-color'] ]['color'] ) : '';
+		if ( $accent && $text && $bg ) {
+			$readable = vaedor_accent_text_hex( $accent, $text, $bg, $surface );
+			if ( $readable !== $accent ) {
+				$settings['custom'] = array(
+					'accent-text'       => $readable,
+					'accent-text-hover' => vaedor_mix_hex( $readable, $text, 0.3 ),
+				);
+			}
+		}
+	}
 
 	return $theme_json->update_with(
 		array(
 			'version'  => 3,
-			'settings' => array( 'color' => array( 'palette' => $palette ) ),
+			'settings' => $settings,
 		)
 	);
 }
@@ -319,6 +346,27 @@ function vaedor_muted_hex( $text, $background, $surface = '' ) {
 		}
 	}
 	return vaedor_mix_hex( $text, $background, 0 );
+}
+
+/**
+ * The accent as a text color: the accent itself when it reads on the background and on the
+ * surface (WCAG AA, 4.5:1), otherwise moved toward the text color until it does.
+ *
+ * @param string $accent     Accent color.
+ * @param string $text       Text color.
+ * @param string $background Background color.
+ * @param string $surface    Color of cards and the footer; the background when empty.
+ * @return string Hex color.
+ */
+function vaedor_accent_text_hex( $accent, $text, $background, $surface = '' ) {
+	$surface = $surface ? $surface : $background;
+	foreach ( range( 0, 9 ) as $step ) {
+		$color = $step ? vaedor_mix_hex( $accent, $text, $step / 10 ) : $accent;
+		if ( min( vaedor_contrast_ratio( $color, $background ), vaedor_contrast_ratio( $color, $surface ) ) >= 4.5 ) {
+			return $color;
+		}
+	}
+	return $text;
 }
 
 /**

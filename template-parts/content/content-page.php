@@ -18,6 +18,7 @@ $vaedor_content    = vaedor_get_content( $vaedor_has_title );
 <article id="post-<?php the_ID(); ?>" <?php post_class( $vaedor_classes ); ?>>
 	<?php if ( $vaedor_has_title ) : ?>
 		<header class="entry__header">
+			<?php vaedor_breadcrumbs(); ?>
 			<?php the_title( '<h1 class="entry__title">', '</h1>' ); ?>
 		</header>
 	<?php else : ?>

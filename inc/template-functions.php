@@ -63,6 +63,51 @@ function vaedor_hidden_title( $content ) {
 	}
 }
 
+// Archive titles without "Category:", "Tag:"… in front: the H1 is the name people search for.
+// Priority 5, so a child theme can bring a prefix back.
+add_filter( 'get_the_archive_title_prefix', '__return_empty_string', 5 );
+
+/**
+ * The logo is small and is not the main image of the page: load a file that fits its box, and keep the
+ * high priority for the first large image. Core would give it to the logo, the first image on the page.
+ * The width comes from add_theme_support( 'custom-logo' ).
+ *
+ * @param string[] $attr    Image attributes.
+ * @param int      $logo_id Attachment ID.
+ * @return string[]
+ */
+function vaedor_logo_attributes( $attr, $logo_id ) {
+	add_filter( 'wp_min_priority_img_pixels', 'vaedor_logo_min_priority_pixels' );
+
+	$width = (int) get_theme_support( 'custom-logo', 'width' );
+	if ( $width && wp_get_attachment_image_srcset( $logo_id, 'full' ) ) {
+		$attr['sizes'] = $width . 'px';
+	}
+	return $attr;
+}
+add_filter( 'get_custom_logo_image_attributes', 'vaedor_logo_attributes', 10, 2 );
+
+/**
+ * No image is large enough for the high priority while the logo is printed.
+ *
+ * @return int
+ */
+function vaedor_logo_min_priority_pixels() {
+	return PHP_INT_MAX;
+}
+
+/**
+ * The logo is done: other images get their priority as usual.
+ *
+ * @param string $html Logo HTML.
+ * @return string
+ */
+function vaedor_logo_done( $html ) {
+	remove_filter( 'wp_min_priority_img_pixels', 'vaedor_logo_min_priority_pixels' );
+	return $html;
+}
+add_filter( 'get_custom_logo', 'vaedor_logo_done' );
+
 /**
  * Numbered pagination for post lists.
  *
@@ -117,7 +162,7 @@ function vaedor_entry_meta() {
 				esc_attr( get_the_date( DATE_W3C ) ),
 				esc_html( get_the_date() )
 			);
-		} elseif ( 'author' === $part ) {
+		} elseif ( 'author' === $part && get_the_author() ) {
 			printf(
 				'<span class="entry__author"><span class="screen-reader-text">%1$s </span><a href="%2$s">%3$s</a></span>',
 				esc_html__( 'Author:', 'vaedor-theme' ),
