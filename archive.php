@@ -12,6 +12,7 @@ get_header();
 		<section class="section">
 			<div class="shell">
 				<div class="section__head">
+					<?php vaedor_breadcrumbs(); ?>
 					<?php the_archive_title( '<h1 class="section__title">', '</h1>' ); ?>
 					<?php the_archive_description( '<div class="section__description">', '</div>' ); ?>
 				</div>

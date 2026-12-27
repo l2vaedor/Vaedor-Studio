@@ -1,6 +1,6 @@
 // Core buttons (.wp-element-button) are styled in theme.json → styles.elements.button.
 // .btn mirrors that look for theme markup. Pick the look with a modifier:
-// .btn--primary (filled), .btn--outline, .btn--text. Plain form buttons look like --primary.
+// .btn--primary (filled), .btn--secondary (dark), .btn--outline, .btn--text. Plain form buttons look like --primary.
 
 %btn-base {
 	display: inline-flex;
@@ -43,11 +43,23 @@
 	}
 }
 
+%btn-secondary {
+	border-color: var(--background-color-contrast);
+	background: var(--background-color-contrast);
+	color: var(--text-color-contrast);
+
+	&:hover {
+		border-color: color-mix(in srgb, var(--background-color-contrast) 80%, white);
+		background: color-mix(in srgb, var(--background-color-contrast) 80%, white);
+		color: var(--text-color-contrast);
+	}
+}
+
 %btn-outline {
 	padding: 0.625rem 1.25rem;
-	border-color: var(--accent-color);
+	border-color: var(--accent-text-color);
 	background: transparent;
-	color: var(--accent-color);
+	color: var(--accent-text-color);
 
 	&:hover { border-color: var(--accent-color); background: var(--accent-color); color: var(--on-accent-color); }
 }
@@ -56,6 +68,7 @@
 	@extend %btn-base;
 
 	&--primary { @extend %btn-primary; }
+	&--secondary { @extend %btn-secondary; }
 	&--outline { @extend %btn-outline; }
 
 	// .btn.btn--text: a child theme's own .btn padding/background must not leak into the text button.
@@ -64,13 +77,13 @@
 		padding: 0;
 		border: 0;
 		background: transparent;
-		color: var(--accent-color);
+		color: var(--accent-text-color);
 		text-decoration: underline;
 		text-decoration-color: transparent;
 		text-underline-offset: 0.18em;
 
 		&::after { content: "→"; }
-		&:hover { background: transparent; color: var(--secondary-accent-color); text-decoration-color: currentcolor; }
+		&:hover { background: transparent; color: var(--accent-text-hover-color); text-decoration-color: currentcolor; }
 	}
 
 	&[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }

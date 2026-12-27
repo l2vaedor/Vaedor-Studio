@@ -12,6 +12,7 @@ get_header();
 		<section class="section">
 			<div class="shell">
 				<div class="section__head">
+					<?php vaedor_breadcrumbs(); ?>
 					<h1 class="section__title"><?php echo esc_html( get_option( 'page_for_posts' ) ? get_the_title( (int) get_option( 'page_for_posts' ) ) : __( 'Latest posts', 'vaedor-theme' ) ); ?></h1>
 				</div>
 				<?php get_template_part( 'template-parts/content/post-list' ); ?>

@@ -12,6 +12,7 @@ get_header();
 		<section class="section">
 			<div class="shell">
 				<div class="section__head">
+					<?php vaedor_breadcrumbs(); ?>
 					<h1 class="section__title">
 						<?php
 						printf(

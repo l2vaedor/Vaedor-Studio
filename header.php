@@ -20,21 +20,14 @@ $vaedor_cta_url  = vaedor_option( 'header_cta_url' );
 <div class="site">
 	<a class="screen-reader-text" href="#main-content"><?php esc_html_e( 'Skip to content', 'vaedor-theme' ); ?></a>
 
+	<?php do_action( 'vaedor_before_header' ); ?>
+
 	<header class="header">
 		<div class="shell header__inner">
-			<div class="header__brand">
-				<?php if ( has_custom_logo() ) : ?>
-					<div class="header__logo"><?php the_custom_logo(); ?></div>
-				<?php else : ?>
-					<a class="header__site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
-					<?php if ( get_bloginfo( 'description' ) ) : ?>
-						<p class="header__tagline"><?php bloginfo( 'description' ); ?></p>
-					<?php endif; ?>
-				<?php endif; ?>
-			</div>
+			<?php get_template_part( 'template-parts/header/brand' ); ?>
 
 			<?php if ( has_nav_menu( 'primary' ) ) : ?>
-				<nav id="primary-navigation" class="navigation navigation--primary" aria-label="<?php esc_attr_e( 'Primary menu', 'vaedor-theme' ); ?>" data-js="mobile-menu"
+				<nav id="primary-navigation" class="navigation navigation--primary header__nav" aria-label="<?php esc_attr_e( 'Primary menu', 'vaedor-theme' ); ?>" data-js="mobile-menu"
 					<?php /* translators: %s: parent menu item, e.g. "Services". Label of the button that opens its submenu. */ ?>
 					data-submenu-label="<?php esc_attr_e( '%s submenu', 'vaedor-theme' ); ?>">
 					<?php
@@ -67,4 +60,6 @@ $vaedor_cta_url  = vaedor_option( 'header_cta_url' );
 				</button>
 			<?php endif; ?>
 		</div>
+
+		<?php do_action( 'vaedor_header_bottom' ); ?>
 	</header>

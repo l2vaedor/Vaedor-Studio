@@ -12,7 +12,7 @@ body {
 :where(img, video) { display: block; }
 :where(button, input, select, textarea) { font: inherit; }
 :where(button, select, summary) { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent-text-color); outline-offset: 3px; }
 
 // Heading font, weight, line height and sizes (h1–h6) are in theme.json → styles.elements.
 // Color stays here so a block with its own text color can override it (below).
@@ -36,8 +36,8 @@ body {
 		opacity var(--transition);
 }
 
-a { color: var(--accent-color); text-underline-offset: 0.18em; }
-a:hover { color: var(--secondary-accent-color); }
+a { color: var(--accent-text-color); text-underline-offset: 0.18em; }
+a:hover { color: var(--accent-text-hover-color); }
 :where(.has-text-color) a:where(:not(.wp-element-button)) { color: inherit; }
 
 :where(ul, ol) { padding-inline-start: 1.5em; }

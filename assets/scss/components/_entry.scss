@@ -1,4 +1,4 @@
-// Readable column; .alignwide grows to the shell, .alignfull spans the viewport
+// Readable column; .alignwide grows to theme.json wideSize (never past the shell), .alignfull spans the viewport
 // (or the content column when a sidebar is shown).
 .entry {
 	padding: var(--space-2xl) var(--page-padding);
@@ -23,7 +23,7 @@
 
 		> * + *::before { margin-inline-end: var(--space-xs); content: "·"; }
 		a { color: inherit; }
-		a:hover { color: var(--accent-color); }
+		a:hover { color: var(--accent-text-color); }
 	}
 
 	// Tags below a single post (vaedor_entry_tags()).
@@ -45,12 +45,12 @@
 			font-size: var(--font-size-sm);
 			text-decoration: none;
 		}
-		a:hover { border-color: var(--accent-color); color: var(--accent-color); }
+		a:hover { border-color: var(--accent-text-color); color: var(--accent-text-color); }
 	}
 	&__image { width: 100%; border-radius: var(--radius-md); }
 
 	&__content > * { max-width: var(--content-width); margin-inline: auto; }
-	&__content > .alignwide { max-width: var(--shell-width); }
+	&__content > .alignwide { max-width: var(--wide-width); }
 	&__content > .alignfull { max-width: none; margin-inline: calc(-1 * var(--page-padding)); }
 	&__content > * + * { margin-block-start: var(--space-md); }
 	&__content > :is(h2, h3, h4) { margin-block-start: var(--space-xl); }
